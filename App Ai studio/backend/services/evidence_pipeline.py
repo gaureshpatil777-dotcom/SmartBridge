@@ -6,15 +6,17 @@ import base64
 import binascii
 from datetime import datetime, timezone
 import io
+import logging
 import mimetypes
 import os
 import re
-from typing import Any
+import time
+from typing import Any, Callable
 
 from backend.config import settings
 from backend.services.audio_service import (
     AudioDecodeError,
-    extract_video_transcript_best_effort,
+    extract_video_audio_track,
     transcribe_audio_bytes,
 )
 from backend.services.groq_service import (
@@ -22,7 +24,10 @@ from backend.services.groq_service import (
     synthesize_audio_forensics,
     synthesize_visual_forensics,
 )
+from backend.services.memory_utils import get_process_rss_mb, release_memory
 from backend.services.vision_service import analyze_image_bytes, analyze_video_bytes
+
+logger = logging.getLogger('crimevision.pipeline')
 
 
 class PayloadValidationError(ValueError):
@@ -90,6 +95,7 @@ def _merge_visual_detections_with_groq(
     groq_result: dict[str, Any],
     default_engine: str,
     has_video_audio: bool = False,
+    blip_skipped_reason: str | None = None,
 ) -> list[dict[str, Any]]:
     """
     Combine real RT-DETR detections (exact bboxes & confidences) with Groq forensic descriptions.
@@ -127,13 +133,13 @@ def _merge_visual_detections_with_groq(
                 'description': description,
                 'timestampOffsetSeconds': ts_sec,
                 'bbox': det['bbox'],
-                'modelEngine': f'RT-DETR + BLIP + Groq ({settings.groq_model})',
+                'modelEngine': default_engine,
             })
 
     scene_obs = groq_result.get('sceneObservation')
     if isinstance(scene_obs, dict) and (scene_obs.get('label') or len(observations) == 0):
-        # Include scene-level BLIP + OpenCV context finding (unlocalized: no fake bbox).
-        fallback_caption = ' '.join(f.get('blipCaption', '') for f in frame_reports if f.get('blipCaption')).strip()
+        fallback_caption = ' '.join(f.get('blipCaption') or '' for f in frame_reports).strip()
+        metrics0 = frame_reports[0].get('opencvMetrics', {}) if frame_reports else {}
         observations.append({
             'label': str(scene_obs.get('label') or 'Scene Context & Quality Assessment'),
             'category': str(scene_obs.get('category') or 'Scene Context'),
@@ -141,18 +147,29 @@ def _merge_visual_detections_with_groq(
             'description': str(
                 scene_obs.get('description')
                 or fallback_caption
-                or f'OpenCV inspected frame metrics ({frame_reports[0]["opencvMetrics"]["width"]}x{frame_reports[0]["opencvMetrics"]["height"]}).'
+                or f"OpenCV inspected frame metrics ({metrics0.get('width', '?')}x{metrics0.get('height', '?')})."
             ),
             'timestampOffsetSeconds': float(scene_obs.get('timestampOffsetSeconds') or 0.0),
-            'modelEngine': f'OpenCV + BLIP + Groq ({settings.groq_model})',
+            'modelEngine': f'OpenCV + Groq ({settings.groq_model})' if blip_skipped_reason else f'OpenCV + BLIP + Groq ({settings.groq_model})',
         })
     elif len(observations) == 0 and frame_reports:
-        first_caption = frame_reports[0].get('blipCaption') or 'Scene inspected without above-threshold RT-DETR objects.'
+        first_caption = frame_reports[0].get('blipCaption') or ''
+        metrics0 = frame_reports[0].get('opencvMetrics', {})
+        desc = (
+            f'BLIP scene caption: "{first_caption}". No RT-DETR objects exceeded confidence threshold {settings.detection_threshold}.'
+            if first_caption
+            else (
+                f'OpenCV inspected {metrics0.get("width", "?")}x{metrics0.get("height", "?")} frame '
+                f'(luminance={metrics0.get("meanLuminance", "?")}, sharpness={metrics0.get("sharpnessLaplacianVar", "?")}). '
+                f'No RT-DETR objects exceeded confidence threshold {settings.detection_threshold}.'
+                + (f' Notice: {blip_skipped_reason}' if blip_skipped_reason else '')
+            )
+        )
         observations.append({
-            'label': 'BLIP Visual Scene Observation',
+            'label': 'BLIP Visual Scene Observation' if first_caption else 'OpenCV & RT-DETR Scene Inspection',
             'category': 'Scene Context',
             'confidence': 0.7,
-            'description': f'BLIP scene caption: "{first_caption}". No RT-DETR objects exceeded confidence threshold {settings.detection_threshold}.',
+            'description': desc,
             'timestampOffsetSeconds': float(frame_reports[0].get('timestampOffsetSeconds') or 0.0),
             'modelEngine': default_engine,
         })
@@ -171,8 +188,14 @@ def _merge_visual_detections_with_groq(
     return observations
 
 
-def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
-    """Dispatch exhibit payload to the mandatory PS AI stack based on resolved MIME and modality."""
+def run_evidence_analysis(
+    payload: dict[str, Any],
+    progress_cb: Callable[[str], None] | None = None,
+) -> dict[str, Any]:
+    """Dispatch exhibit payload to the mandatory PS AI stack with timing & memory telemetry."""
+    total_t0 = time.perf_counter()
+    rss_initial = get_process_rss_mb()
+
     file_name = str(payload.get('fileName') or '').strip()
     modality = str(payload.get('modality') or '').strip()
     declared_mime = str(payload.get('mimeType') or '').strip().lower()
@@ -186,7 +209,11 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
     raw_bytes: bytes | None = None
     resolved_mime = declared_mime or (mimetypes.guess_type(file_name)[0] or 'text/plain')
     if isinstance(base64_data, str) and base64_data.strip():
+        if progress_cb:
+            progress_cb('Decoding uploaded evidence payload...')
         raw_bytes, resolved_mime = decode_base64_payload(base64_data, declared_mime, file_name)
+    # Free base64 payload early so memory is available for CV/ASR models.
+    base64_data = None
 
     _, ext = os.path.splitext(file_name)
     suffix = ext or '.bin'
@@ -194,38 +221,83 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
 
     # 1. Image bytes (including keyframe images like EV-9041)
     if raw_bytes is not None and resolved_mime.startswith('image/'):
-        vision_res = analyze_image_bytes(raw_bytes)
+        vision_res = analyze_image_bytes(raw_bytes, progress_cb=progress_cb)
+        raw_bytes = None
+        release_memory()
+
+        blip_skipped_reason = (
+            vision_res['blipStatus'] if vision_res.get('blipStatus') != 'completed' else None
+        )
+        if progress_cb:
+            progress_cb(f'Synthesizing forensic findings via Groq ({settings.groq_model})...')
+        t_groq0 = time.perf_counter()
         groq_res = synthesize_visual_forensics(
             file_name=file_name,
             modality=modality or 'Image',
             prompt_focus=prompt_focus,
             frame_reports=vision_res['frames'],
         )
-        engine_tag = f'OpenCV + PyTorch (RT-DETR, BLIP) + Groq ({settings.groq_model})'
+        groq_ms = round((time.perf_counter() - t_groq0) * 1000)
+
+        engine_tag = (
+            f'OpenCV + PyTorch (RT-DETR) + Groq ({settings.groq_model})'
+            if blip_skipped_reason
+            else f'OpenCV + PyTorch (RT-DETR, BLIP) + Groq ({settings.groq_model})'
+        )
         observations = _merge_visual_detections_with_groq(
             frame_reports=vision_res['frames'],
             groq_result=groq_res,
             default_engine=engine_tag,
-            has_video_audio=bool(video_transcript),
+            blip_skipped_reason=blip_skipped_reason,
         )
+        timings = {
+            **vision_res['timings'],
+            'groqMs': groq_ms,
+            'totalMs': round((time.perf_counter() - total_t0) * 1000),
+        }
+        summary_text = str(groq_res.get('summary') or vision_res['frames'][0].get('blipCaption') or '')
+        if blip_skipped_reason:
+            note_text = f'[Notice: {blip_skipped_reason}]'
+            summary_text = f'{summary_text} {note_text}'.strip()
+
+        logger.info('[Pipeline] image=%s file=%s timings=%s rssFinalMb=%s',
+                    file_name, resolved_mime, timings, get_process_rss_mb())
         return {
             'model': engine_tag,
             'analyzedAt': analyzed_at,
-            'summary': str(groq_res.get('summary') or vision_res['frames'][0].get('blipCaption') or ''),
+            'summary': summary_text,
             'observations': observations,
             'pipelineDetails': {
                 'device': vision_res['device'],
                 'rtdetrModel': settings.rtdetr_model_id,
                 'blipModel': settings.blip_model_id,
+                'blipStatus': vision_res['blipStatus'],
                 'groqModel': settings.groq_model,
                 'opencvMetrics': vision_res['frames'][0].get('opencvMetrics'),
+                'timings': timings,
+                'memoryTelemetry': vision_res['memoryTelemetry'],
             },
         }
 
-    # 2. Video bytes (OpenCV keyframe extraction + RT-DETR + BLIP + optional Whisper audio)
+    # 2. Video bytes (OpenCV keyframe extraction + RT-DETR + optional BLIP + optional Whisper audio)
     if raw_bytes is not None and resolved_mime.startswith('video/'):
-        vision_res = analyze_video_bytes(raw_bytes, suffix=suffix if ext else '.mp4')
-        video_transcript = extract_video_transcript_best_effort(raw_bytes, suffix=suffix if ext else '.mp4')
+        vision_res = analyze_video_bytes(
+            raw_bytes, suffix=suffix if ext else '.mp4', progress_cb=progress_cb
+        )
+        whisper_audio = extract_video_audio_track(
+            raw_bytes, suffix=suffix if ext else '.mp4', progress_cb=progress_cb
+        )
+        raw_bytes = None
+        release_memory()
+
+        video_transcript = whisper_audio['transcript'] if whisper_audio else None
+        blip_skipped_reason = (
+            vision_res['blipStatus'] if vision_res.get('blipStatus') != 'completed' else None
+        )
+
+        if progress_cb:
+            progress_cb(f'Synthesizing multimodal timeline via Groq ({settings.groq_model})...')
+        t_groq0 = time.perf_counter()
         groq_res = synthesize_visual_forensics(
             file_name=file_name,
             modality=modality or 'CCTV Video',
@@ -233,17 +305,38 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
             frame_reports=vision_res['frames'],
             video_transcript=video_transcript,
         )
-        engine_tag = f'OpenCV + PyTorch (RT-DETR, BLIP' + (', Whisper' if video_transcript else '') + f') + Groq ({settings.groq_model})'
+        groq_ms = round((time.perf_counter() - t_groq0) * 1000)
+
+        models_used = ['RT-DETR']
+        if not blip_skipped_reason:
+            models_used.append('BLIP')
+        if video_transcript:
+            models_used.append('Whisper')
+        engine_tag = f"OpenCV + PyTorch ({', '.join(models_used)}) + Groq ({settings.groq_model})"
+
         observations = _merge_visual_detections_with_groq(
             frame_reports=vision_res['frames'],
             groq_result=groq_res,
             default_engine=engine_tag,
             has_video_audio=bool(video_transcript),
+            blip_skipped_reason=blip_skipped_reason,
         )
+        timings = {
+            **vision_res['timings'],
+            **(whisper_audio['timings'] if whisper_audio else {}),
+            'groqMs': groq_ms,
+            'totalMs': round((time.perf_counter() - total_t0) * 1000),
+        }
+        summary_text = str(groq_res.get('summary') or '')
+        if blip_skipped_reason:
+            note_text = f'[Notice: {blip_skipped_reason}]'
+            summary_text = f'{summary_text} {note_text}'.strip()
+
+        logger.info('[Pipeline] video=%s timings=%s rssFinalMb=%s', file_name, timings, get_process_rss_mb())
         return {
             'model': engine_tag,
             'analyzedAt': analyzed_at,
-            'summary': str(groq_res.get('summary') or ''),
+            'summary': summary_text,
             'transcript': video_transcript or None,
             'observations': observations,
             'pipelineDetails': {
@@ -252,8 +345,11 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
                 'durationSeconds': vision_res['durationSeconds'],
                 'rtdetrModel': settings.rtdetr_model_id,
                 'blipModel': settings.blip_model_id,
+                'blipStatus': vision_res['blipStatus'],
                 'whisperModel': settings.whisper_model_size if video_transcript else None,
                 'groqModel': settings.groq_model,
+                'timings': timings,
+                'memoryTelemetry': vision_res['memoryTelemetry'],
             },
         }
 
@@ -262,14 +358,22 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
         transcript = text_snippet
         segments: list[dict[str, Any]] = []
         used_whisper = False
+        audio_timings: dict[str, int] = {}
+        audio_mem: dict[str, int] = {'rssStartMb': rss_initial}
 
         if raw_bytes is not None:
             try:
-                whisper_res = transcribe_audio_bytes(raw_bytes, suffix=suffix if ext else '.wav')
+                whisper_res = transcribe_audio_bytes(
+                    raw_bytes, suffix=suffix if ext else '.wav', progress_cb=progress_cb
+                )
+                raw_bytes = None
                 transcript = whisper_res['transcript']
                 segments = whisper_res['segments']
+                audio_timings = whisper_res.get('timings', {})
+                audio_mem = whisper_res.get('memoryTelemetry', audio_mem)
                 used_whisper = True
             except AudioDecodeError:
+                raw_bytes = None
                 if not text_snippet:
                     raise
 
@@ -280,14 +384,28 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
                 'summary': 'Whisper detected no audible speech segments in this audio recording.',
                 'transcript': '',
                 'observations': [],
+                'pipelineDetails': {
+                    'timings': {**audio_timings, 'totalMs': round((time.perf_counter() - total_t0) * 1000)},
+                    'memoryTelemetry': audio_mem,
+                },
             }
 
+        if progress_cb:
+            progress_cb(f'Extracting acoustic findings via Groq ({settings.groq_model})...')
+        t_groq0 = time.perf_counter()
         groq_res = synthesize_audio_forensics(
             file_name=file_name,
             prompt_focus=prompt_focus,
             transcript=transcript,
             segments=segments,
         )
+        groq_ms = round((time.perf_counter() - t_groq0) * 1000)
+        timings = {
+            **audio_timings,
+            'groqMs': groq_ms,
+            'totalMs': round((time.perf_counter() - total_t0) * 1000),
+        }
+
         engine_tag = (
             f'Whisper ({settings.whisper_model_size}) + Groq ({settings.groq_model})'
             if used_whisper
@@ -306,12 +424,19 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
             for o in raw_obs
             if isinstance(o, dict)
         ]
+        logger.info('[Pipeline] audio=%s timings=%s rssFinalMb=%s', file_name, timings, get_process_rss_mb())
         return {
             'model': engine_tag,
             'analyzedAt': analyzed_at,
             'summary': str(groq_res.get('summary') or ''),
             'transcript': transcript,
             'observations': observations,
+            'pipelineDetails': {
+                'whisperModel': settings.whisper_model_size if used_whisper else None,
+                'groqModel': settings.groq_model,
+                'timings': timings,
+                'memoryTelemetry': audio_mem,
+            },
         }
 
     # 4. PDF, Text Documents, CSV, Device Logs -> Groq LLM
@@ -321,16 +446,23 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
             document_text = _extract_pdf_text(raw_bytes)
         elif not document_text:
             document_text = raw_bytes.decode('utf-8', errors='replace')
+        raw_bytes = None
 
     if not document_text.strip():
         raise PayloadValidationError('No readable text content was available for document/log analysis.')
 
+    if progress_cb:
+        progress_cb(f'Analyzing document/log records via Groq ({settings.groq_model})...')
+    t_groq0 = time.perf_counter()
     groq_res = analyze_document_forensics(
         file_name=file_name,
         modality=modality or 'Document',
         text_content=document_text,
         prompt_focus=prompt_focus,
     )
+    groq_ms = round((time.perf_counter() - t_groq0) * 1000)
+    timings = {'groqMs': groq_ms, 'totalMs': round((time.perf_counter() - total_t0) * 1000)}
+
     engine_tag = f'Groq ({settings.groq_model})'
     observations = [
         {
@@ -349,4 +481,9 @@ def run_evidence_analysis(payload: dict[str, Any]) -> dict[str, Any]:
         'analyzedAt': analyzed_at,
         'summary': str(groq_res.get('summary') or ''),
         'observations': observations,
+        'pipelineDetails': {
+            'groqModel': settings.groq_model,
+            'timings': timings,
+            'memoryTelemetry': {'rssStartMb': rss_initial, 'rssEndMb': get_process_rss_mb()},
+        },
     }

@@ -134,17 +134,26 @@ export const CaseWorkspaceScreen: React.FC = () => {
         })),
       ];
 
-      const res = await fetch('/api/ai/investigator-query', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          caseId: activeCase.id,
-          caseTitle: activeCase.title,
-          question: queryText.trim(),
-          contextItems,
-        }),
-      });
-      const textBody = await res.text();
+      const controller = new AbortController();
+      const timeoutTimer = window.setTimeout(() => controller.abort(), 45000);
+      let res: Response;
+      let textBody: string;
+      try {
+        res = await fetch('/api/ai/investigator-query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            caseId: activeCase.id,
+            caseTitle: activeCase.title,
+            question: queryText.trim(),
+            contextItems,
+          }),
+        });
+        textBody = await res.text();
+      } finally {
+        window.clearTimeout(timeoutTimer);
+      }
       let data: {
         answer?: string;
         citedIds?: string[];
@@ -167,7 +176,11 @@ export const CaseWorkspaceScreen: React.FC = () => {
         model: data.model,
       });
     } catch (err) {
-      setQueryError(err instanceof Error ? err.message : 'Investigator query failed.');
+      if (err instanceof Error && err.name === 'AbortError') {
+        setQueryError('Investigator query timed out after 45 seconds. Please try again.');
+      } else {
+        setQueryError(err instanceof Error ? err.message : 'Investigator query failed.');
+      }
     } finally {
       setQueryLoading(false);
     }

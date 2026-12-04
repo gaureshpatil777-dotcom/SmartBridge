@@ -20,6 +20,7 @@ export const EvidenceAnalysisScreen: React.FC = () => {
     currentUser,
     verifyObservation,
     rejectObservation,
+    analysisStage,
     runAiAnalysisOnEvidence,
     settings,
     navigate,
@@ -652,6 +653,13 @@ export const EvidenceAnalysisScreen: React.FC = () => {
                 {analyzing ? 'Analyzing...' : 'Run AI Analysis'}
               </button>
             </div>
+
+            {analyzing && (
+              <div className="p-2.5 rounded-lg bg-ai-violet/10 border border-ai-violet/30 text-xs text-ai-violet dark:text-violet-300 flex items-center gap-2">
+                <span className="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>
+                <span>{analysisStage || 'Running multimodal AI analysis...'}</span>
+              </div>
+            )}
 
             {analysisError && (
               <div className="p-2.5 rounded-lg bg-status-critical/15 border border-status-critical/40 text-xs text-red-700 dark:text-red-300">

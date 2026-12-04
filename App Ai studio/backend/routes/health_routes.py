@@ -1,7 +1,6 @@
-"""Health & diagnostic routes exposing live Flask, Groq, OpenCV, PyTorch, RT-DETR, BLIP, and Whisper readiness."""
+"""Health & diagnostic routes exposing live Flask, cgroup memory, Groq, CV, and ASR readiness."""
 
 from datetime import datetime, timezone
-import os
 import platform
 import time
 from flask import Blueprint, jsonify
@@ -9,52 +8,17 @@ from flask import Blueprint, jsonify
 from backend.config import settings
 from backend.services.audio_service import get_audio_status
 from backend.services.groq_service import is_groq_sdk_available
+from backend.services.job_manager import get_active_job_count
+from backend.services.memory_utils import get_process_rss_mb
 from backend.services.vision_service import get_vision_status
 
 health_bp = Blueprint('health', __name__)
 _START_TIME = time.monotonic()
 
 
-def _get_memory_mb() -> int:
-    """Return approximate process RSS memory in MB using Python stdlib only."""
-    try:
-        if os.name == 'nt':
-            import ctypes
-            from ctypes import wintypes
-
-            class _ProcessMemoryCounters(ctypes.Structure):
-                _fields_ = [
-                    ('cb', wintypes.DWORD),
-                    ('PageFaultCount', wintypes.DWORD),
-                    ('PeakWorkingSetSize', ctypes.c_size_t),
-                    ('WorkingSetSize', ctypes.c_size_t),
-                    ('QuotaPeakPagedPoolUsage', ctypes.c_size_t),
-                    ('QuotaPagedPoolUsage', ctypes.c_size_t),
-                    ('QuotaPeakNonPagedPoolUsage', ctypes.c_size_t),
-                    ('QuotaNonPagedPoolUsage', ctypes.c_size_t),
-                    ('PagefileUsage', ctypes.c_size_t),
-                    ('PeakPagefileUsage', ctypes.c_size_t),
-                ]
-
-            counters = _ProcessMemoryCounters()
-            counters.cb = ctypes.sizeof(counters)
-            handle = ctypes.windll.kernel32.GetCurrentProcess()
-            if ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb):
-                return round(counters.WorkingSetSize / (1024 * 1024))
-        else:
-            import resource
-            rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-            if os.uname().sysname == 'Darwin':
-                return round(rss / (1024 * 1024))
-            return round(rss / 1024)
-    except Exception:
-        pass
-    return 0
-
-
 @health_bp.get('/api/health')
 def health_check():
-    """Return runtime health, Groq API configuration state, and AI service readiness."""
+    """Return runtime health, cgroup constraints, Groq status, and AI pipeline readiness without loading models."""
     groq_sdk_installed = is_groq_sdk_available()
     vision_status = get_vision_status()
     audio_status = get_audio_status()
@@ -65,7 +29,13 @@ def health_check():
         'uptimeSeconds': round(time.monotonic() - _START_TIME),
         'pythonVersion': platform.python_version(),
         'framework': 'Python + Flask',
-        'memoryMb': _get_memory_mb(),
+        'memoryMb': get_process_rss_mb(),
+        'containerResources': {
+            'memoryLimitMb': settings.container_memory_limit_mb,
+            'lowMemoryMode': settings.low_memory_mode,
+            'sequentialModels': settings.sequential_models,
+            'activeAnalysisJobs': get_active_job_count(),
+        },
         'aiService': {
             'configured': settings.groq_configured and groq_sdk_installed,
             'provider': 'Groq LLM',

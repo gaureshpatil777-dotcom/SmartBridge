@@ -143,6 +143,7 @@ interface AppContextValue {
     capturedAt: string;
     tags: string[];
   }) => Promise<EvidenceItem>;
+  analysisStage: string;
   runAiAnalysisOnEvidence: (evidenceId: string, promptFocus?: string) => Promise<void>;
 
   verifyObservation: (observationId: string) => Promise<void>;
@@ -279,6 +280,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [settings, setSettings] = useState<SystemSettings>(SEED_SETTINGS);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [analysisStage, setAnalysisStage] = useState<string>('');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -658,11 +660,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const updatingItem: EvidenceItem = { ...target, status: 'Processing' };
       setEvidence((prev) => prev.map((e) => (e.id === evidenceId ? updatingItem : e)));
 
-      let data: {
+      type AnalysisResponsePayload = {
         model?: string;
         summary?: string;
         transcript?: string;
         error?: string;
+        jobId?: string;
+        status?: string;
+        stage?: string;
+        pipelineDetails?: {
+          blipStatus?: string;
+        };
         observations?: Array<{
           label: string;
           category: string;
@@ -674,24 +682,39 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }>;
       };
 
-      try {
-        const res = await fetch('/api/ai/analyze-evidence', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            evidenceId: target.id,
-            fileName: target.fileName,
-            modality: target.modality,
-            mimeType,
-            base64Data,
-            textSnippet,
-            promptFocus,
-          }),
-        });
+      let data: AnalysisResponsePayload;
+      setAnalysisStage('Uploading exhibit to Python/Flask pipeline...');
 
-        const textBody = await res.text();
+      try {
+        const submitController = new AbortController();
+        const submitTimer = window.setTimeout(() => submitController.abort(), 45000);
+        let res: Response;
+        let textBody: string;
         try {
-          data = JSON.parse(textBody);
+          res = await fetch('/api/ai/analyze-evidence?async=1', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: submitController.signal,
+            body: JSON.stringify({
+              async: true,
+              evidenceId: target.id,
+              fileName: target.fileName,
+              modality: target.modality,
+              mimeType,
+              base64Data,
+              textSnippet,
+              promptFocus,
+            }),
+          });
+          textBody = await res.text();
+          base64Data = undefined;
+        } finally {
+          window.clearTimeout(submitTimer);
+        }
+
+        let initialData: AnalysisResponsePayload;
+        try {
+          initialData = JSON.parse(textBody) as AnalysisResponsePayload;
         } catch {
           throw new Error(
             res.ok
@@ -700,13 +723,107 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           );
         }
 
-        if (!res.ok) {
-          throw new Error(data.error || `AI analysis request failed (${res.status}).`);
+        if (res.status === 202 && initialData.jobId) {
+          const jobId = initialData.jobId;
+          const pollDeadline = Date.now() + 240000;
+          let consecutiveFailures = 0;
+          setAnalysisStage(initialData.stage || 'Queued for multimodal analysis...');
+
+          while (true) {
+            if (Date.now() > pollDeadline) {
+              throw new Error(
+                'Multimodal analysis timed out after 4 minutes. On CPU-only hosts, retry with a shorter clip or check Render logs.',
+              );
+            }
+
+            await new Promise<void>((resolve) => window.setTimeout(resolve, 1500));
+
+            const pollController = new AbortController();
+            const pollTimer = window.setTimeout(() => pollController.abort(), 15000);
+            let pollRes: Response;
+            let pollText: string;
+            try {
+              pollRes = await fetch(`/api/ai/jobs/${encodeURIComponent(jobId)}`, {
+                method: 'GET',
+                signal: pollController.signal,
+              });
+              pollText = await pollRes.text();
+            } catch (pollNetErr) {
+              consecutiveFailures += 1;
+              if (consecutiveFailures >= 5) {
+                throw new Error(
+                  pollNetErr instanceof Error && pollNetErr.name === 'AbortError'
+                    ? 'Lost contact with analysis worker while polling job status.'
+                    : 'Analysis worker stopped responding. Check backend memory or logs.',
+                );
+              }
+              continue;
+            } finally {
+              window.clearTimeout(pollTimer);
+            }
+
+            if (pollRes.status === 404) {
+              throw new Error(
+                'Background analysis job expired or the backend worker restarted (possible out-of-memory limit on host).',
+              );
+            }
+
+            let jobSnapshot: {
+              status?: string;
+              stage?: string;
+              error?: string;
+              elapsedMs?: number;
+              result?: AnalysisResponsePayload;
+            };
+            try {
+              jobSnapshot = JSON.parse(pollText);
+            } catch {
+              consecutiveFailures += 1;
+              if (consecutiveFailures >= 5) {
+                throw new Error(`Analysis polling failed with status (${pollRes.status}).`);
+              }
+              continue;
+            }
+
+            if (!pollRes.ok) {
+              consecutiveFailures += 1;
+              if (consecutiveFailures >= 5) {
+                throw new Error(
+                  jobSnapshot.error || `Analysis polling failed with status (${pollRes.status}).`,
+                );
+              }
+              continue;
+            }
+
+            consecutiveFailures = 0;
+            if (jobSnapshot.stage) {
+              const sec = jobSnapshot.elapsedMs ? ` (${Math.round(jobSnapshot.elapsedMs / 1000)}s)` : '';
+              setAnalysisStage(`${jobSnapshot.stage}${sec}`);
+            }
+
+            if (jobSnapshot.status === 'completed' && jobSnapshot.result) {
+              data = jobSnapshot.result;
+              break;
+            }
+            if (jobSnapshot.status === 'failed') {
+              throw new Error(jobSnapshot.error || 'Multimodal analysis job failed.');
+            }
+          }
+        } else {
+          if (!res.ok) {
+            throw new Error(initialData.error || `AI analysis request failed (${res.status}).`);
+          }
+          data = initialData;
         }
       } catch (err) {
         const reverted: EvidenceItem = { ...target, status: target.status };
         setEvidence((prev) => prev.map((e) => (e.id === evidenceId ? reverted : e)));
+        if (err instanceof Error && err.name === 'AbortError') {
+          throw new Error('Request timed out while uploading evidence to the backend.');
+        }
         throw err instanceof Error ? err : new Error('AI analysis request failed.');
+      } finally {
+        setAnalysisStage('');
       }
 
       const now = new Date().toISOString();
@@ -778,8 +895,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
       pushToast({
         title: `Analysis Complete (${newObservations.length} Observations)`,
-        description: 'All AI findings queued as Pending Review.',
-        variant: 'success',
+        description: data.pipelineDetails?.blipStatus?.startsWith('skipped_insufficient_ram')
+          ? 'RT-DETR + Groq completed; BLIP captioning skipped due to 512 MB container memory limit.'
+          : 'All AI findings queued as Pending Review.',
+        variant: data.pipelineDetails?.blipStatus?.startsWith('skipped_insufficient_ram')
+          ? 'warning'
+          : 'success',
       });
     },
     [evidence, observations, timeline, appendAudit, pushToast],
@@ -1385,6 +1506,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     createCase,
     updateCaseStatus,
     uploadEvidence,
+    analysisStage,
     runAiAnalysisOnEvidence,
     verifyObservation,
     rejectObservation,

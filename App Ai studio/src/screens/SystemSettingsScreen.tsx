@@ -40,13 +40,19 @@ export const SystemSettingsScreen: React.FC = () => {
     memoryMb: number;
     pythonVersion?: string;
     framework?: string;
+    containerResources?: {
+      memoryLimitMb: number | null;
+      lowMemoryMode: boolean;
+      sequentialModels: boolean;
+      activeAnalysisJobs: number;
+    };
     aiService: { configured: boolean; provider?: string; model: string };
     pipelines?: {
       groq?: { available: boolean; configured: boolean; model: string };
       opencv?: { available: boolean };
-      pytorch?: { available: boolean; device?: string };
+      pytorch?: { available: boolean; device?: string; numThreads?: number };
       rtdetr?: { available: boolean; loaded: boolean; modelId: string };
-      blip?: { available: boolean; loaded: boolean; modelId: string };
+      blip?: { available: boolean; loaded: boolean; enabled?: boolean; modelId: string };
       whisper?: { available: boolean; loaded: boolean; modelSize: string; ffmpegAvailable?: boolean };
     };
   } | null>(null);
@@ -499,6 +505,11 @@ export const SystemSettingsScreen: React.FC = () => {
                 </div>
                 <div className="text-[11px] font-mono text-slate-400">
                   Target Groq Model: {healthResult?.aiService?.model || 'openai/gpt-oss-120b'}
+                  {healthResult?.containerResources?.memoryLimitMb
+                    ? ` · Container RAM: ${healthResult.containerResources.memoryLimitMb} MB (${
+                        healthResult.containerResources.lowMemoryMode ? 'Sequential Low-Memory Mode' : 'Standard'
+                      })`
+                    : ''}
                 </div>
                 {healthResult?.pipelines && (
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
@@ -525,7 +536,11 @@ export const SystemSettingsScreen: React.FC = () => {
                     <div className="p-2 rounded bg-white dark:bg-surface-container border border-slate-200/70 dark:border-outline-variant/40">
                       <span className="text-slate-400">BLIP: </span>
                       <span className="font-semibold">
-                        {healthResult.pipelines.blip?.available ? 'Ready' : 'Missing'}
+                        {healthResult.pipelines.blip?.available
+                          ? healthResult.pipelines.blip.enabled === false
+                            ? 'Guarded (512 MB RAM)'
+                            : 'Ready'
+                          : 'Missing'}
                       </span>
                     </div>
                     <div className="p-2 rounded bg-white dark:bg-surface-container border border-slate-200/70 dark:border-outline-variant/40">

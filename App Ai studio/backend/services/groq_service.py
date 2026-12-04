@@ -189,7 +189,11 @@ def _get_groq_client():
         raise GroqConfigurationError(
             'Python package "groq" is not installed. Run: pip install -r backend/requirements.txt'
         ) from exc
-    return Groq(api_key=settings.groq_api_key)
+    return Groq(
+        api_key=settings.groq_api_key,
+        timeout=settings.groq_timeout_sec,
+        max_retries=1,
+    )
 
 
 def _chat_json(

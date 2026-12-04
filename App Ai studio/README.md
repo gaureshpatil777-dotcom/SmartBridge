@@ -82,18 +82,28 @@ The project includes a multi-stage [Dockerfile](Dockerfile) and [.dockerignore](
 ### Render Environment Variables
 * `GROQ_API_KEY` *(required)* — Your secret Groq API key (backend only).
 * `GROQ_MODEL` *(recommended)* — `openai/gpt-oss-120b`
-* Optional overrides: `RTDETR_MODEL_ID` (`PekingU/rtdetr_r50vd`), `BLIP_MODEL_ID` (`Salesforce/blip-image-captioning-base`), `WHISPER_MODEL_SIZE` (`base`), `MAX_VIDEO_FRAMES` (`6`), `MAX_UPLOAD_MB` (`50`), `HF_HOME` (`/app/.cache/huggingface`), `XDG_CACHE_HOME` (`/app/.cache`).
+* Optional overrides:
+  * `LOW_MEMORY_MODE` (auto-enabled when container cgroup RAM `<= 768 MB`)
+  * `SEQUENTIAL_MODELS` (auto-enabled `<= 2048 MB` — unloads each ML model + calls `malloc_trim(0)` before loading the next)
+  * `ENABLE_BLIP_IN_LOW_MEM` (`false` by default on `<= 768 MB` containers because `Salesforce/blip-image-captioning-base` is `944 MB`)
+  * `RTDETR_MODEL_ID` (`PekingU/rtdetr_r18vd` in low-memory mode / `PekingU/rtdetr_r50vd` standard)
+  * `BLIP_MODEL_ID` (`Salesforce/blip-image-captioning-base`)
+  * `WHISPER_MODEL_SIZE` (`tiny` in low-memory mode / `base` standard)
+  * `MAX_IMAGE_DIM` (`960` low-memory / `1280` standard), `MAX_VIDEO_FRAMES` (`3` low-memory / `6` standard), `TORCH_NUM_THREADS` (`1` low-memory / `2` standard), `MAX_UPLOAD_MB` (`50`)
+  * `HF_HOME` (`/app/.cache/huggingface`), `XDG_CACHE_HOME` (`/app/.cache`)
 
 ---
 
 ## Known Dependencies & Technical Limitations
 
-1. **Container Memory Limits (Critical on Render Free/Starter Tiers)**:
-   - Loading CPU PyTorch + RT-DETR (`rtdetr_r50vd`) + BLIP (`blip-image-captioning-base`) + Whisper (`base`) into RAM requires roughly **1.5–2.5 GB+ peak memory**. Render's **512 MB Free / Starter tiers will OOM** once vision/audio models load; choose **Standard (2 GB+ RAM)** or **Pro** for live vision + Whisper workloads, or configure smaller model variants (`PekingU/rtdetr_r18vd`, `WHISPER_MODEL_SIZE=tiny`).
-2. **First-Run Model Weight Downloads & Ephemeral Storage**:
-   - Weights are **not** baked into the Docker image (`Dockerfile` keeps them lazy-loaded into `/app/.cache`). First-request analysis downloads weights from HuggingFace/OpenAI and can hit cold-start latency. On Render, `/app/.cache` is ephemeral across redeploys/restarts unless a Persistent Disk is mounted at `/app/.cache`.
-3. **CPU Inference Latency**:
-   - CPU-only PyTorch prevents multi-GB CUDA dependencies, so multi-frame video analysis (`MAX_VIDEO_FRAMES=6`) and longer audio clips run slower on CPU than GPU (`gunicorn` uses `--timeout 180` to accommodate this).
+1. **512 MB Render Free Container Constraints (Hard Hosting Limit)**:
+   - Even with sequential unloading (`gc.collect()` + `malloc_trim(0)`), **`Salesforce/blip-image-captioning-base` (`944 MB` `pytorch_model.bin`) physically exceeds Render Free's 512 MB cgroup RAM limit** and would trigger an OS kernel `SIGKILL` (`502 Bad Gateway`). On `<= 768 MB` containers, the backend automatically switches to `PekingU/rtdetr_r18vd` (`77.2 MB`) + `whisper tiny` (`72.1 MB`) sequentially and guards/skips BLIP unless `ENABLE_BLIP_IN_LOW_MEM=true` or you upgrade to **Render Standard (2 GB+ RAM)** / **OCI Ampere A1 (12 GB)**.
+2. **Async Background Job Processing (`?async=1` + `/api/ai/jobs/<job_id>`)**:
+   - Render Free allocates `0.1 vCPU` and imposes a `~100s` proxy timeout on synchronous HTTP calls. The frontend submits `POST /api/ai/analyze-evidence?async=1` (`202 Accepted`) and polls `GET /api/ai/jobs/<job_id>` while a single-worker `ThreadPoolExecutor` processes one ML job at a time.
+3. **First-Run Model Weight Downloads & Ephemeral Storage**:
+   - Weights are **not** baked into the Docker image (`Dockerfile` keeps them lazy-loaded into `/app/.cache`). On Render Free, `/app/.cache` resets whenever the container spins down or restarts (Render Persistent Disks require paid plans).
+4. **CPU Inference Latency**:
+   - CPU-only PyTorch avoids multi-GB CUDA wheels, so `0.1 vCPU` execution on Render Free takes longer than dedicated instances; external HuggingFace (`90s`) and Groq (`40s`) timeouts prevent indefinite stalls.
 4. **Lockfile Status (`bun.lock` vs `package-lock.json`)**:
    - `package-lock.json` is not present locally, and `bun.lock` in the folder dates from the pre-migration Express/Gemini scaffold. The `Dockerfile` installs directly from `package.json` using `npm install --include=dev`. Once Node.js is available locally, run `npm install` to generate `package-lock.json` if deterministic lockfile builds are desired later.
 5. **Audio/Video Codecs**:

@@ -1,5 +1,6 @@
 """CrimeVision Flask application factory and entrypoint."""
 
+import logging
 from pathlib import Path
 import sys
 
@@ -15,6 +16,12 @@ from backend.config import settings
 from backend.routes.ai_routes import ai_bp
 from backend.routes.health_routes import health_bp
 
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s [%(name)s] %(message)s',
+)
+logger = logging.getLogger('crimevision.app')
+
 
 def create_app() -> Flask:
     """Create and configure the CrimeVision Flask application."""
@@ -26,6 +33,17 @@ def create_app() -> Flask:
 
     app.register_blueprint(health_bp)
     app.register_blueprint(ai_bp)
+
+    logger.info(
+        'Initialized CrimeVision Flask (cgroupLimitMb=%s lowMemoryMode=%s sequentialModels=%s allowBlip=%s rtdetr=%s whisper=%s groq=%s)',
+        settings.container_memory_limit_mb,
+        settings.low_memory_mode,
+        settings.sequential_models,
+        settings.allow_blip,
+        settings.rtdetr_model_id,
+        settings.whisper_model_size,
+        settings.groq_model,
+    )
 
     @app.errorhandler(RequestEntityTooLarge)
     def handle_payload_too_large(_err):
