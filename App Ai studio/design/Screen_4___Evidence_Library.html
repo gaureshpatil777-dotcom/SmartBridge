@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — Evidence Library</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "ai-violet": "#7C3AED",
+            "on-tertiary-fixed-variant": "#5a00c6",
+            "surface-container-high": "#232a3b",
+            "surface-container-lowest": "#070e1e",
+            "on-primary-container": "#eeefff",
+            "on-secondary-container": "#00424e",
+            "on-secondary-fixed": "#001f26",
+            "secondary-fixed-dim": "#4cd7f6",
+            "inverse-surface": "#dce2f9",
+            "tertiary": "#d2bbff",
+            "outline": "#8d90a0",
+            "secondary-container": "#03b5d3",
+            "surface-container": "#191f30",
+            "primary-container": "#2563eb",
+            "on-primary": "#002a78",
+            "on-error-container": "#ffdad6",
+            "status-critical": "#EF4444",
+            "on-background": "#dce2f9",
+            "background": "#0c1323",
+            "on-tertiary": "#3f008e",
+            "on-tertiary-fixed": "#25005a",
+            "surface-tint": "#b4c5ff",
+            "secondary": "#4cd7f6",
+            "tertiary-fixed-dim": "#d2bbff",
+            "tertiary-container": "#8343f4",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-surface": "#dce2f9",
+            "on-secondary": "#003640",
+            "primary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#00174b",
+            "surface-container-highest": "#2e3446",
+            "outline-variant": "#434655",
+            "on-primary-fixed-variant": "#003ea8",
+            "inverse-primary": "#0053db",
+            "surface-variant": "#2e3446",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#004e5c",
+            "electric-blue": "#2563EB",
+            "status-pending": "#F59E0B",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c3c6d7",
+            "surface-container-low": "#141b2c",
+            "inverse-on-surface": "#293041",
+            "primary": "#b4c5ff",
+            "forensic-cyan": "#06B6D4",
+            "tertiary-fixed": "#eaddff",
+            "on-error": "#690005",
+            "status-verified": "#10B981",
+            "surface-dim": "#0c1323",
+            "on-tertiary-container": "#f7edff",
+            "surface-bright": "#32394b",
+            "surface": "#0c1323",
+            "secondary-fixed": "#acedff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "mono-md": ["JetBrains Mono"],
+            "label-md": ["Inter"],
+            "mono-sm": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Midnight Radial Depth Lighting */
+    html.dark .midnight-canvas {
+      background-color: #0c1323;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(6, 182, 212, 0.08) 0%, transparent 55%);
+    }
+    html.dark .glass-panel {
+      background-color: rgba(20, 27, 44, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Light Mode: Soft Cool-Grey Depth & Layered White Surfaces */
+    html:not(.dark) body {
+      background-color: #eef2f6;
+      color: #0f172a;
+    }
+    html:not(.dark) .midnight-canvas {
+      background-color: #eef2f6;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(6, 182, 212, 0.05) 0%, transparent 55%);
+    }
+    html:not(.dark) .glass-panel {
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    }
+    html:not(.dark) .bg-surface-container-lowest { background-color: #f8fafc !important; }
+    html:not(.dark) .bg-surface-container-low { background-color: #ffffff !important; }
+    html:not(.dark) .bg-surface-container { background-color: #f1f5f9 !important; }
+    html:not(.dark) .bg-surface-container-high { background-color: #e2e8f0 !important; }
+    html:not(.dark) .bg-surface { background-color: #ffffff !important; }
+    html:not(.dark) .text-on-surface { color: #0f172a !important; }
+    html:not(.dark) .text-on-surface-variant { color: #475569 !important; }
+    html:not(.dark) .border-outline-variant { border-color: #cbd5e1 !important; }
+    html:not(.dark) .border-outline-variant\/60 { border-color: rgba(203, 213, 225, 0.7) !important; }
+    html:not(.dark) .border-outline-variant\/50 { border-color: rgba(203, 213, 225, 0.6) !important; }
+    html:not(.dark) .text-primary { color: #1d4ed8 !important; }
+    html:not(.dark) .text-secondary { color: #0284c7 !important; }
+    html:not(.dark) .bg-surface-container-lowest\/90 { background-color: rgba(248, 250, 252, 0.92) !important; }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3446;
+      border-radius: 3px;
+    }
+    html:not(.dark) ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #434655;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<div class="flex h-screen w-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 border-r border-outline-variant bg-surface-container-lowest transition-all duration-200 shrink-0" id="sidebar">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm py-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0 shadow-sm shadow-electric-blue/30">
+<img alt="CrimeVision Emblem" class="w-5 h-5 object-contain rounded" data-alt="Minimalist geometric forensic emblem icon for CrimeVision, featuring a stylized precision optical lens and digital grid in crisp white and cobalt blue on a dark navy background, clinical corporate aesthetic, flat vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0hBjYIn69igE13wKRkgy1Bb6NQ6whLFtyZ9h-TK7JvpxEWfGhv55e8IMib9R1in0Q3HNhZfenstEIl-rVG76tvj-9_qyv6KaV3VBLisA3gMQQ9FejCy4JlKYoojP68qo9t_jTki65u-wrYaaJI-P5eHdMqeFRn5mpm0CnL8fhiSDFGeBCJQzC6LOt5dXzkfXxx6QuhpG0YliPJckYBQgYAd0tv4FtQeDhNDmpv4I"/>
+</div>
+<div class="sidebar-text flex flex-col overflow-hidden">
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight leading-none">CrimeVision</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Forensic Platform</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Sidebar Navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="folder_managed">folder_managed</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Case Management</span>
+</a>
+<a aria-current="page" class="flex items-center gap-space-sm py-2 rounded-lg text-primary border-l-2 border-primary pl-space-sm bg-surface-container/80 hover:bg-surface-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="perm_media" data-weight="fill" style="font-variation-settings: 'FILL' 1;">perm_media</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Evidence Library</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="timeline">timeline</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Investigation Timeline</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="assignment">assignment</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Tasks &amp; Assignments</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="summarize">summarize</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Reports</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="manage_accounts">manage_accounts</span>
+<span class="sidebar-text font-label-md text-label-md truncate">User Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="settings">settings</span>
+<span class="sidebar-text font-label-md text-label-md truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Action -->
+<div class="pt-space-sm border-t border-outline-variant/50">
+<button class="w-full flex items-center gap-space-sm py-2 rounded-lg text-on-surface-variant pl-space-sm hover:bg-surface-container hover:text-on-surface transition-all duration-200" id="collapseSidebarBtn" type="button">
+<span class="material-symbols-outlined shrink-0" data-icon="dock_to_left">dock_to_left</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden midnight-canvas">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 border-b border-outline-variant glass-panel shrink-0">
+<!-- Left: Global Search & Quick Nav -->
+<div class="flex items-center gap-space-lg">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]" data-icon="search">search</span>
+<input class="w-full h-8 pl-9 pr-3 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-150" placeholder="Quick jump to Case ID or Hash..." type="text"/>
+</div>
+<nav aria-label="Top Navigation" class="hidden md:flex items-center gap-space-md">
+<a class="px-2 py-1 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">Dashboard</a>
+<a class="px-2 py-1 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#">Case Management</a>
+<a aria-current="page" class="px-2 py-1 rounded-lg text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors duration-150" href="#">Evidence Library</a>
+</nav>
+</div>
+<!-- Right: Utility Actions & Analyst Profile -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="Notifications" class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<button aria-label="Toggle Dark Mode" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" id="themeToggleBtn" type="button">
+<span class="material-symbols-outlined" data-icon="dark_mode" id="themeToggleIcon">dark_mode</span>
+</button>
+<div class="h-5 w-px bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-space-sm pl-1">
+<img alt="Forensic Analyst Avatar" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot portrait of a forensic intelligence analyst in dark clinical office attire, neutral dark slate background, soft studio lighting, sharp focus, corporate enterprise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWNr9VVMxkW5jY9ZmWd7KFxphjqTQwUtftZqW-5BG9EArPAi0u49GSOle3i6Unm0E6EuTK_HHJAQhrXyApVQklYzELaaq5U_nKTGjp8znVwm_eiatpPEAUtt-xxx2BgNIpUAKZhpxj1QjuyuCstJBfSAmm3Dnyv3UZvaK2295UBL5exV7Ui2JWb9JjC8SfzvgXkOpblxlZTVuqKHfuZZ68LhnLonYkGkNWiVLbkac"/>
+<div class="hidden lg:flex flex-col">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Det. M. Vance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Lead Forensics</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Canvas -->
+<main class="flex-1 overflow-y-auto px-margin py-space-md flex flex-col gap-space-md">
+<!-- Page Header: Title, Scope Toggle, View Toggle -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md">
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Evidence Library</h1>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-status-verified/10 border border-status-verified/30 font-mono-sm text-mono-sm text-status-verified">
+<span class="material-symbols-outlined text-[13px]" data-icon="lock">lock</span>
+                  WORM Vault
+                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Immutable chain-of-custody repository for multimodal digital evidence</p>
+</div>
+<!-- Scope Toggle -->
+<div aria-label="Evidence Scope Toggle" class="inline-flex items-center p-0.5 rounded-lg bg-surface-container-lowest border border-outline-variant" role="group">
+<button class="scope-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container transition-colors duration-150" id="scopeGlobalBtn" type="button">
+                Global Evidence Library
+              </button>
+<button class="scope-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" id="scopeCaseBtn" type="button">
+                Case: CV-2025-0842
+              </button>
+</div>
+</div>
+<!-- View Toggle -->
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums mr-1" id="resultCount">8 Items</span>
+<div aria-label="View Mode Toggle" class="inline-flex items-center p-0.5 rounded-lg bg-surface-container-lowest border border-outline-variant" role="group">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface transition-colors duration-150" id="tableViewBtn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="table_rows">table_rows</span>
+<span>Table View</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" id="gridViewBtn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="grid_view">grid_view</span>
+<span>Grid View</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Search & Filter Toolbar -->
+<section aria-label="Search and Filters" class="glass-panel border border-outline-variant rounded-xl p-space-md flex flex-wrap items-center gap-space-sm">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[260px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]" data-icon="search">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-150" id="evidenceSearch" placeholder="Search by Evidence ID, Filename, or Description..." type="text"/>
+</div>
+<!-- Filter Dropdowns -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<select class="h-9 px-3 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary" id="filterType">
+<option value="all">Evidence Type: All</option>
+<option value="Image">Image</option>
+<option value="Video">Video</option>
+<option value="Audio">Audio</option>
+<option value="Document">Document</option>
+</select>
+<select class="h-9 px-3 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary" id="filterStatus">
+<option value="all">Processing Status: All</option>
+<option value="Verified">Verified</option>
+<option value="AI Analyzed">AI Analyzed</option>
+<option value="Pending Review">Pending Review</option>
+<option value="Ingesting">Ingesting</option>
+</select>
+<select class="h-9 px-3 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary" id="filterDate">
+<option value="all">Upload Date: Any</option>
+<option value="24h">Last 24 Hours</option>
+<option value="7d">Last 7 Days</option>
+<option value="30d">Last 30 Days</option>
+</select>
+<select class="h-9 px-3 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary" id="filterSource">
+<option value="all">Source: All</option>
+<option value="CCTV Cam 04">CCTV Cam 04</option>
+<option value="Bodycam #12">Bodycam #12</option>
+<option value="Suspect Phone Dump">Suspect Phone Dump</option>
+<option value="Financial Subpoena">Financial Subpoena</option>
+</select>
+<select class="h-9 px-3 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary" id="filterUploader">
+<option value="all">Uploader: All</option>
+<option value="Det. M. Vance">Det. M. Vance</option>
+<option value="Tech. R. Chen">Tech. R. Chen</option>
+<option value="Sgt. K. Alverez">Sgt. K. Alverez</option>
+</select>
+</div>
+</section>
+<!-- TABLE VIEW -->
+<section class="glass-panel border border-outline-variant rounded-xl overflow-hidden flex-1 flex flex-col min-h-0" id="tableViewContainer">
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest/90 border-b border-outline-variant sticky top-0 z-10 backdrop-blur-md">
+<tr>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-20">Preview</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Evidence ID</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Filename &amp; Integrity</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Description</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Source</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Associated Case</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Upload Date</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Uploader</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Processing Status</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60" id="evidenceTableBody">
+<!-- Rows populated via JS for seamless Table/Grid sync -->
+</tbody>
+</table>
+</div>
+</section>
+<!-- GRID VIEW (Hidden by default) -->
+<section class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter pb-space-md" id="gridViewContainer">
+<!-- Cards populated via JS -->
+</section>
+</main>
+</div>
+</div>
+<script>
+    const evidenceData = [
+      {
+        id: "EV-9041",
+        sha256: "8f3a9c12...e4b7",
+        filename: "cam04_dock_entrance_0214.mp4",
+        type: "Video",
+        description: "Perimeter CCTV capture showing silver sedan arriving at Loading Bay 4.",
+        source: "CCTV Cam 04",
+        caseId: "CV-2025-0842",
+        uploadDate: "2025-02-18 09:14",
+        uploader: "Det. M. Vance",
+        status: "AI Analyzed",
+        thumbAlt: "Grainy night-vision security camera still frame of an industrial loading dock entrance with a silver sedan parked near a steel roll-up door, cool blue-slate monochromatic CCTV lighting, timestamp overlay, clinical forensic aesthetic."
+      },
+      {
+        id: "EV-9042",
+        sha256: "4d1e7b09...a2c8",
+        filename: "bodycam12_first_responder.mp4",
+        type: "Video",
+        description: "Initial officer walkthrough of east stairwell and breached keypad.",
+        source: "Bodycam #12",
+        caseId: "CV-2025-0842",
+        uploadDate: "2025-02-18 09:42",
+        uploader: "Sgt. K. Alverez",
+        status: "Verified",
+        thumbAlt: "Wide-angle police bodycam still frame of a dimly lit concrete commercial stairwell with an electronic keypad lock showing pry marks, cool fluorescent overhead lighting, realistic forensic evidence capture."
+      },
+      {
+        id: "EV-9043",
+        sha256: "c7b20f44...91d3",
+        filename: "img_latent_print_08.tiff",
+        type: "Image",
+        description: "High-res macro capture of partial thumbprint on glass partition.",
+        source: "Bodycam #12",
+        caseId: "CV-2025-0842",
+        uploadDate: "2025-02-18 10:05",
+        uploader: "Tech. R. Chen",
+        status: "Verified",
+        thumbAlt: "High-contrast forensic macro photograph of a dusted latent fingerprint on a dark glass surface, fine ridge details illuminated by oblique blue-white forensic light, clinical laboratory aesthetic."
+      },
+      {
+        id: "EV-9044",
+        sha256: "2a9e5d11...7f04",
+        filename: "phone_dump_whatsapp_export.pdf",
+        type: "Document",
+        description: "Extracted encrypted messaging thread between suspect and burner.",
+        source: "Suspect Phone Dump",
+        caseId: "CV-2025-0842",
+        uploadDate: "2025-02-18 11:20",
+        uploader: "Tech. R. Chen",
+        status: "Pending Review",
+        thumbAlt: "Clean dark-mode digital forensic document preview showing structured chat log metadata, timestamps, and redacted message blocks in crisp monospace typography on a deep navy slate background."
+      },
+      {
+        id: "EV-9045",
+        sha256: "9b4c1e88...3d6a",
+        filename: "voicemail_intercept_03.wav",
+        type: "Audio",
+        description: "38-second audio recording recovered from suspect cloud backup.",
+        source: "Suspect Phone Dump",
+        caseId: "CV-2025-0799",
+        uploadDate: "2025-02-17 16:48",
+        uploader: "Det. M. Vance",
+        status: "AI Analyzed",
+        thumbAlt: "Precision digital audio waveform visualization on a dark navy forensic interface, glowing cobalt blue and mint green frequency peaks with timecode markers, minimalist clinical aesthetic."
+      },
+      {
+        id: "EV-9046",
+        sha256: "6e0f3a72...b519",
+        filename: "wire_transfer_ledger_q1.xlsx",
+        type: "Document",
+        description: "Subpoenaed offshore routing numbers and timestamped disbursements.",
+        source: "Financial Subpoena",
+        caseId: "CV-2025-0799",
+        uploadDate: "2025-02-17 14:12",
+        uploader: "Det. M. Vance",
+        status: "Verified",
+        thumbAlt: "Structured financial forensic spreadsheet preview on a dark slate background, crisp tabular columns of transaction hashes and highlighted anomaly rows in subtle amber and blue."
+      },
+      {
+        id: "EV-9047",
+        sha256: "1f8d4c30...e921",
+        filename: "cam04_alley_exit_0239.mp4",
+        type: "Video",
+        description: "Suspect vehicle exiting rear alley northbound toward Highway 9.",
+        source: "CCTV Cam 04",
+        caseId: "CV-2025-0842",
+        uploadDate: "2025-02-18 12:03",
+        uploader: "Sgt. K. Alverez",
+        status: "Ingesting",
+        thumbAlt: "Surveillance camera frame of a wet asphalt alley at night with tail lights streaking in the distance, cool dark blue-grey tones, clinical forensic video still."
+      },
+      {
+        id: "EV-9048",
+        sha256: "5c2a8b67...0f4e",
+        filename: "license_plate_crop_enh.png",
+        type: "Image",
+        description: "AI-upscaled frame crop isolating rear plate characters 7XTR-419.",
+        source: "CCTV Cam 04",
+        caseId: "CV-2025-0842",
+        uploadDate: "2025-02-18 12:15",
+        uploader: "Tech. R. Chen",
+        status: "AI Analyzed",
+        thumbAlt: "Close-up forensic image enhancement of a vehicle rear license plate with crisp alphanumeric characters and subtle bounding box overlay, dark clinical slate background."
+      }
+    ];
+
+    let currentView = "table";
+    let currentScope = "global";
+
+    const statusBadgeClasses = {
+      "Verified": "bg-status-verified/15 text-status-verified border border-status-verified/30",
+      "AI Analyzed": "bg-primary-container/20 text-primary border border-primary/30",
+      "Pending Review": "bg-status-pending/15 text-status-pending border border-status-pending/30",
+      "Ingesting": "bg-surface-container-highest text-on-surface-variant border border-outline-variant"
+    };
+
+    const typeIconMap = {
+      "Video": "videocam",
+      "Image": "image",
+      "Audio": "graphic_eq",
+      "Document": "description"
+    };
+
+    function getFilteredData() {
+      const search = document.getElementById("evidenceSearch").value.toLowerCase();
+      const type = document.getElementById("filterType").value;
+      const status = document.getElementById("filterStatus").value;
+      const source = document.getElementById("filterSource").value;
+      const uploader = document.getElementById("filterUploader").value;
+
+      return evidenceData.filter(item => {
+        if (currentScope === "case" && item.caseId !== "CV-2025-0842") return false;
+        if (type !== "all" && item.type !== type) return false;
+        if (status !== "all" && item.status !== status) return false;
+        if (source !== "all" && item.source !== source) return false;
+        if (uploader !== "all" && item.uploader !== uploader) return false;
+        if (search) {
+          const hay = `${item.id} ${item.filename} ${item.description} ${item.sha256}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      const items = getFilteredData();
+      document.getElementById("resultCount").textContent = `${items.length} Item${items.length === 1 ? "" : "s"}`;
+
+      // Render Table
+      const tbody = document.getElementById("evidenceTableBody");
+      tbody.innerHTML = items.map(item => `
+        <tr class="hover:bg-surface-container-high/50 transition-colors duration-150 group">
+          <td class="py-2.5 px-3">
+            <div class="relative w-14 h-10 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest group-hover:border-primary/60 transition-colors">
+              <img src="placeholder" data-alt="${item.thumbAlt}" alt="${item.id}" class="w-full h-full object-cover">
+              <span class="absolute bottom-0.5 right-0.5 w-4 h-4 rounded bg-surface-container-lowest/90 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[11px] text-primary" data-icon="${typeIconMap[item.type]}">${typeIconMap[item.type]}</span>
+              </span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-mono-md text-mono-md text-primary tabular-nums">${item.id}</span>
+              <span class="inline-flex items-center gap-0.5 font-mono-sm text-mono-sm text-on-surface-variant" title="Original Evidence — Read-Only Protected">
+                <span class="material-symbols-outlined text-[11px] text-forensic-cyan" data-icon="lock">lock</span>
+                <span>Read-Only</span>
+              </span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 max-w-[220px]">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body-sm text-body-sm text-on-surface font-medium truncate" title="${item.filename}">${item.filename}</span>
+              <span class="inline-flex items-center gap-1 font-mono-sm text-mono-sm text-status-verified/90" title="SHA-256 Verified">
+                <span class="material-symbols-outlined text-[12px]" data-icon="verified_user">verified_user</span>
+                <span>SHA-256: ${item.sha256}</span>
+              </span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 font-body-sm text-body-sm text-on-surface-variant max-w-[240px] truncate" title="${item.description}">${item.description}</td>
+          <td class="py-2.5 px-3 font-body-sm text-body-sm text-on-surface whitespace-nowrap">${item.source}</td>
+          <td class="py-2.5 px-3 font-mono-md text-mono-md text-secondary tabular-nums whitespace-nowrap">${item.caseId}</td>
+          <td class="py-2.5 px-3 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">${item.uploadDate}</td>
+          <td class="py-2.5 px-3 font-body-sm text-body-sm text-on-surface whitespace-nowrap">${item.uploader}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm ${statusBadgeClasses[item.status]}">${item.status}</span>
+          </td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+            <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-container hover:bg-secondary-container text-on-primary-container font-label-md text-label-md transition-colors duration-150 shadow-sm shadow-electric-blue/20">
+              <span class="material-symbols-outlined text-[15px]" data-icon="visibility">visibility</span>
+              <span>View & Analyze</span>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      // Render Grid
+      const grid = document.getElementById("gridViewContainer");
+      grid.innerHTML = items.map(item => `
+        <article class="glass-panel border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:border-primary/60 transition-all duration-150 group">
+          <div class="relative h-40 bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="placeholder" data-alt="${item.thumbAlt}" alt="${item.id}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent pointer-events-none"></div>
+            <span class="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-lowest/90 border border-outline-variant font-label-sm text-label-sm text-on-surface backdrop-blur-sm">
+              <span class="material-symbols-outlined text-[14px] text-forensic-cyan" data-icon="${typeIconMap[item.type]}">${typeIconMap[item.type]}</span>
+              ${item.type}
+            </span>
+            <span class="absolute top-2 right-2 inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm ${statusBadgeClasses[item.status]} bg-surface-container-lowest/90 backdrop-blur-sm">${item.status}</span>
+            <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 border border-outline-variant/80 font-mono-sm text-mono-sm text-status-verified backdrop-blur-sm">
+                <span class="material-symbols-outlined text-[12px]" data-icon="verified_user">verified_user</span>
+                <span>${item.sha256}</span>
+              </span>
+              <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 border border-outline-variant/80 font-mono-sm text-mono-sm text-on-surface-variant backdrop-blur-sm" title="Read-Only Original">
+                <span class="material-symbols-outlined text-[11px] text-forensic-cyan" data-icon="lock">lock</span>
+                <span>RO</span>
+              </span>
+            </div>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between gap-space-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-md text-mono-md text-primary tabular-nums">${item.id}</span>
+                <span class="font-mono-sm text-mono-sm text-secondary tabular-nums">${item.caseId}</span>
+              </div>
+              <h2 class="font-body-md text-body-md text-on-surface font-medium truncate mt-0.5" title="${item.filename}">${item.filename}</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">${item.description}</p>
+            </div>
+            <div class="pt-space-sm border-t border-outline-variant/60 flex items-center justify-between">
+              <span class="font-label-sm text-label-sm text-on-surface-variant truncate">${item.source}</span>
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-container hover:bg-secondary-container text-on-primary-container font-label-md text-label-md transition-colors duration-150 shrink-0 shadow-sm shadow-electric-blue/20">
+                <span>View & Analyze</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // View Toggle
+    document.getElementById("tableViewBtn").addEventListener("click", () => {
+      currentView = "table";
+      document.getElementById("tableViewContainer").classList.remove("hidden");
+      document.getElementById("gridViewContainer").classList.add("hidden");
+      document.getElementById("tableViewBtn").className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface transition-colors duration-150";
+      document.getElementById("gridViewBtn").className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150";
+    });
+
+    document.getElementById("gridViewBtn").addEventListener("click", () => {
+      currentView = "grid";
+      document.getElementById("tableViewContainer").classList.add("hidden");
+      document.getElementById("gridViewContainer").classList.remove("hidden");
+      document.getElementById("gridViewBtn").className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface transition-colors duration-150";
+      document.getElementById("tableViewBtn").className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150";
+    });
+
+    // Scope Toggle
+    document.getElementById("scopeGlobalBtn").addEventListener("click", () => {
+      currentScope = "global";
+      document.getElementById("scopeGlobalBtn").className = "scope-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container transition-colors duration-150";
+      document.getElementById("scopeCaseBtn").className = "scope-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150";
+      render();
+    });
+
+    document.getElementById("scopeCaseBtn").addEventListener("click", () => {
+      currentScope = "case";
+      document.getElementById("scopeCaseBtn").className = "scope-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container transition-colors duration-150";
+      document.getElementById("scopeGlobalBtn").className = "scope-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150";
+      render();
+    });
+
+    // Sidebar Collapse
+    document.getElementById("collapseSidebarBtn").addEventListener("click", () => {
+      const sidebar = document.getElementById("sidebar");
+      const texts = sidebar.querySelectorAll(".sidebar-text");
+      if (sidebar.classList.contains("w-64")) {
+        sidebar.classList.remove("w-64");
+        sidebar.classList.add("w-16");
+        texts.forEach(el => el.classList.add("hidden"));
+      } else {
+        sidebar.classList.remove("w-16");
+        sidebar.classList.add("w-64");
+        texts.forEach(el => el.classList.remove("hidden"));
+      }
+    });
+
+    // Dark/Light Mode Toggle
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById("themeToggleIcon");
+      if (htmlEl.classList.contains("dark")) {
+        htmlEl.classList.remove("dark");
+        iconEl.textContent = "light_mode";
+      } else {
+        htmlEl.classList.add("dark");
+        iconEl.textContent = "dark_mode";
+      }
+    });
+
+    // Filter listeners
+    ["evidenceSearch", "filterType", "filterStatus", "filterDate", "filterSource", "filterUploader"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    render();
+  </script>
+</body></html>

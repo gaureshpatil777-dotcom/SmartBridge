@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — User Management (Administrator Only)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "ai-violet": "#7C3AED",
+            "on-tertiary-fixed-variant": "#5a00c6",
+            "surface-container-high": "#232a3b",
+            "surface-container-lowest": "#070e1e",
+            "on-primary-container": "#eeefff",
+            "on-secondary-container": "#00424e",
+            "on-secondary-fixed": "#001f26",
+            "secondary-fixed-dim": "#4cd7f6",
+            "inverse-surface": "#dce2f9",
+            "tertiary": "#d2bbff",
+            "outline": "#8d90a0",
+            "secondary-container": "#03b5d3",
+            "surface-container": "#191f30",
+            "primary-container": "#2563eb",
+            "on-primary": "#002a78",
+            "on-error-container": "#ffdad6",
+            "status-critical": "#EF4444",
+            "on-background": "#dce2f9",
+            "background": "#0c1323",
+            "on-tertiary": "#3f008e",
+            "on-tertiary-fixed": "#25005a",
+            "surface-tint": "#b4c5ff",
+            "secondary": "#4cd7f6",
+            "tertiary-fixed-dim": "#d2bbff",
+            "tertiary-container": "#8343f4",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-surface": "#dce2f9",
+            "on-secondary": "#003640",
+            "primary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#00174b",
+            "surface-container-highest": "#2e3446",
+            "outline-variant": "#434655",
+            "on-primary-fixed-variant": "#003ea8",
+            "inverse-primary": "#0053db",
+            "surface-variant": "#2e3446",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#004e5c",
+            "electric-blue": "#2563EB",
+            "status-pending": "#F59E0B",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c3c6d7",
+            "surface-container-low": "#141b2c",
+            "inverse-on-surface": "#293041",
+            "primary": "#b4c5ff",
+            "forensic-cyan": "#06B6D4",
+            "tertiary-fixed": "#eaddff",
+            "on-error": "#690005",
+            "status-verified": "#10B981",
+            "surface-dim": "#0c1323",
+            "on-tertiary-container": "#f7edff",
+            "surface-bright": "#32394b",
+            "surface": "#0c1323",
+            "secondary-fixed": "#acedff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "mono-md": ["JetBrains Mono"],
+            "label-md": ["Inter"],
+            "mono-sm": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(141, 144, 160, 0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(141, 144, 160, 0.5); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-background dark:text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden transition-colors duration-200">
+<!-- Ambient Midnight Radial Lighting (Dark) / Soft Cool-Grey Depth (Light) -->
+<div class="relative flex h-screen w-screen overflow-hidden bg-[radial-gradient(ellipse_at_top_left,_rgba(37,99,235,0.06),_transparent_55%),_radial-gradient(ellipse_at_bottom_right,_rgba(6,182,212,0.05),_transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top_left,_rgba(37,99,235,0.14),_transparent_50%),_radial-gradient(ellipse_at_bottom_right,_rgba(6,182,212,0.10),_transparent_50%)]">
+<!-- SideNavBar -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 border-r border-slate-200/80 dark:border-outline-variant/60 bg-white/80 dark:bg-surface-container-lowest/90 backdrop-blur-xl transition-all duration-200 shrink-0" id="sidebar">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container shadow-md shadow-primary-container/25 flex items-center justify-center shrink-0">
+<img alt="CrimeVision Emblem" class="w-5 h-5 object-contain rounded" data-alt="A minimalist geometric forensic emblem featuring a stylized optical lens and digital grid lines in crisp white and cobalt blue on a deep obsidian navy background, representing clinical precision and institutional security." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2ZUgbT1i9q77tsmqx3Cy6JmzrUtirPZ-TBg22M31VMgN8QuPjUx4lLrB7gJOojp_XkbDHldZSLWH9rRdd0XwcD1-FQdpfgbLyclczSepyCklhakw1o8TFEnYPMKcutx2wdnMgA_ML2Nolx4V_vXY4lM6hNxouWawiusIGvNtM7u8JY5gVVzJ6iFXSZUvkXbm7nJThF57Ln7SiWr1YtSAneA7_NhTovfzxAFetYbc"/>
+</div>
+<div class="sidebar-text flex flex-col overflow-hidden">
+<span class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface leading-tight truncate">CrimeVision</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant truncate">Forensic Platform</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Sidebar Navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">dashboard</span>
+<span class="sidebar-text truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">folder_managed</span>
+<span class="sidebar-text truncate">Case Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">perm_media</span>
+<span class="sidebar-text truncate">Evidence Library</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">timeline</span>
+<span class="sidebar-text truncate">Investigation Timeline</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">assignment</span>
+<span class="sidebar-text truncate">Tasks &amp; Assignments</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">summarize</span>
+<span class="sidebar-text truncate">Reports</span>
+</a>
+<a aria-current="page" class="flex items-center gap-space-sm py-2 pr-space-sm rounded-r-lg text-primary-container dark:text-primary font-label-md text-label-md border-l-2 border-primary-container dark:border-primary pl-space-sm bg-blue-50/80 dark:bg-surface-container/90 shadow-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+<span class="sidebar-text truncate">User Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">settings</span>
+<span class="sidebar-text truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Action -->
+<div class="pt-space-sm border-t border-slate-200/80 dark:border-outline-variant/60">
+<button class="w-full flex items-center gap-space-sm py-2 pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" id="collapse-sidebar-btn" type="button">
+<span class="material-symbols-outlined shrink-0">dock_to_left</span>
+<span class="sidebar-text truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex flex-col flex-1 min-w-0 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 border-b border-slate-200/80 dark:border-outline-variant/60 bg-white/75 dark:bg-surface-container-low/80 backdrop-blur-xl shrink-0">
+<div class="flex items-center gap-space-lg">
+<!-- Search Bar on Left -->
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-on-surface-variant">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-slate-100/80 dark:bg-surface-dim/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Global search cases, evidence, users..." type="text"/>
+</div>
+<!-- Top Navigation Links -->
+<nav aria-label="Top Navigation" class="hidden md:flex items-center gap-space-md">
+<a class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Dashboard</a>
+<a class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Case Management</a>
+<a class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Evidence Library</a>
+</nav>
+</div>
+<!-- Trailing Actions & Profile -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-white dark:ring-surface-container-low"></span>
+</button>
+<button aria-label="Toggle Dark Mode" class="p-2 rounded-lg text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="theme-toggle-btn" type="button">
+<span class="material-symbols-outlined" id="theme-toggle-icon">light_mode</span>
+</button>
+<div class="h-5 w-px bg-slate-200 dark:bg-outline-variant/60 mx-1"></div>
+<div class="flex items-center gap-space-sm pl-1">
+<img alt="Forensic Analyst Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-outline-variant" data-alt="A professional studio portrait of a senior forensic administrator in dark charcoal business attire, illuminated by cool clinical lighting against a muted slate background, conveying calm authority and analytical focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdNji6LFYyOMv5Dzeh1vzc90CIZAU-LgNWLYoLw0_SbOLiZvrNh8EymPW59ha2nx20K4Ll9d8J0jtMjnKcOqWjJ3hW1UOEWXPjL4c0eBF2_h0eba-strgO62PC1X1Pqq6tJLmYLySex1trfQ521dfelK-jJiB1CKTjV-AwTlRSuOAw0JrgTSSYviGT1lGIBkiT5zClJ0NvCd6SSta8IJs3TjAKG22SPw05PjpONcw"/>
+<div class="hidden lg:flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 dark:text-on-surface leading-none">M. Vance</span>
+<span class="font-label-sm text-label-sm text-primary-container dark:text-primary mt-0.5">Administrator</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content + Floating Right Details Panel -->
+<div class="flex flex-1 min-h-0 overflow-hidden">
+<!-- Primary Workspace -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto p-margin gap-space-md">
+<!-- Page Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">User Management</h1>
+<span class="px-2.5 py-0.5 rounded-lg bg-primary-container/10 dark:bg-primary-container/20 border border-primary-container/25 dark:border-primary-container/40 text-primary-container dark:text-primary font-label-sm text-label-sm">Administrator Only</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="h-9 px-3 rounded-lg bg-white/80 dark:bg-surface-container/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 text-slate-700 dark:text-on-surface font-label-md text-label-md hover:bg-slate-50 dark:hover:bg-surface-container-high transition-colors flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined">download</span>
+<span>Export Audit CSV</span>
+</button>
+<button class="h-9 px-3.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-blue-700 transition-colors flex items-center gap-1.5 shadow-md shadow-primary-container/25" type="button">
+<span class="material-symbols-outlined">person_add</span>
+<span>Provision User</span>
+</button>
+</div>
+</div>
+<!-- Varied Overview Summary Strip -->
+<section aria-label="User Overview Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1: Featured Total Users -->
+<div class="relative overflow-hidden bg-white/90 dark:bg-surface-container/80 backdrop-blur-md border border-slate-200/90 dark:border-primary/30 rounded-xl p-space-md flex flex-col justify-between shadow-sm dark:shadow-lg dark:shadow-primary-container/5">
+<div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-primary-container/10 dark:bg-primary-container/20 blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant">Total Provisioned</span>
+<div class="w-8 h-8 rounded-lg bg-primary-container/10 dark:bg-primary-container/20 border border-primary-container/20 dark:border-primary/30 flex items-center justify-center text-primary-container dark:text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-2">
+<span class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface tabular-nums">36</span>
+<span class="font-mono-sm text-mono-sm text-primary-container dark:text-forensic-cyan">4 Roles</span>
+</div>
+</div>
+<!-- Card 2: Active Users with Live Indicator -->
+<div class="bg-white/90 dark:bg-surface-container/70 backdrop-blur-md border border-slate-200/90 dark:border-outline-variant/60 border-l-2 border-l-status-verified dark:border-l-status-verified rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant">Active Accounts</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-status-verified/10 border border-status-verified/25 text-status-verified font-mono-sm text-mono-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-status-verified animate-pulse"></span>
+                  86.1%
+                </span>
+</div>
+<div class="flex items-baseline justify-between mt-2">
+<span class="font-headline-lg text-headline-lg text-status-verified tabular-nums">31</span>
+<span class="font-label-sm text-label-sm text-slate-400 dark:text-on-surface-variant">Verified</span>
+</div>
+</div>
+<!-- Card 3: Pending Approvals -->
+<div class="bg-white/90 dark:bg-surface-container/70 backdrop-blur-md border border-slate-200/90 dark:border-outline-variant/60 border-t-2 border-t-status-pending dark:border-t-status-pending rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant">Pending Approvals</span>
+<div class="w-8 h-8 rounded-lg bg-status-pending/10 border border-status-pending/25 flex items-center justify-center text-status-pending">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-2">
+<span class="font-headline-lg text-headline-lg text-status-pending tabular-nums">3</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Action Required</span>
+</div>
+</div>
+<!-- Card 4: Deactivated Users (Recessed) -->
+<div class="bg-slate-50/90 dark:bg-surface-container-low/80 backdrop-blur-md border border-slate-200/80 dark:border-outline-variant/50 rounded-xl p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant">Deactivated</span>
+<div class="w-8 h-8 rounded-lg bg-status-critical/10 border border-status-critical/25 flex items-center justify-center text-status-critical">
+<span class="material-symbols-outlined">person_off</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-2">
+<span class="font-headline-lg text-headline-lg text-status-critical tabular-nums">2</span>
+<span class="font-label-sm text-label-sm text-slate-400 dark:text-on-surface-variant">Revoked</span>
+</div>
+</div>
+</section>
+<!-- Main Tabs -->
+<div class="flex items-center justify-between border-b border-slate-200 dark:border-outline-variant/60">
+<div class="flex items-center gap-space-md" role="tablist">
+<button aria-selected="true" class="pb-2.5 px-1 border-b-2 border-primary-container dark:border-primary text-primary-container dark:text-primary font-label-lg text-label-lg transition-colors" id="tab-directory" role="tab" type="button">
+                User Directory
+              </button>
+<button aria-selected="false" class="pb-2.5 px-1 border-b-2 border-transparent text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-lg text-label-lg transition-colors flex items-center gap-1.5" id="tab-approvals" role="tab" type="button">
+<span>Pending Approvals (3)</span>
+<span class="w-2 h-2 rounded-full bg-status-pending"></span>
+</button>
+</div>
+</div>
+<!-- TAB 1: USER DIRECTORY -->
+<div class="flex flex-col gap-space-md flex-1 min-h-0" id="view-directory">
+<!-- Filter & View Toggle Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-sm flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-on-surface-variant">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-white/90 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container" id="directory-search" placeholder="Search Name, Email, User ID..." type="text"/>
+</div>
+<select class="h-9 px-3 bg-white/90 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-role">
+<option value="all">Role: All</option>
+<option value="Administrator">Administrator</option>
+<option value="Primary Lead Investigator">Primary Lead Investigator</option>
+<option value="Investigator">Investigator</option>
+<option value="Forensic Analyst">Forensic Analyst</option>
+</select>
+<select class="h-9 px-3 bg-white/90 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-status">
+<option value="all">Account Status: All</option>
+<option value="Active">Active</option>
+<option value="Deactivated">Deactivated</option>
+</select>
+<select class="h-9 px-3 bg-white/90 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-case">
+<option value="all">Assigned Case: All</option>
+<option value="CV-2024-0891">CV-2024-0891</option>
+<option value="CV-2024-0844">CV-2024-0844</option>
+<option value="CV-2024-0792">CV-2024-0792</option>
+</select>
+</div>
+<!-- Table / Card View Toggle -->
+<div class="flex items-center bg-white/90 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg p-0.5">
+<button class="px-2.5 py-1 rounded bg-slate-100 dark:bg-surface-container-high text-slate-900 dark:text-on-surface font-label-md text-label-md flex items-center gap-1" id="btn-table-view" type="button">
+<span class="material-symbols-outlined">table_rows</span>
+<span>Table</span>
+</button>
+<button class="px-2.5 py-1 rounded text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md flex items-center gap-1" id="btn-card-view" type="button">
+<span class="material-symbols-outlined">grid_view</span>
+<span>Cards</span>
+</button>
+</div>
+</div>
+<!-- Table View -->
+<div class="bg-white/90 dark:bg-surface-container/75 backdrop-blur-md border border-slate-200/90 dark:border-outline-variant/60 rounded-xl overflow-hidden shadow-sm" id="directory-table-container">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-outline-variant/60 bg-slate-50/90 dark:bg-surface-container-low/90">
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">User ID</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Name</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Email</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Platform Role</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Account Status</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase text-right">Assigned Cases</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Last Active</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200/70 dark:divide-outline-variant/40 font-body-sm text-body-sm" id="user-table-body">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Card View (Hidden by default) -->
+<div class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter" id="directory-card-container">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- TAB 2: PENDING APPROVALS (3) -->
+<div class="hidden flex-col gap-space-md flex-1 min-h-0" id="view-approvals">
+<div class="bg-white/90 dark:bg-surface-container/75 backdrop-blur-md border border-slate-200/90 dark:border-outline-variant/60 rounded-xl overflow-hidden shadow-sm">
+<div class="px-space-md py-3 border-b border-slate-200 dark:border-outline-variant/60 bg-slate-50/90 dark:bg-surface-container-low/90 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Access &amp; Team Reassignment Requests</span>
+<span class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant">3 requests awaiting administrator review</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-outline-variant/60 bg-slate-50/90 dark:bg-surface-container-low/90">
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Request ID</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Requested Action</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Requesting User</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Target User</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Associated Case</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Request Date</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Status</th>
+<th class="py-2.5 px-3 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase text-right">Decision</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200/70 dark:divide-outline-variant/40 font-body-sm text-body-sm" id="approvals-table-body">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Right-Side User Details Panel -->
+<aside class="w-96 my-3 mr-3 rounded-2xl border border-slate-200/90 dark:border-outline-variant/60 bg-white/85 dark:bg-surface-container-low/85 backdrop-blur-xl shadow-xl dark:shadow-2xl flex flex-col shrink-0 overflow-hidden" id="user-details-panel">
+<div class="p-space-md border-b border-slate-200/80 dark:border-outline-variant/60 flex items-center justify-between bg-slate-50/90 dark:bg-surface-container-lowest/80">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-container/15 dark:bg-primary-container/25 border border-primary-container/30 dark:border-primary/40 flex items-center justify-center text-primary-container dark:text-primary font-label-lg text-label-lg" id="detail-avatar">
+                EV
+              </div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface leading-tight" id="detail-name">Dr. Elena Vance</span>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-forensic-cyan tabular-nums mt-0.5" id="detail-id-email">USR-1042 • e.vance@crimevision.gov</span>
+</div>
+</div>
+<button aria-label="Close User Details" class="p-1.5 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-200/60 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface" id="close-details-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-space-md flex-1 overflow-y-auto flex flex-col gap-space-lg">
+<!-- Section 1: Global Platform Role & Permissions -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container dark:text-primary text-[16px]">admin_panel_settings</span>
+<h2 class="font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant uppercase">Global Platform Role &amp; Permissions</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 dark:bg-primary-container/20 text-primary-container dark:text-primary font-label-sm text-label-sm">Admin Override</span>
+</div>
+<div class="bg-slate-50/90 dark:bg-surface-container/80 border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-sm flex flex-col gap-space-sm">
+<label class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant">Assigned Platform Role</span>
+<select class="h-9 px-2.5 bg-white dark:bg-surface-dim border border-slate-200 dark:border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="detail-role-select">
+<option value="Administrator">Administrator</option>
+<option value="Primary Lead Investigator">Primary Lead Investigator</option>
+<option value="Investigator">Investigator</option>
+<option value="Forensic Analyst">Forensic Analyst</option>
+</select>
+</label>
+<div class="border-t border-slate-200 dark:border-outline-variant/60 pt-2.5 flex flex-col gap-2">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-sm text-body-sm text-slate-700 dark:text-on-surface">Export Unredacted Evidence</span>
+<input checked="" class="w-4 h-4 rounded border-slate-300 dark:border-outline bg-white dark:bg-surface-dim text-primary-container focus:ring-primary-container" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-sm text-body-sm text-slate-700 dark:text-on-surface">Manage Retention &amp; Legal Hold</span>
+<input checked="" class="w-4 h-4 rounded border-slate-300 dark:border-outline bg-white dark:bg-surface-dim text-primary-container focus:ring-primary-container" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-sm text-body-sm text-slate-700 dark:text-on-surface">Bypass Dual-Approval Gate</span>
+<input class="w-4 h-4 rounded border-slate-300 dark:border-outline bg-white dark:bg-surface-dim text-primary-container focus:ring-primary-container" type="checkbox"/>
+</label>
+</div>
+</div>
+</section>
+<!-- Section 2: Case-Specific Access -->
+<section class="pt-space-sm border-t border-slate-200/80 dark:border-outline-variant/50 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-forensic-cyan text-[16px]">folder_shared</span>
+<h2 class="font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant uppercase">Case-Specific Access</h2>
+</div>
+<button class="font-label-md text-label-md text-primary-container dark:text-primary hover:underline" type="button">+ Assign Case</button>
+</div>
+<div class="flex flex-col gap-2" id="detail-cases-list">
+<!-- Populated by JS -->
+</div>
+</section>
+<!-- Section 3: Activity History -->
+<section class="pt-space-sm border-t border-slate-200/80 dark:border-outline-variant/50 flex flex-col gap-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-ai-violet text-[16px]">history</span>
+<h2 class="font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant uppercase">Activity History</h2>
+</div>
+<div class="bg-slate-50/90 dark:bg-surface-container/80 border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-sm flex flex-col gap-3" id="detail-activity-list">
+<!-- Populated by JS -->
+</div>
+</section>
+</div>
+</aside>
+</div>
+</div>
+</div>
+<!-- Reject Reason Modal -->
+<div class="hidden fixed inset-0 z-50 bg-slate-900/50 dark:bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4" id="reject-modal">
+<div class="w-full max-w-md bg-white dark:bg-surface-container border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col gap-space-md shadow-2xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Reject Access Request</h3>
+<button class="text-slate-400 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface" id="close-reject-modal" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant">
+        Provide an administrative justification for rejecting <span class="font-mono-md text-mono-md text-slate-900 dark:text-on-surface" id="reject-req-id">REQ-409</span>. This reason will be logged in the immutable audit trail.
+      </p>
+<textarea class="w-full p-2.5 bg-slate-50 dark:bg-surface-dim border border-slate-200 dark:border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container" id="reject-reason-input" placeholder="Enter rejection reason (e.g., Insufficient clearance level for Case CV-2024-0891)..." rows="3"></textarea>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="h-9 px-3 rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/60 text-slate-700 dark:text-on-surface font-label-md text-label-md hover:bg-slate-200 dark:hover:bg-surface-bright" id="cancel-reject-btn" type="button">Cancel</button>
+<button class="h-9 px-3.5 rounded-lg bg-status-critical text-white font-label-md text-label-md hover:opacity-90" id="confirm-reject-btn" type="button">Confirm Rejection</button>
+</div>
+</div>
+</div>
+<script>
+    const users = [
+      {
+        id: "USR-1042",
+        initials: "EV",
+        name: "Dr. Elena Vance",
+        email: "e.vance@crimevision.gov",
+        role: "Administrator",
+        status: "Active",
+        casesCount: 8,
+        lastActive: "2 mins ago",
+        cases: [
+          { id: "CV-2024-0891", title: "Metro Transit Signal Breach", role: "Lead Oversight" },
+          { id: "CV-2024-0844", title: "Harbor Logistics Audio Tamper", role: "Admin Auditor" }
+        ],
+        activity: [
+          { time: "14:22 UTC", action: "Modified retention policy for CV-2024-0891" },
+          { time: "11:05 UTC", action: "Approved forensic analyst onboarding (USR-1088)" },
+          { time: "Yesterday", action: "Exported Chain-of-Custody audit log" }
+        ]
+      },
+      {
+        id: "USR-1055",
+        initials: "MR",
+        name: "Marcus Reyes",
+        email: "m.reyes@crimevision.gov",
+        role: "Primary Lead Investigator",
+        status: "Active",
+        casesCount: 5,
+        lastActive: "14 mins ago",
+        cases: [
+          { id: "CV-2024-0891", title: "Metro Transit Signal Breach", role: "Primary Lead" },
+          { id: "CV-2024-0792", title: "FinTech Wire Fraud Ring", role: "Primary Lead" }
+        ],
+        activity: [
+          { time: "14:10 UTC", action: "Flagged AI-generated frame anomaly in EV-992" },
+          { time: "09:40 UTC", action: "Requested investigator reassignment" }
+        ]
+      },
+      {
+        id: "USR-1061",
+        initials: "SC",
+        name: "Sarah Chen",
+        email: "s.chen@crimevision.gov",
+        role: "Forensic Analyst",
+        status: "Active",
+        casesCount: 4,
+        lastActive: "1 hr ago",
+        cases: [
+          { id: "CV-2024-0844", title: "Harbor Logistics Audio Tamper", role: "Audio Forensics" }
+        ],
+        activity: [
+          { time: "13:15 UTC", action: "Verified SHA-256 hash for 14 audio segments" },
+          { time: "Yesterday", action: "Uploaded spectral analysis report" }
+        ]
+      },
+      {
+        id: "USR-1074",
+        initials: "DK",
+        name: "David Kowalski",
+        email: "d.kowalski@crimevision.gov",
+        role: "Investigator",
+        status: "Active",
+        casesCount: 3,
+        lastActive: "3 hrs ago",
+        cases: [
+          { id: "CV-2024-0792", title: "FinTech Wire Fraud Ring", role: "Field Investigator" }
+        ],
+        activity: [
+          { time: "11:30 UTC", action: "Added witness interview transcript" }
+        ]
+      },
+      {
+        id: "USR-1089",
+        initials: "AL",
+        name: "Amina Al-Mansoor",
+        email: "a.almansoor@crimevision.gov",
+        role: "Forensic Analyst",
+        status: "Deactivated",
+        casesCount: 0,
+        lastActive: "18 days ago",
+        cases: [],
+        activity: [
+          { time: "Oct 04", action: "Account deactivated following rotation" }
+        ]
+      }
+    ];
+
+    const approvals = [
+      {
+        reqId: "REQ-409",
+        action: "Add Forensic Analyst",
+        requester: "Marcus Reyes",
+        target: "Liam O'Connor",
+        caseId: "CV-2024-0891",
+        date: "2024-10-22 09:14",
+        status: "Pending"
+      },
+      {
+        reqId: "REQ-410",
+        action: "Case Team Reassignment",
+        requester: "Dr. Elena Vance",
+        target: "David Kowalski",
+        caseId: "CV-2024-0844",
+        date: "2024-10-22 11:02",
+        status: "Pending"
+      },
+      {
+        reqId: "REQ-411",
+        action: "Add Investigator",
+        requester: "Marcus Reyes",
+        target: "Priya Nair",
+        caseId: "CV-2024-0792",
+        date: "2024-10-22 13:45",
+        status: "Pending"
+      }
+    ];
+
+    let selectedUserId = users[0].id;
+    let rejectingReqId = null;
+
+    function getStatusBadge(status) {
+      if (status === "Active" || status === "Approved") {
+        return `<span class="px-2 py-0.5 rounded bg-status-verified/15 border border-status-verified/30 text-status-verified font-label-sm text-label-sm whitespace-nowrap">${status}</span>`;
+      }
+      if (status === "Pending") {
+        return `<span class="px-2 py-0.5 rounded bg-status-pending/15 border border-status-pending/30 text-status-pending font-label-sm text-label-sm whitespace-nowrap">${status}</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded bg-status-critical/15 border border-status-critical/30 text-status-critical font-label-sm text-label-sm whitespace-nowrap">${status}</span>`;
+    }
+
+    function renderUsers() {
+      const search = document.getElementById("directory-search").value.toLowerCase();
+      const roleFilter = document.getElementById("filter-role").value;
+      const statusFilter = document.getElementById("filter-status").value;
+      const caseFilter = document.getElementById("filter-case").value;
+
+      const filtered = users.filter(u => {
+        const matchesSearch = u.name.toLowerCase().includes(search) || u.email.toLowerCase().includes(search) || u.id.toLowerCase().includes(search);
+        const matchesRole = roleFilter === "all" || u.role === roleFilter;
+        const matchesStatus = statusFilter === "all" || u.status === statusFilter;
+        const matchesCase = caseFilter === "all" || u.cases.some(c => c.id === caseFilter);
+        return matchesSearch && matchesRole && matchesStatus && matchesCase;
+      });
+
+      const tbody = document.getElementById("user-table-body");
+      tbody.innerHTML = filtered.map(u => `
+        <tr onclick="selectUser('${u.id}')" class="cursor-pointer transition-colors ${u.id === selectedUserId ? 'bg-blue-50/70 dark:bg-surface-container-high/90' : 'hover:bg-slate-50 dark:hover:bg-surface-container-high/50'}">
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <span class="font-mono-sm text-mono-sm px-2 py-0.5 rounded bg-slate-100 dark:bg-surface-container-highest/70 border border-slate-200 dark:border-outline-variant/60 text-primary-container dark:text-forensic-cyan tabular-nums whitespace-nowrap">${u.id}</span>
+          </td>
+          <td class="py-2.5 px-3 font-label-lg text-label-lg text-slate-900 dark:text-on-surface">${u.name}</td>
+          <td class="py-2.5 px-3 text-slate-500 dark:text-on-surface-variant">${u.email}</td>
+          <td class="py-2.5 px-3 text-slate-800 dark:text-on-surface">${u.role}</td>
+          <td class="py-2.5 px-3">${getStatusBadge(u.status)}</td>
+          <td class="py-2.5 px-3 text-right font-mono-md text-mono-md tabular-nums text-slate-800 dark:text-on-surface">${u.casesCount}</td>
+          <td class="py-2.5 px-3 text-slate-500 dark:text-on-surface-variant tabular-nums whitespace-nowrap">${u.lastActive}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button type="button" class="p-1 rounded hover:bg-slate-200/70 dark:hover:bg-surface-container-highest text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface" aria-label="Inspect User">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      const cardContainer = document.getElementById("directory-card-container");
+      cardContainer.innerHTML = filtered.map(u => `
+        <div onclick="selectUser('${u.id}')" class="cursor-pointer bg-white/90 dark:bg-surface-container/75 backdrop-blur-md border ${u.id === selectedUserId ? 'border-primary-container dark:border-primary' : 'border-slate-200 dark:border-outline-variant/60'} rounded-xl p-space-md flex flex-col gap-space-sm hover:bg-slate-50 dark:hover:bg-surface-container-high transition-colors shadow-sm">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-9 h-9 rounded-xl bg-primary-container/15 dark:bg-primary-container/25 border border-primary-container/30 dark:border-primary/40 flex items-center justify-center text-primary-container dark:text-primary font-label-md text-label-md">${u.initials}</div>
+              <div>
+                <div class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">${u.name}</div>
+                <div class="font-mono-sm text-mono-sm text-primary-container dark:text-forensic-cyan tabular-nums">${u.id}</div>
+              </div>
+            </div>
+            ${getStatusBadge(u.status)}
+          </div>
+          <div class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant truncate">${u.email}</div>
+          <div class="pt-2 border-t border-slate-200 dark:border-outline-variant/50 flex items-center justify-between font-label-md text-label-md">
+            <span class="text-slate-800 dark:text-on-surface">${u.role}</span>
+            <span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">${u.casesCount} Cases</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectUser(id) {
+      selectedUserId = id;
+      const u = users.find(x => x.id === id);
+      if (!u) return;
+
+      document.getElementById("user-details-panel").classList.remove("hidden");
+      document.getElementById("detail-avatar").textContent = u.initials;
+      document.getElementById("detail-name").textContent = u.name;
+      document.getElementById("detail-id-email").textContent = `${u.id} • ${u.email}`;
+      document.getElementById("detail-role-select").value = u.role;
+
+      const casesList = document.getElementById("detail-cases-list");
+      casesList.innerHTML = u.cases.length ? u.cases.map(c => `
+        <div class="bg-slate-50/90 dark:bg-surface-container/80 border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-sm flex items-center justify-between">
+          <div>
+            <div class="font-mono-sm text-mono-sm text-primary-container dark:text-forensic-cyan tabular-nums">${c.id}</div>
+            <div class="font-body-sm text-body-sm text-slate-900 dark:text-on-surface">${c.title}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/60 font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant">${c.role}</span>
+        </div>
+      `).join("") : `<div class="text-body-sm text-slate-500 dark:text-on-surface-variant italic">No active case assignments.</div>`;
+
+      const activityList = document.getElementById("detail-activity-list");
+      activityList.innerHTML = u.activity.map(a => `
+        <div class="flex items-start gap-2.5">
+          <div class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-forensic-cyan mt-1.5 shrink-0"></div>
+          <div class="flex flex-col">
+            <span class="font-body-sm text-body-sm text-slate-900 dark:text-on-surface">${a.action}</span>
+            <span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">${a.time}</span>
+          </div>
+        </div>
+      `).join("");
+
+      renderUsers();
+    }
+
+    function renderApprovals() {
+      const tbody = document.getElementById("approvals-table-body");
+      tbody.innerHTML = approvals.map(a => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-surface-container-high/50 transition-colors">
+          <td class="py-2.5 px-3 font-mono-sm text-mono-sm text-primary-container dark:text-forensic-cyan tabular-nums whitespace-nowrap">${a.reqId}</td>
+          <td class="py-2.5 px-3 text-slate-900 dark:text-on-surface font-label-md text-label-md">${a.action}</td>
+          <td class="py-2.5 px-3 text-slate-500 dark:text-on-surface-variant">${a.requester}</td>
+          <td class="py-2.5 px-3 text-slate-900 dark:text-on-surface">${a.target}</td>
+          <td class="py-2.5 px-3 font-mono-sm text-mono-sm text-slate-600 dark:text-on-surface-variant tabular-nums whitespace-nowrap">${a.caseId}</td>
+          <td class="py-2.5 px-3 text-slate-500 dark:text-on-surface-variant tabular-nums whitespace-nowrap">${a.date}</td>
+          <td class="py-2.5 px-3">${getStatusBadge(a.status)}</td>
+          <td class="py-2.5 px-3 text-right">
+            ${a.status === "Pending" ? `
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="approveRequest('${a.reqId}')" type="button" class="h-7 px-2.5 rounded bg-status-verified text-white font-label-sm text-label-sm hover:opacity-90">Approve</button>
+                <button onclick="openRejectModal('${a.reqId}')" type="button" class="h-7 px-2.5 rounded bg-status-critical/15 border border-status-critical/40 text-status-critical font-label-sm text-label-sm hover:bg-status-critical/25">Reject</button>
+              </div>
+            ` : `<span class="font-label-sm text-label-sm text-slate-400 dark:text-on-surface-variant">Processed</span>`}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function approveRequest(reqId) {
+      const item = approvals.find(x => x.reqId === reqId);
+      if (item) {
+        item.status = "Approved";
+        renderApprovals();
+      }
+    }
+
+    function openRejectModal(reqId) {
+      rejectingReqId = reqId;
+      document.getElementById("reject-req-id").textContent = reqId;
+      document.getElementById("reject-reason-input").value = "";
+      document.getElementById("reject-modal").classList.remove("hidden");
+    }
+
+    // Event Listeners
+    document.getElementById("tab-directory").addEventListener("click", () => {
+      document.getElementById("view-directory").classList.remove("hidden");
+      document.getElementById("view-approvals").classList.add("hidden");
+      document.getElementById("tab-directory").classList.add("border-primary-container", "dark:border-primary", "text-primary-container", "dark:text-primary");
+      document.getElementById("tab-directory").classList.remove("border-transparent", "text-slate-500", "dark:text-on-surface-variant");
+      document.getElementById("tab-approvals").classList.remove("border-primary-container", "dark:border-primary", "text-primary-container", "dark:text-primary");
+      document.getElementById("tab-approvals").classList.add("border-transparent", "text-slate-500", "dark:text-on-surface-variant");
+    });
+
+    document.getElementById("tab-approvals").addEventListener("click", () => {
+      document.getElementById("view-approvals").classList.remove("hidden");
+      document.getElementById("view-approvals").classList.add("flex");
+      document.getElementById("view-directory").classList.add("hidden");
+      document.getElementById("tab-approvals").classList.add("border-primary-container", "dark:border-primary", "text-primary-container", "dark:text-primary");
+      document.getElementById("tab-approvals").classList.remove("border-transparent", "text-slate-500", "dark:text-on-surface-variant");
+      document.getElementById("tab-directory").classList.remove("border-primary-container", "dark:border-primary", "text-primary-container", "dark:text-primary");
+      document.getElementById("tab-directory").classList.add("border-transparent", "text-slate-500", "dark:text-on-surface-variant");
+    });
+
+    document.getElementById("btn-table-view").addEventListener("click", () => {
+      document.getElementById("directory-table-container").classList.remove("hidden");
+      document.getElementById("directory-card-container").classList.add("hidden");
+      document.getElementById("btn-table-view").classList.add("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      document.getElementById("btn-table-view").classList.remove("text-slate-500", "dark:text-on-surface-variant");
+      document.getElementById("btn-card-view").classList.remove("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      document.getElementById("btn-card-view").classList.add("text-slate-500", "dark:text-on-surface-variant");
+    });
+
+    document.getElementById("btn-card-view").addEventListener("click", () => {
+      document.getElementById("directory-card-container").classList.remove("hidden");
+      document.getElementById("directory-table-container").classList.add("hidden");
+      document.getElementById("btn-card-view").classList.add("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      document.getElementById("btn-card-view").classList.remove("text-slate-500", "dark:text-on-surface-variant");
+      document.getElementById("btn-table-view").classList.remove("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      document.getElementById("btn-table-view").classList.add("text-slate-500", "dark:text-on-surface-variant");
+    });
+
+    document.getElementById("close-details-btn").addEventListener("click", () => {
+      document.getElementById("user-details-panel").classList.add("hidden");
+    });
+
+    document.getElementById("collapse-sidebar-btn").addEventListener("click", () => {
+      const sidebar = document.getElementById("sidebar");
+      const texts = document.querySelectorAll(".sidebar-text");
+      sidebar.classList.toggle("w-64");
+      sidebar.classList.toggle("w-16");
+      texts.forEach(t => t.classList.toggle("hidden"));
+    });
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-toggle-icon");
+      html.classList.toggle("dark");
+      icon.textContent = html.classList.contains("dark") ? "light_mode" : "dark_mode";
+    });
+
+    ["directory-search", "filter-role", "filter-status", "filter-case"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderUsers);
+    });
+
+    document.getElementById("close-reject-modal").addEventListener("click", () => {
+      document.getElementById("reject-modal").classList.add("hidden");
+    });
+    document.getElementById("cancel-reject-btn").addEventListener("click", () => {
+      document.getElementById("reject-modal").classList.add("hidden");
+    });
+    document.getElementById("confirm-reject-btn").addEventListener("click", () => {
+      const item = approvals.find(x => x.reqId === rejectingReqId);
+      if (item) {
+        item.status = "Rejected";
+        renderApprovals();
+      }
+      document.getElementById("reject-modal").classList.add("hidden");
+    });
+
+    // Initial Render
+    selectUser(users[0].id);
+    renderApprovals();
+  </script>
+</body></html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — System Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "ai-violet": "#7C3AED",
+          "on-tertiary-fixed-variant": "#5a00c6",
+          "surface-container-high": "#232a3b",
+          "surface-container-lowest": "#070e1e",
+          "on-primary-container": "#eeefff",
+          "on-secondary-container": "#00424e",
+          "on-secondary-fixed": "#001f26",
+          "secondary-fixed-dim": "#4cd7f6",
+          "inverse-surface": "#dce2f9",
+          "tertiary": "#d2bbff",
+          "outline": "#8d90a0",
+          "secondary-container": "#03b5d3",
+          "surface-container": "#191f30",
+          "primary-container": "#2563eb",
+          "on-primary": "#002a78",
+          "on-error-container": "#ffdad6",
+          "status-critical": "#EF4444",
+          "on-background": "#dce2f9",
+          "background": "#0c1323",
+          "on-tertiary": "#3f008e",
+          "on-tertiary-fixed": "#25005a",
+          "surface-tint": "#b4c5ff",
+          "secondary": "#4cd7f6",
+          "tertiary-fixed-dim": "#d2bbff",
+          "tertiary-container": "#8343f4",
+          "primary-fixed-dim": "#b4c5ff",
+          "on-surface": "#dce2f9",
+          "on-secondary": "#003640",
+          "primary-fixed": "#dbe1ff",
+          "on-primary-fixed": "#00174b",
+          "surface-container-highest": "#2e3446",
+          "outline-variant": "#434655",
+          "on-primary-fixed-variant": "#003ea8",
+          "inverse-primary": "#0053db",
+          "surface-variant": "#2e3446",
+          "error": "#ffb4ab",
+          "on-secondary-fixed-variant": "#004e5c",
+          "electric-blue": "#2563EB",
+          "status-pending": "#F59E0B",
+          "error-container": "#93000a",
+          "on-surface-variant": "#c3c6d7",
+          "surface-container-low": "#141b2c",
+          "inverse-on-surface": "#293041",
+          "primary": "#b4c5ff",
+          "forensic-cyan": "#06B6D4",
+          "tertiary-fixed": "#eaddff",
+          "on-error": "#690005",
+          "status-verified": "#10B981",
+          "surface-dim": "#0c1323",
+          "on-tertiary-container": "#f7edff",
+          "surface-bright": "#32394b",
+          "surface": "#0c1323",
+          "secondary-fixed": "#acedff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1rem",
+          "space-xl": "2rem",
+          "margin": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem"
+        },
+        "fontFamily": {
+          "body-sm": ["Inter"],
+          "headline-md": ["Inter"],
+          "headline-sm": ["Inter"],
+          "mono-md": ["JetBrains Mono"],
+          "label-md": ["Inter"],
+          "mono-sm": ["JetBrains Mono"],
+          "headline-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "body-lg": ["Inter"]
+        },
+        "fontSize": {
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+          "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+          "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+          "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+          "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+          "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: #0c1323;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #2e3446;
+      border-radius: 3px;
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #434655;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-background dark:text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden transition-colors duration-200">
+<div class="flex h-screen w-screen overflow-hidden">
+<!-- Collapsible Left SideNavBar -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 bg-white dark:bg-surface-container-lowest border-r border-slate-200 dark:border-outline-variant/60 transition-all duration-200 shrink-0" id="sideNav">
+<div class="flex flex-col gap-space-lg">
+<!-- Header Brand -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<img alt="CrimeVision Emblem" class="w-8 h-8 rounded-lg object-cover shrink-0 border border-slate-200 dark:border-outline-variant/70 shadow-sm" data-alt="A minimalist, clinical forensic platform emblem featuring a geometric lens and digital waveform in deep slate and muted cobalt blue tones, set against a dark navy background, authoritative corporate aesthetic with crisp vector lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1Monvo0BQgZrQ9ekUwFfLPO0U20V-jgdpUshEQkhOTHd2WJHQG8v6uqJldRwSIbb74r8fAint9i2K1IXN1aHyCR8uYbrRPkvulh1We_RnQ0ejacKSgPPe61dzYOMmpgsCDj3vO-0SUQjA7GPiYW1snDejVQ2KYk1Jb9cLcqcxUGdHJ3HMjlTcpovGtdPbvYGZad0x3vNnbQ6rl-BImIV34vpI_FMvkgsHQQnUufw"/>
+<div class="sidebar-text flex flex-col overflow-hidden">
+<span class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface tracking-tight truncate">CrimeVision</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant truncate">Forensic Platform</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">dashboard</span>
+<span class="sidebar-text truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">folder_managed</span>
+<span class="sidebar-text truncate">Case Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">perm_media</span>
+<span class="sidebar-text truncate">Evidence Library</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">timeline</span>
+<span class="sidebar-text truncate">Investigation Timeline</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">assignment</span>
+<span class="sidebar-text truncate">Tasks &amp; Assignments</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">summarize</span>
+<span class="sidebar-text truncate">Reports</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">manage_accounts</span>
+<span class="sidebar-text truncate">User Management</span>
+</a>
+<a aria-current="page" class="flex items-center gap-space-sm py-2 rounded-r-lg text-electric-blue dark:text-primary border-l-2 border-electric-blue dark:border-primary pl-space-sm bg-blue-50/80 dark:bg-surface-container/80 hover:bg-blue-50 dark:hover:bg-surface-container transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">settings</span>
+<span class="sidebar-text truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Button -->
+<div class="pt-space-sm border-t border-slate-200 dark:border-outline-variant/50">
+<button class="w-full flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" id="collapseSidebarBtn" type="button">
+<span class="material-symbols-outlined text-[20px] shrink-0">dock_to_left</span>
+<span class="sidebar-text truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex flex-col flex-1 min-w-0 h-screen overflow-hidden bg-slate-100/80 dark:bg-background relative">
+<!-- Subtle Radial Midnight Lighting -->
+<div class="pointer-events-none absolute inset-0 hidden dark:block bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.09),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(6,182,212,0.06),transparent_55%)]"></div>
+<!-- Compact TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 bg-white/90 dark:bg-surface-container-low/80 backdrop-blur-md border-b border-slate-200 dark:border-outline-variant/60 shrink-0">
+<!-- Left: Search Bar & Quick Nav -->
+<div class="flex items-center gap-space-lg">
+<div class="relative w-72">
+<span class="material-symbols-outlined text-[18px] text-slate-400 dark:text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Search settings, policies, or audit keys..." type="text"/>
+</div>
+<nav aria-label="Top Navigation" class="hidden md:flex items-center gap-space-md">
+<a class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Dashboard</a>
+<a class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Case Management</a>
+<a class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Evidence Library</a>
+</nav>
+</div>
+<!-- Right: Admin Badge, Actions & Avatar -->
+<div class="flex items-center gap-space-sm">
+<span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-primary-container/15 border border-blue-200 dark:border-primary-container/30 text-electric-blue dark:text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">admin_panel_settings</span>
+            Administrator Only
+          </span>
+<button aria-label="notifications" class="p-2 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button aria-label="Toggle Dark/Light Mode" class="p-2 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="themeToggleBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="themeToggleIcon">light_mode</span>
+</button>
+<div class="h-5 w-px bg-slate-200 dark:bg-outline-variant/60 mx-1"></div>
+<div class="flex items-center gap-2">
+<img alt="Forensic Analyst Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-outline-variant" data-alt="A professional studio portrait of a senior digital forensic administrator in dark charcoal attire, illuminated by cool, clinical office lighting against a muted slate background, calm and authoritative expression, crisp corporate photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2mMYllaAFH-Uy1HyUiiS3qznMsBxqz4iVzPn_sogCTZDlgXH2dlgKtu5qTxMJ6lx8EwKLx9uvnFz6olrZRnNAn3w6FTT0HNnEDY5fkCHeThtEX_E8x9JVirPqg_of51dXiIHuTuGYq4ddlePH3HsWvmvArDwmBx_JBtDovXQCoLFd6A8xrJwNQW1zfGbtlS6ukrjDA23ozT48yUhr0wUbcv4-hPQ3jti8uG90ZmA"/>
+</div>
+</div>
+</header>
+<!-- Workspace Body: Two-Column Settings Layout -->
+<div class="flex flex-1 min-h-0 overflow-hidden relative z-10">
+<!-- Secondary Vertical Navigation Menu -->
+<aside class="w-64 shrink-0 bg-slate-50/90 dark:bg-surface-container-low/60 backdrop-blur-md border-r border-slate-200 dark:border-outline-variant/60 overflow-y-auto py-space-lg px-space-md">
+<div class="mb-space-md px-2">
+<h1 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">System Settings</h1>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-0.5">Platform-wide configuration</p>
+</div>
+<nav aria-label="Settings Categories" class="flex flex-col gap-1" id="secondaryNav">
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-lg text-label-lg bg-white dark:bg-surface-container-high text-electric-blue dark:text-primary border-l-2 border-electric-blue dark:border-primary shadow-sm dark:shadow-none transition-colors duration-150" data-section="overview" type="button">
+<span>Overview</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="general" type="button">
+<span>1. General Settings</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="security" type="button">
+<span>2. Security &amp; Access</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="ai" type="button">
+<span>3. AI &amp; Analysis Configuration</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="storage" type="button">
+<span>4. Evidence &amp; Storage</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="notifications" type="button">
+<span>5. Notifications</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="integrations" type="button">
+<span>6. Integrations &amp; API Credentials</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="audit" type="button">
+<span>7. Audit &amp; Data Governance</span>
+</button>
+<button class="sec-nav-btn flex items-center justify-between w-full text-left px-3 py-2 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-white/70 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" data-section="health" type="button">
+<span>8. System Health</span>
+</button>
+</nav>
+</aside>
+<!-- Right Content Area -->
+<main class="flex-1 overflow-y-auto p-margin relative pb-24">
+<div class="max-w-5xl mx-auto">
+<!-- SECTION: OVERVIEW (Default Active) -->
+<section class="settings-section space-y-space-lg" id="section-overview">
+<div class="flex flex-wrap items-center justify-between gap-space-sm border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">System Settings Overview</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Real-time administrative posture, recent configuration changes, and operational alerts.</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-surface-container-high/80 border border-slate-200 dark:border-outline-variant/70 font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant shadow-sm dark:shadow-none">
+<span class="material-symbols-outlined text-[14px] text-electric-blue dark:text-primary">info</span>
+                  Illustrative Sample State
+                </span>
+</div>
+<!-- 4 Compact Status Summaries -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 border-t-2 border-t-status-verified rounded-xl p-space-md flex flex-col justify-between gap-2 shadow-sm dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.35)]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Security</span>
+<span class="material-symbols-outlined text-[18px] text-status-verified">verified_user</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Enforced</span>
+<span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-status-verified/15 border border-emerald-200 dark:border-status-verified/30 text-emerald-700 dark:text-status-verified font-label-sm text-label-sm">MFA + SSO</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 border-t-2 border-t-ai-violet rounded-xl p-space-md flex flex-col justify-between gap-2 shadow-sm dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.35)]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">AI Services</span>
+<span class="material-symbols-outlined text-[18px] text-ai-violet dark:text-tertiary">psychology</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Operational</span>
+<span class="px-2 py-0.5 rounded-lg bg-violet-50 dark:bg-ai-violet/15 border border-violet-200 dark:border-ai-violet/30 text-violet-700 dark:text-tertiary font-mono-sm text-mono-sm tabular-nums">3/3 Nodes</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 border-t-2 border-t-electric-blue rounded-xl p-space-md flex flex-col justify-between gap-2 shadow-sm dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.35)]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Storage</span>
+<span class="material-symbols-outlined text-[18px] text-electric-blue dark:text-primary">database</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface tabular-nums">64% Used</span>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">12.8 / 20 TB</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 border-t-2 border-t-forensic-cyan rounded-xl p-space-md flex flex-col justify-between gap-2 shadow-sm dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.35)]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Platform Health</span>
+<span class="material-symbols-outlined text-[18px] text-forensic-cyan dark:text-secondary">monitor_heart</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Healthy</span>
+<button class="font-label-sm text-label-sm text-electric-blue dark:text-secondary hover:underline flex items-center gap-0.5" data-jump="health" type="button">
+                      System Health
+                      <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recent System Alerts -->
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl overflow-hidden shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<div class="px-space-md py-3 border-b border-slate-200 dark:border-outline-variant/60 flex items-center justify-between bg-slate-50/80 dark:bg-surface-container-low/60">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Recent System Alerts</h3>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Last 24 hours</span>
+</div>
+<div class="divide-y divide-slate-200 dark:divide-outline-variant/50">
+<div class="px-space-md py-3 flex items-start justify-between gap-space-md hover:bg-slate-50 dark:hover:bg-surface-container-high/50 transition-colors">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[18px] text-electric-blue dark:text-secondary mt-0.5">sync</span>
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">Evidence Archive Replication Completed</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Secondary immutable vault synchronized 1,420 SHA-256 verified media objects.</p>
+</div>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums shrink-0">Today, 08:14 UTC</span>
+</div>
+<div class="px-space-md py-3 flex items-start justify-between gap-space-md hover:bg-slate-50 dark:hover:bg-surface-container-high/50 transition-colors">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[18px] text-status-pending dark:text-status-pending mt-0.5">warning</span>
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">API Rate Limit Threshold Approached (82%)</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">External CAD Dispatch connector experienced elevated polling volume during shift handover.</p>
+</div>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums shrink-0">Yesterday, 22:41 UTC</span>
+</div>
+</div>
+</div>
+<!-- Recently Changed Settings -->
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl overflow-hidden shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<div class="px-space-md py-3 border-b border-slate-200 dark:border-outline-variant/60 flex items-center justify-between bg-slate-50/80 dark:bg-surface-container-low/60">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Recently Changed Settings</h3>
+<button class="font-label-md text-label-md text-electric-blue dark:text-primary hover:underline" data-jump="audit" type="button">View Full Audit Log</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-outline-variant/60 bg-slate-50/50 dark:bg-surface-container-low/40">
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Setting</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Actor</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Timestamp</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Previous Value</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">New Value</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-outline-variant/50 font-body-sm text-body-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="py-2.5 px-space-md text-slate-900 dark:text-on-surface font-medium">Session Idle Timeout</td>
+<td class="py-2.5 px-space-md text-slate-600 dark:text-on-surface-variant">M. Vance (Admin)</td>
+<td class="py-2.5 px-space-md font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">2025-05-12 14:22 UTC</td>
+<td class="py-2.5 px-space-md text-slate-500 dark:text-on-surface-variant">30 minutes</td>
+<td class="py-2.5 px-space-md text-emerald-600 dark:text-status-verified font-medium">15 minutes</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="py-2.5 px-space-md text-slate-900 dark:text-on-surface font-medium">AI Confidence Threshold</td>
+<td class="py-2.5 px-space-md text-slate-600 dark:text-on-surface-variant">E. Rostova (Admin)</td>
+<td class="py-2.5 px-space-md font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">2025-05-11 09:05 UTC</td>
+<td class="py-2.5 px-space-md font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">0.75</td>
+<td class="py-2.5 px-space-md font-mono-sm text-mono-sm text-emerald-600 dark:text-status-verified font-medium tabular-nums">0.85</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="py-2.5 px-space-md text-slate-900 dark:text-on-surface font-medium">Immutable Evidence Lock</td>
+<td class="py-2.5 px-space-md text-slate-600 dark:text-on-surface-variant">M. Vance (Admin)</td>
+<td class="py-2.5 px-space-md font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">2025-05-09 17:48 UTC</td>
+<td class="py-2.5 px-space-md text-slate-500 dark:text-on-surface-variant">72 hours</td>
+<td class="py-2.5 px-space-md text-emerald-600 dark:text-status-verified font-medium">Immediate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- SECTION 1: GENERAL SETTINGS -->
+<section class="settings-section hidden space-y-space-lg" id="section-general">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">1. General Settings</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Agency identity, regional formatting, and default workspace behavior.</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md space-y-space-md shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Organization &amp; Localization</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">Agency / Tenant Name</label>
+<input class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Metropolitan Digital Forensics Unit"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">System Timezone</label>
+<select class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="" value="UTC">UTC (Coordinated Universal Time)</option>
+<option value="America/New_York">America/New_York (EST/EDT)</option>
+<option value="Europe/London">Europe/London (GMT/BST)</option>
+</select>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-outline-variant/60">
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">Enforce 24-Hour Forensic Timestamps</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Display all timeline and chain-of-custody logs in ISO-8601 24-hour format.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="setting-input sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-slate-200 dark:bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+<!-- Collapsed Advanced Options -->
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl overflow-hidden shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<button class="advanced-toggle w-full px-space-md py-3 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-surface-container-high/50 transition-colors" type="button">
+<span class="font-label-lg text-label-lg text-slate-900 dark:text-on-surface">Advanced Options</span>
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-on-surface-variant transition-transform">expand_more</span>
+</button>
+<div class="advanced-content hidden px-space-md pb-space-md pt-2 border-t border-slate-200 dark:border-outline-variant/60 space-y-3">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">Maintenance Mode Banner</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Display a read-only notice to non-admin analysts during scheduled indexing.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="setting-input sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-slate-200 dark:bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: SECURITY & ACCESS -->
+<section class="settings-section hidden space-y-space-lg" id="section-security">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">2. Security &amp; Access</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Authentication policies, session controls, and zero-trust access enforcement.</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md space-y-space-md shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Authentication &amp; Session Policy</h3>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">Require Hardware MFA (FIDO2 / WebAuthn)</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Mandate phishing-resistant MFA for all Administrator and Lead Investigator roles.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="setting-input sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-slate-200 dark:bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2 border-t border-slate-200 dark:border-outline-variant/60">
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">Session Idle Timeout</label>
+<select class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="" value="15">15 minutes</option>
+<option value="30">30 minutes</option>
+<option value="60">60 minutes</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">IP Allowlist Mode</label>
+<select class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="" value="strict">Strict Agency VPN / CIDR Only</option>
+<option value="audit">Log Only (Permissive)</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: AI & ANALYSIS CONFIGURATION -->
+<section class="settings-section hidden space-y-space-lg" id="section-ai">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">3. AI &amp; Analysis Configuration</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Configure multimodal inference thresholds, human-in-the-loop review, and model endpoints.</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md space-y-space-md shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Inference &amp; Verification</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">Minimum Confidence Threshold</label>
+<select class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option value="0.75">0.75 (High Recall)</option>
+<option selected="" value="0.85">0.85 (Balanced Forensic)</option>
+<option value="0.92">0.92 (Strict Precision)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">Primary Vision Model</label>
+<select class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="" value="cv-v4">CrimeVision Multimodal v4.2 (On-Prem)</option>
+<option value="cv-v3">CrimeVision Legacy v3.8</option>
+</select>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-outline-variant/60">
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">Require Analyst Sign-off for AI Findings</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">All AI-generated object detections and transcripts remain marked "Pending Review" until verified.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="setting-input sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-slate-200 dark:bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION 4: EVIDENCE & STORAGE -->
+<section class="settings-section hidden space-y-space-lg" id="section-storage">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">4. Evidence &amp; Storage</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Cryptographic hashing, WORM immutability, and retention tiers.</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md space-y-space-md shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Chain-of-Custody Storage</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">Default Hash Algorithm</label>
+<select class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="" value="sha256">SHA-256 (FIPS 180-4)</option>
+<option value="sha512">SHA-512</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">Closed Case Retention</label>
+<select class="setting-input w-full h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option value="7y">7 Years (Standard)</option>
+<option selected="" value="25y">25 Years (Felony / Cold Case)</option>
+<option value="indefinite">Indefinite</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: NOTIFICATIONS -->
+<section class="settings-section hidden space-y-space-lg" id="section-notifications">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">5. Notifications</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Alert routing for system anomalies, custody transfers, and failed jobs.</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md space-y-space-md shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">Critical System Health Alerts</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Dispatch immediate email and webhook alerts on node degradation or storage &gt; 85%.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="setting-input sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-slate-200 dark:bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION 6: INTEGRATIONS & API CREDENTIALS -->
+<section class="settings-section hidden space-y-space-lg" id="section-integrations">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">6. Integrations &amp; API Credentials</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Manage external CAD, RMS, and SIEM connectors with masked credential verification.</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md space-y-space-md shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">External Connectors</h3>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">CAD Dispatch Webhook Secret</label>
+<div class="flex items-center gap-2">
+<input class="setting-input flex-1 h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-mono-md text-mono-md text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="password" value="cv_live_99482710a8f7c6d5e4b3a2"/>
+<button class="test-conn-btn h-9 px-3 rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 font-label-md text-label-md text-slate-700 dark:text-on-surface hover:bg-slate-200 dark:hover:bg-surface-bright transition-colors shrink-0" type="button">Test Connection</button>
+</div>
+<p class="test-conn-status font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant mt-1 hidden"></p>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-slate-600 dark:text-on-surface-variant mb-1.5">SIEM Audit Log Forwarder Key</label>
+<div class="flex items-center gap-2">
+<input class="setting-input flex-1 h-9 px-3 bg-slate-50 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-mono-md text-mono-md text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="password" value="siem_prod_77219034f1e2d3c4b5"/>
+<button class="test-conn-btn h-9 px-3 rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 font-label-md text-label-md text-slate-700 dark:text-on-surface hover:bg-slate-200 dark:hover:bg-surface-bright transition-colors shrink-0" type="button">Test Connection</button>
+</div>
+<p class="test-conn-status font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant mt-1 hidden"></p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: AUDIT & DATA GOVERNANCE -->
+<section class="settings-section hidden space-y-space-lg" id="section-audit">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">7. Audit &amp; Data Governance</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Immutable audit trail retention, PII redaction defaults, and export controls.</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md space-y-space-md shadow-sm dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface">Auto-Redact Uninvolved Faces on Export</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Apply automatic blur masks to non-subject bystanders when generating external court packages.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="setting-input sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-slate-200 dark:bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION 8: SYSTEM HEALTH -->
+<section class="settings-section hidden space-y-space-lg" id="section-health">
+<div class="border-b border-slate-200 dark:border-outline-variant/60 pb-space-md">
+<h2 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">8. System Health</h2>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant mt-1">Live cluster telemetry, GPU inference queue, and storage vault diagnostics.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md shadow-sm dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.35)]">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">API Gateway</span>
+<p class="font-headline-md text-headline-md text-emerald-600 dark:text-status-verified mt-1 tabular-nums">99.98% Uptime</p>
+<p class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant mt-1 tabular-nums">Avg Latency: 24ms</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md shadow-sm dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.35)]">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">AI Inference Cluster</span>
+<p class="font-headline-md text-headline-md text-emerald-600 dark:text-status-verified mt-1 tabular-nums">3 / 3 Nodes Active</p>
+<p class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant mt-1 tabular-nums">Queue Depth: 2 jobs</p>
+</div>
+<div class="bg-white dark:bg-surface-container/80 dark:backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md shadow-sm dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.35)]">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Vault Replication</span>
+<p class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface mt-1">Synchronized</p>
+<p class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant mt-1 tabular-nums">Lag: &lt; 1.2s</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</div>
+<!-- Sticky Save Changes / Cancel Bar (Appears when modified) -->
+<div class="hidden fixed bottom-4 right-6 left-72 z-50 max-w-4xl mx-auto bg-white dark:bg-surface-container-highest/95 backdrop-blur-md border border-slate-200 dark:border-outline-variant rounded-xl px-space-md py-3 flex items-center justify-between shadow-lg" id="stickySaveBar">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-electric-blue dark:text-primary">edit_note</span>
+<span class="font-label-lg text-label-lg text-slate-900 dark:text-on-surface">You have unsaved configuration changes.</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-3 rounded-lg bg-slate-100 dark:bg-surface-container border border-slate-200 dark:border-outline-variant font-label-md text-label-md text-slate-700 dark:text-on-surface hover:bg-slate-200 dark:hover:bg-surface-container-high transition-colors" id="cancelChangesBtn" type="button">Cancel</button>
+<button class="h-8 px-4 rounded-lg bg-primary-container font-label-md text-label-md text-on-primary-container hover:bg-blue-700 transition-colors" id="saveChangesBtn" type="button">Save Changes</button>
+</div>
+</div>
+<script>
+    (function () {
+      // 1. Collapsible Left Sidebar
+      const sideNav = document.getElementById('sideNav');
+      const collapseBtn = document.getElementById('collapseSidebarBtn');
+      const sidebarTexts = document.querySelectorAll('.sidebar-text');
+      let isCollapsed = false;
+
+      collapseBtn.addEventListener('click', () => {
+        isCollapsed = !isCollapsed;
+        sideNav.classList.toggle('w-64', !isCollapsed);
+        sideNav.classList.toggle('w-16', isCollapsed);
+        sidebarTexts.forEach(el => el.classList.toggle('hidden', isCollapsed));
+      });
+
+      // 2. Dark / Light Mode Toggle
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeToggleIcon = document.getElementById('themeToggleIcon');
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // 3. Secondary Vertical Navigation Switching
+      const secNavBtns = document.querySelectorAll('.sec-nav-btn');
+      const sections = document.querySelectorAll('.settings-section');
+
+      function activateSection(sectionId) {
+        sections.forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== 'section-' + sectionId);
+        });
+        secNavBtns.forEach(btn => {
+          const isActive = btn.dataset.section === sectionId;
+          btn.classList.toggle('bg-white', isActive);
+          btn.classList.toggle('dark:bg-surface-container-high', isActive);
+          btn.classList.toggle('text-electric-blue', isActive);
+          btn.classList.toggle('dark:text-primary', isActive);
+          btn.classList.toggle('border-l-2', isActive);
+          btn.classList.toggle('border-electric-blue', isActive);
+          btn.classList.toggle('dark:border-primary', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('dark:shadow-none', isActive);
+          btn.classList.toggle('font-label-lg', isActive);
+          btn.classList.toggle('text-label-lg', isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+          btn.classList.toggle('dark:text-on-surface-variant', !isActive);
+          btn.classList.toggle('font-label-md', !isActive);
+          btn.classList.toggle('text-label-md', !isActive);
+        });
+      }
+
+      secNavBtns.forEach(btn => {
+        btn.addEventListener('click', () => activateSection(btn.dataset.section));
+      });
+
+      // Jump links (e.g., System Health link in Overview)
+      document.querySelectorAll('[data-jump]').forEach(el => {
+        el.addEventListener('click', () => activateSection(el.dataset.jump));
+      });
+
+      // 4. Sticky Save Changes / Cancel Bar
+      const stickyBar = document.getElementById('stickySaveBar');
+      const settingInputs = document.querySelectorAll('.setting-input');
+      const saveBtn = document.getElementById('saveChangesBtn');
+      const cancelBtn = document.getElementById('cancelChangesBtn');
+
+      settingInputs.forEach(input => {
+        input.addEventListener('change', () => stickyBar.classList.remove('hidden'));
+        input.addEventListener('input', () => stickyBar.classList.remove('hidden'));
+      });
+
+      saveBtn.addEventListener('click', () => {
+        stickyBar.classList.add('hidden');
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        stickyBar.classList.add('hidden');
+      });
+
+      // 5. Collapsed Advanced Options
+      document.querySelectorAll('.advanced-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector('.material-symbols-outlined');
+          content.classList.toggle('hidden');
+          icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      });
+
+      // 6. Test Connection Buttons
+      document.querySelectorAll('.test-conn-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const statusEl = btn.parentElement.nextElementSibling;
+          statusEl.classList.remove('hidden', 'text-emerald-600', 'dark:text-status-verified');
+          statusEl.classList.add('text-slate-500', 'dark:text-on-surface-variant');
+          statusEl.textContent = 'Testing connection...';
+          setTimeout(() => {
+            statusEl.textContent = 'Connected (42ms) — TLS 1.3 verified';
+            statusEl.classList.remove('text-slate-500', 'dark:text-on-surface-variant');
+            statusEl.classList.add('text-emerald-600', 'dark:text-status-verified');
+          }, 500);
+        });
+      });
+    })();
+  </script>
+</body></html>

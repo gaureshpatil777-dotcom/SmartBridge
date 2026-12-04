@@ -1,0 +1,6 @@
+{
+  "name": "CrimeVision",
+  "description": "Multimodal Forensic Analysis & Case Investigation Platform powered by React, TypeScript, Three.js, Python/Flask, OpenCV, PyTorch, RT-DETR, BLIP, Whisper, and Groq LLM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

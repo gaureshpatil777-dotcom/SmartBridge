@@ -1,0 +1,16 @@
+Flask>=3.0.0,<4.0.0
+flask-cors>=5.0.0,<6.0.0
+gunicorn>=22.0.0,<24.0.0
+python-dotenv>=1.0.1,<2.0.0
+groq>=0.30.0
+opencv-python-headless>=4.10.0
+torch>=2.3.0
+torchvision>=0.18.0
+transformers>=4.45.0
+safetensors>=0.4.5
+openai-whisper>=20240930
+Pillow>=10.4.0
+numpy>=1.26.0
+soundfile>=0.12.1
+imageio-ffmpeg>=0.5.1
+pypdf>=5.0.0

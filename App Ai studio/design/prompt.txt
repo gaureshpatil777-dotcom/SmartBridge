@@ -1,0 +1,1424 @@
+CRIMEVISION — MASTER APPLICATION BUILD PROMPT
+SmartBridge Problem Statement 5: Multimodal Forensic Analysis Platform
+1. ROLE AND OBJECTIVE
+Act as a senior software architect, Python developer, AI/ML engineer, computer vision engineer, frontend developer, database engineer and UI/UX implementation specialist.
+I have already designed the complete CrimeVision user interface and user experience in Google Stitch.
+I will provide the exported Stitch project files, assets and this master prompt.
+Your responsibility is to convert the supplied UI/UX design into a complete, functional, AI-powered CrimeVision application that strongly aligns with the following official SmartBridge problem statement.
+Project: CrimeVision AI – Multimodal Forensic Analysis Platform.
+Problem Statement: Traditional forensic investigations rely on fragmented manual analysis of image, video and audio evidence, making crime reconstruction slow and complex.
+Solution Overview: A multimodal AI platform that fuses visual, audio and video evidence to reconstruct incidents, generate timelines and support investigator queries.
+Mandatory Technology Stack:
+
+
+Python
+
+Flask
+
+OpenCV
+
+PyTorch
+
+RT-DETR
+
+BLIP
+
+Whisper
+
+Groq LLM
+
+Three.js
+These technologies are explicitly specified in the problem statement. They are mandatory architectural requirements.
+Do not replace them with unrelated technologies or generic AI services.
+The final application must demonstrate the actual capabilities described in the problem statement, not merely display a collection of dashboards.
+2. PRIORITY ORDER
+Follow this priority order throughout development:
+
+
+Alignment with the official SmartBridge problem statement.
+
+Genuine multimodal AI processing.
+
+Actual fusion of image, video and audio evidence.
+
+Incident reconstruction and chronological timeline generation.
+
+Investigator query functionality using Groq LLM.
+
+Preservation of original forensic evidence and traceability.
+
+Functional case-management and investigation workflows.
+
+Faithful implementation of the supplied Stitch design.
+
+Local-first data persistence.
+
+Reliable demonstration and testing.
+If any design decision conflicts with a mandatory problem statement requirement, preserve the problem statement requirement while maintaining the supplied visual design as closely as possible.
+Do not prioritize visual effects over actual functionality.
+3. INSPECT AND IMPLEMENT THE EXPORTED STITCH PROJECT
+Before writing application code:
+
+
+Inspect every supplied file.
+
+Identify the frontend framework and existing project structure.
+
+Inspect all generated screens and components.
+
+Identify reusable components.
+
+Understand the existing navigation.
+
+Inspect the supplied colours, typography, icons and assets.
+
+Identify existing interactions and responsive behaviour.
+
+Map each screen to the CrimeVision feature requirements below.
+Treat the exported Stitch project as the primary UI/UX source.
+Do not discard it and generate a completely different dashboard.
+Preserve the established CrimeVision visual identity:
+
+
+Cinematic forensic command-centre appearance.
+
+Premium AI laboratory aesthetic.
+
+Dark navy backgrounds.
+
+Electric blue and cyan accents.
+
+Layered panels and visual depth.
+
+Rich evidence visualization.
+
+Professional typography.
+
+Subtle gradients and ambient lighting.
+
+Clean information hierarchy.
+Implement both Dark Mode and Light Mode with a functional global toggle.
+The application must be desktop-first, with properly usable layouts at common desktop resolutions.
+Do not simplify the supplied designs into generic admin dashboard templates.
+If a screen is missing, create it using the same design language.
+4. APPLICATION ARCHITECTURE — NO LOCAL INSTALLATION ON MY PC
+I do not want to manually install Python, Flask, OpenCV, PyTorch, Node.js, SQLite, AI models or other development dependencies on my Windows computer.
+Build and run the development environment using a hosted development platform such as Replit Agent.
+The hosted environment must handle dependency installation, backend execution and deployment.
+Mandatory architecture
+Frontend
+
+
+React.
+
+TypeScript.
+
+Existing Stitch-exported UI components.
+
+Three.js for interactive visualizations.
+
+Appropriate media players and charting libraries.
+Backend
+
+
+Python.
+
+Flask.
+
+REST API architecture.
+
+Modular service architecture.
+
+Background AI processing where necessary.
+Computer Vision
+
+
+OpenCV for image and video processing.
+
+PyTorch for the RT-DETR model implementation and supported inference workflows.
+AI Services
+
+
+RT-DETR for object detection.
+
+BLIP for image captioning and visual descriptions.
+
+Whisper for audio transcription.
+
+Groq LLM for investigator queries and evidence-grounded assistance.
+Important
+The hosted environment may install and run dependencies on its own infrastructure.
+I should not have to install these packages or models manually on my Windows PC.
+Do not introduce a mandatory local Python installation workflow.
+Do not introduce a mandatory local database server.
+5. DATA STORAGE — LOCAL-FIRST, NO CLOUD DATABASE
+My preference is to store application data on my own PC rather than provision an external database.
+For the initial version:
+Use browser IndexedDB as the primary persistent data store.
+Use the local browser storage to maintain:
+
+
+User demonstration profiles.
+
+Cases.
+
+Case members.
+
+Evidence records.
+
+Uploaded evidence files where practical.
+
+Evidence metadata.
+
+AI analysis results.
+
+AI observations.
+
+Verified findings.
+
+Investigator notes.
+
+Timeline events.
+
+Tasks.
+
+Reports.
+
+Report versions.
+
+Approval requests.
+
+Notifications.
+
+Audit history.
+
+Application settings.
+Use localStorage only for small preferences such as theme and navigation state.
+Storage rules
+
+
+Do not use Supabase.
+
+Do not use Firebase.
+
+Do not use MongoDB Atlas.
+
+Do not require AWS, Azure or Google Cloud databases.
+
+Do not provision a hosted database.
+
+Do not use temporary frontend arrays as permanent storage.
+
+Do not lose data after a page refresh.
+
+Provide downloadable backup and restore.
+
+Provide evidence export.
+
+Show local storage usage.
+
+Warn users before destructive operations.
+The hosted Flask backend must process requests without requiring a persistent hosted database.
+The backend may temporarily receive evidence files for AI processing. Delete temporary processing files when they are no longer required.
+Do not silently create cloud file storage or a cloud database.
+Important privacy disclosure
+Display a clear notification before AI processing explaining that the selected evidence will be transmitted to the configured inference provider.
+The user must understand that local browser storage does not mean offline AI processing.
+6. MANDATORY AI ARCHITECTURE
+This section is critical.
+The application must genuinely implement the four AI-related capabilities specified in the problem statement:
+
+
+RT-DETR — Object Detection.
+
+BLIP — Image Description.
+
+Whisper — Audio Transcription.
+
+Groq LLM — Investigator Queries.
+Do not substitute one model for another.
+Do not simulate inference.
+Do not generate fixed responses for different user inputs.
+Do not use static JSON as the actual AI output.
+Each model must process actual user-provided evidence.
+6.1 RT-DETR — OBJECT DETECTION
+Technology:
+
+
+PyTorch.
+
+RT-DETR.
+
+OpenCV where preprocessing is required.
+Implement genuine RT-DETR object detection.
+The RT-DETR implementation must run through a hosted PyTorch inference environment.
+The model may run directly in the hosted Python backend or through a compatible hosted inference endpoint, but the actual model architecture must be RT-DETR.
+Do not replace it with YOLO or a generic vision-language model.
+Required workflow
+
+
+User uploads an image or video.
+
+Validate the evidence.
+
+Preserve the original.
+
+Process the image or extract selected video frames.
+
+Run RT-DETR inference.
+
+Obtain actual object detections.
+
+Save the results.
+
+Display detections in the Evidence Analysis interface.
+Display:
+
+
+Object labels.
+
+Bounding boxes.
+
+Confidence scores when returned by the model.
+
+Source evidence ID.
+
+Frame timestamp for video detections.
+
+Model name and version.
+
+Processing status.
+Bounding boxes must be based on actual inference coordinates.
+When different images are uploaded, results must reflect their actual contents.
+Hosted inference requirement
+Investigate a suitable hosted PyTorch environment compatible with RT-DETR.
+Configure the necessary dependencies and model weights in that environment.
+If the selected hosting environment cannot support PyTorch inference or the required model dependencies, report the limitation and use a compatible hosted inference service.
+Never present a different detection model as RT-DETR.
+6.2 BLIP — IMAGE DESCRIPTION
+Technology:
+
+
+BLIP.
+
+Salesforce BLIP through a hosted inference API such as Replicate.
+Use the actual BLIP model.
+Do not replace BLIP with Gemini or Groq vision descriptions.
+Required workflow
+
+
+User uploads an image.
+
+The image is validated.
+
+The original is preserved.
+
+The image is submitted to BLIP.
+
+BLIP generates a description.
+
+The result is associated with the original evidence.
+
+The result is displayed in the Evidence Analysis interface.
+For video, selected extracted frames may also be sent to BLIP for frame descriptions.
+Display:
+
+
+Generated description.
+
+Source evidence ID.
+
+Video timestamp when applicable.
+
+Model name.
+
+Model version.
+
+Processing timestamp.
+The description must be generated from the actual uploaded image or frame.
+Use a server-side API integration and secure API credentials.
+6.3 WHISPER — AUDIO TRANSCRIPTION
+Technology:
+
+
+OpenAI Whisper.
+
+Hosted Whisper inference through Groq API.
+Whisper is mandatory and must remain a separate AI service.
+Do not replace it with:
+
+
+Gemini audio understanding.
+
+Browser speech recognition.
+
+Groq LLM text generation.
+
+A simulated transcript.
+
+Another transcription model presented as Whisper.
+Use the actual Whisper model.
+Preferred model: whisper-large-v3
+The currently supported Groq speech-to-text API should be used with the actual Whisper model. Confirm the current model identifier and request format from provider documentation during implementation.
+Required workflow
+
+
+User uploads an audio file.
+
+Validate the file.
+
+Preserve the original evidence.
+
+Submit the audio to Whisper through a secure server-side API.
+
+Obtain the actual transcript.
+
+Obtain timestamped segments where supported.
+
+Associate transcript segments with the source evidence.
+
+Display the results.
+Support appropriate formats such as WAV, MP3, M4A, OGG and other formats supported by the selected API.
+Display:
+
+
+Full transcript.
+
+Timestamped transcript segments.
+
+Detected language when available.
+
+Audio player.
+
+Model name and version.
+
+Processing status.
+
+Source evidence ID.
+Selecting a transcript segment must navigate to the corresponding audio timestamp.
+Video audio processing
+When a video contains an audio track:
+
+
+Use OpenCV or an appropriate hosted media-processing method to process video frames.
+
+Extract the video's audio track using an available hosted media-processing dependency.
+
+Submit the extracted audio to Whisper.
+
+Generate the actual transcript.
+
+Preserve timestamps relative to the original video.
+
+Display audio and visual observations on the same video timeline.
+Do not silently ignore video audio.
+If the hosting environment cannot extract audio, provide a clear limitation and an alternative audio upload workflow.
+6.4 GROQ LLM — INVESTIGATOR QUERY ASSISTANT
+Technology:
+
+
+Groq API.
+
+A currently available Groq-hosted LLM.
+This is a core feature of the SmartBridge solution overview.
+Build an actual investigator query assistant.
+It must answer questions using the available case evidence, AI observations, verified findings, transcripts and timeline events.
+Example queries:
+
+
+What objects were detected in the uploaded video?
+
+What was spoken in the audio recording?
+
+Summarize the events recorded across the selected evidence.
+
+Which observations occurred around a particular timestamp?
+
+Show the chronological sequence of available evidence events.
+
+Are there any gaps in the available evidence timeline?
+
+Summarize the verified findings for this case.
+
+Find observations associated with a particular evidence ID.
+
+What does the available evidence show about a particular time period?
+Query processing workflow
+
+
+Investigator selects a case.
+
+Investigator submits a question.
+
+Backend retrieves relevant records from the selected case's local data.
+
+Relevant transcripts, observations, findings and timeline events are assembled.
+
+The context is sent to the Groq LLM through a secure server-side API.
+
+The model generates a response grounded in the supplied context.
+
+The response is displayed with references to relevant evidence records.
+Critical safeguards
+
+
+Do not allow the LLM to invent evidence.
+
+Do not invent timestamps.
+
+Do not fabricate object detections.
+
+Do not claim that an unverified observation is a verified finding.
+
+Do not treat missing evidence as proof that an event did not happen.
+
+Distinguish observed facts, AI-generated descriptions and investigator conclusions.
+
+Show source evidence IDs for relevant statements.
+
+Clearly identify when the available evidence is insufficient to answer a question.
+The LLM is an investigator-support tool, not an automated judge or decision-maker.
+7. MULTIMODAL EVIDENCE FUSION — CORE SMARTBRIDGE REQUIREMENT
+This is the most important application-level feature after the individual AI models.
+CrimeVision must not simply run three separate models and display three unrelated outputs.
+The platform must combine their outputs into a unified, source-linked investigation workspace.
+Evidence fusion workflow
+For every case:
+
+
+Collect image evidence.
+
+Collect video evidence.
+
+Collect audio evidence.
+
+Run the appropriate AI models.
+
+Normalize model outputs.
+
+Associate observations with their original evidence.
+
+Map observations to available timestamps.
+
+Organize the observations chronologically.
+
+Present the combined evidence timeline.
+
+Allow investigators to query the combined information.
+Example
+Suppose a case contains:
+
+
+An image showing a vehicle.
+
+A video recording containing selected frames of the same scene.
+
+An audio recording containing spoken information.
+CrimeVision should:
+
+
+Run RT-DETR on the image and selected video frames.
+
+Run BLIP on the image and selected video frames.
+
+Run Whisper on the audio and available video audio.
+
+Store all observations with their source references.
+
+Arrange timestamped observations chronologically.
+
+Allow the investigator to inspect each original source.
+
+Allow the Groq LLM to answer queries using the combined evidence.
+Evidence association rules
+Do not automatically assume that two observations relate to the same person, object or event merely because their descriptions are similar.
+Any suggested relationship must be labelled as an AI-generated association requiring investigator review.
+Display:
+
+
+Source evidence.
+
+Observation.
+
+Timestamp.
+
+Association rationale.
+
+Verification status.
+Do not fabricate cross-camera identity matching or facial recognition.
+Do not claim that the platform has established a criminal identity or proven an incident reconstruction.
+8. INCIDENT RECONSTRUCTION AND THREE.JS
+Three.js is explicitly mentioned in the problem statement.
+Use it for meaningful interactive visualizations, not merely decorative 3D graphics.
+Implement an interactive incident reconstruction workspace.
+It should support:
+
+
+Visualizing available evidence events.
+
+Showing chronological relationships.
+
+Displaying evidence-source connections.
+
+Exploring related timeline observations.
+
+Showing spatial or scene relationships when actual location data exists.
+
+Navigating between associated evidence items.
+Where sufficient spatial information exists, allow a 3D scene or spatial representation.
+Where sufficient spatial information does not exist, provide an honest relationship visualization or chronological reconstruction view.
+Do not invent camera coordinates, distances, object positions or physical trajectories.
+Clearly distinguish:
+
+
+Actual source data.
+
+Model-generated observations.
+
+Suggested associations.
+
+Investigator-verified conclusions.
+The reconstruction should be an investigative aid, not a claim of scientifically established physical reconstruction.
+9. VIDEO PROCESSING USING OPENCV
+OpenCV is a mandatory technology.
+Use it for real video-processing operations.
+Implement:
+
+
+Video metadata extraction.
+
+Frame extraction.
+
+Frame preprocessing.
+
+Frame resizing where required.
+
+Timestamp mapping.
+
+Selected-frame analysis.
+
+Integration with RT-DETR.
+
+Integration with BLIP.
+Provide configurable frame sampling intervals.
+Do not claim every video frame was analysed if only selected frames were processed.
+Display:
+
+
+Video duration.
+
+Resolution.
+
+Frame rate where available.
+
+Sampling interval.
+
+Frames processed.
+
+Analysis coverage.
+
+Processing errors.
+Selecting a frame observation must open the original video at the corresponding timestamp.
+10. UNIFIED AI OBSERVATION SYSTEM
+All model outputs must be converted into structured observations.
+Every observation should contain:
+
+
+Observation ID.
+
+Case ID.
+
+Evidence ID.
+
+Evidence type.
+
+Model name.
+
+Model version.
+
+Observation category.
+
+Description or transcript.
+
+Timestamp or time range, if available.
+
+Confidence score, when available.
+
+Processing date and time.
+
+Verification status.
+
+Original model output reference.
+Statuses:
+
+
+Pending Review.
+
+Verified.
+
+Rejected.
+AI observations must never automatically become verified findings.
+Verification workflow
+
+
+Investigator reviews an observation.
+
+Investigator can verify it.
+
+Investigator can reject it with a mandatory reason.
+
+Original AI output remains preserved.
+
+Decision, actor, timestamp and reason are recorded.
+
+Verified findings are displayed separately from AI observations.
+Rejecting an observation must not delete or modify original evidence.
+11. CRIMEVISION APPLICATION SCREENS
+Implement every screen in the supplied Stitch design.
+Use the following established CrimeVision requirements.
+11.1 Main Dashboard
+Display:
+
+
+Assigned Cases.
+
+Evidence Items.
+
+Analysis Queue.
+
+Pending Tasks.
+
+Recent Cases.
+
+Recent Activity.
+
+Recent AI Analysis Activity.
+
+Quick Actions.
+All metrics must be calculated from actual stored records.
+Do not populate the dashboard with fixed sample numbers.
+11.2 Case Management
+Implement:
+
+
+Case directory.
+
+Table view.
+
+Search.
+
+Filters.
+
+Sorting.
+
+Pagination.
+
+Multi-step Create Case page.
+
+Case information.
+
+Investigation team.
+
+Case status.
+
+Priority.
+
+Lead Investigator.
+11.3 Individual Case Workspace
+Implement:
+
+
+Overview.
+
+Evidence.
+
+Timeline.
+
+Analysis.
+
+Tasks.
+
+Reports.
+All sections must display data belonging to the selected case.
+11.4 Evidence Library
+Implement:
+
+
+Global evidence library.
+
+Case-specific evidence library.
+
+Table and grid views.
+
+Image, video, audio and document categories.
+
+Search and filters.
+
+Evidence metadata.
+
+Upload functionality.
+
+Processing status.
+
+Evidence details.
+11.5 Evidence Analysis
+Implement:
+
+
+Image viewer.
+
+Video player.
+
+Audio player.
+
+RT-DETR detection overlays.
+
+BLIP descriptions.
+
+Whisper transcripts.
+
+Timestamped observations.
+
+Confidence scores where available.
+
+Verify and Reject actions.
+
+Rejection reason.
+
+Observation history.
+11.6 Investigation Timeline
+Implement a vertical chronological timeline.
+Include:
+
+
+Evidence Events.
+
+AI Observations.
+
+Verified Findings.
+
+Investigator Notes.
+Support:
+
+
+Date filtering.
+
+Event-type filtering.
+
+Expandable event cards.
+
+Source evidence navigation.
+
+Timestamp navigation.
+
+Timeline export.
+Distinguish original source-event timestamps from upload and system-processing timestamps.
+11.7 Tasks and Assignments
+Implement:
+
+
+Table view.
+
+Optional Kanban view.
+
+Task creation.
+
+Task details panel.
+
+Assignment.
+
+Priority.
+
+Deadline.
+
+Supporting evidence references.
+
+Status updates.
+
+Activity history.
+Statuses:
+
+
+Pending.
+
+In Progress.
+
+Completed.
+When a case member is removed, unfinished tasks return to the Primary Lead Investigator, who decides whether to handle or reassign them.
+11.8 Reports
+Implement:
+
+
+Reports directory.
+
+Table view with optional card toggle.
+
+Right-side details panel.
+
+Dedicated multi-step report creation page.
+
+Report editor.
+
+Draft saving.
+
+Review workflow.
+
+Lead Investigator review.
+
+Finalization.
+
+Version history.
+
+PDF export.
+Report types:
+
+
+Investigation Report.
+
+Evidence Analysis Report.
+
+Case Summary Report.
+
+Preliminary Report.
+
+Final Investigation Report.
+
+Custom Report.
+Reports must use actual stored case information and evidence references.
+Clearly distinguish AI-generated observations from verified findings.
+Finalized reports must not be silently overwritten.
+11.9 User Management
+Implement:
+
+
+User directory with table view and optional card toggle.
+
+Right-side user details panel.
+
+Separate Pending Approvals tab.
+
+Role-based permissions with admin-controlled overrides.
+
+Case access history.
+
+User activity history.
+Roles:
+
+
+Administrator.
+
+Primary Lead Investigator.
+
+Investigator.
+
+Forensic Analyst.
+The local demonstration can support administrator-controlled demonstration profiles and role switching.
+Do not claim browser-only role switching is production-grade secure authentication.
+11.10 System Settings
+Keep the overview simple and easy to demonstrate.
+Implement:
+
+
+General Settings.
+
+Security & Access.
+
+AI & Analysis Configuration.
+
+Evidence & Storage.
+
+Notifications.
+
+Integrations & API Credentials.
+
+Audit & Data Governance.
+
+System Health.
+Show actual model connection status.
+Do not show fake green operational indicators.
+12. CASE MANAGEMENT AND ACCESS RULES
+Use a case-based architecture.
+Primary users:
+
+
+Police Investigators.
+
+Digital Forensic Analysts.
+Rules:
+
+
+Assigned investigators and forensic analysts can view all evidence belonging to their assigned case.
+
+They cannot modify original evidence.
+
+Team membership changes follow administrator-approved assignment workflows.
+
+Removing a case member revokes access immediately.
+
+Historical contributions remain attributed to the original author.
+
+Account deactivation and case-member removal are different operations.
+
+Users cannot grant themselves permissions.
+
+Permission changes must be traceable.
+Use backend authorization wherever actual hosted multi-user authentication is implemented.
+For the local demonstration, clearly label the limitations of client-side demonstration roles.
+13. EVIDENCE INTEGRITY AND AUDIT HISTORY
+Every uploaded evidence file must have:
+
+
+Unique Evidence ID.
+
+Original filename.
+
+File type.
+
+File size.
+
+SHA-256 hash.
+
+Upload timestamp.
+
+Uploader.
+
+Associated case.
+
+Processing status.
+
+Available metadata.
+Preserve original evidence separately from all derived material.
+Never overwrite original evidence with:
+
+
+Annotated images.
+
+Cropped images.
+
+Extracted frames.
+
+Compressed media.
+
+Transcoded files.
+
+AI-generated descriptions.
+Calculate hashes before processing.
+Provide an integrity verification function.
+If a hash mismatch is detected, display a clear integrity warning.
+Record important actions:
+
+
+Case creation.
+
+Evidence upload.
+
+AI analysis.
+
+Observation verification.
+
+Observation rejection.
+
+Note creation.
+
+Team changes.
+
+Approval actions.
+
+Task changes.
+
+Report creation.
+
+Report finalization.
+
+Permission changes.
+
+Account changes.
+Preserve comment edit and deletion history.
+14. REPORT GENERATION
+Reports must use actual data from the selected case.
+Include:
+
+
+Report ID.
+
+Case ID.
+
+Report title.
+
+Author.
+
+Generation date.
+
+Evidence references.
+
+AI observations.
+
+Verified findings.
+
+Timeline events.
+
+Investigator notes.
+
+Review status.
+
+Version history.
+Support downloadable PDF export.
+Do not generate a fixed report containing fictional evidence.
+Do not automatically convert AI observations into verified conclusions.
+15. API INTEGRATION AND SECRET MANAGEMENT
+All provider credentials must be stored as server-side environment secrets.
+Never expose credentials in frontend source code or browser storage.
+Configure the following:
+SecretPurposeGROQ_API_KEYWhisper and Groq LLMREPLICATE_API_TOKENBLIP inferenceRT_DETR_ENDPOINT_URLHosted RT-DETR inference endpoint, if usedRT_DETR_API_TOKENEndpoint authentication, if required
+For RT-DETR, configure the actual hosted PyTorch model or a compatible inference endpoint.
+For BLIP, use the actual Salesforce BLIP model through its hosted API.
+For Whisper, use the Groq audio transcription endpoint with the actual Whisper model.
+For investigator queries, use the Groq chat-completion endpoint and a supported Groq-hosted LLM.
+Do not assume API availability, quotas or pricing.
+Verify provider model availability and input constraints before implementation.
+Create independent test-connection actions for each service.
+If a key is missing or a provider is unavailable, display the actual error and affected functionality.
+Do not replace failed API calls with hardcoded results.
+16. AI PROCESSING JOBS
+All lengthy operations should run asynchronously where appropriate.
+Each job must contain:
+
+
+Job ID.
+
+Case ID.
+
+Evidence ID.
+
+Analysis type.
+
+Model.
+
+Status.
+
+Start timestamp.
+
+Completion timestamp.
+
+Error details.
+
+Output reference.
+Possible statuses:
+
+
+Queued.
+
+Validating.
+
+Processing.
+
+Completed.
+
+Failed.
+
+Cancelled.
+Display real job states.
+Provide:
+
+
+Retry.
+
+Error details.
+
+Processing history.
+
+Cancellation where supported.
+Do not fabricate progress percentages.
+17. ERROR HANDLING
+Handle:
+
+
+Missing API keys.
+
+Invalid API credentials.
+
+Provider outages.
+
+API quota limits.
+
+Unsupported file formats.
+
+Corrupt media.
+
+Oversized uploads.
+
+Inference failures.
+
+Missing model configuration.
+
+Video extraction failures.
+
+Transcription failures.
+
+Storage quota errors.
+
+Permission violations.
+Display meaningful messages.
+Do not silently ignore errors.
+Do not report successful processing unless the actual model request succeeds and the output has been validated.
+18. REQUIRED APPLICATION TESTS
+Before declaring the application ready, perform actual end-to-end testing.
+Test A — RT-DETR
+Upload a new image.
+Run RT-DETR.
+Confirm that:
+
+
+Actual objects are detected.
+
+Bounding boxes are correct.
+
+Labels and confidence values come from inference.
+
+Results change when a different image is uploaded.
+Test B — BLIP
+Upload a different image.
+Run BLIP.
+Confirm that the description reflects the actual image.
+Test C — Whisper
+Upload a new audio recording.
+Run Whisper Large-v3.
+Confirm:
+
+
+Actual transcription.
+
+Timestamped segments where supported.
+
+Correct evidence association.
+
+Audio player navigation.
+Test D — Video
+Upload a video containing visual and audio information.
+Confirm:
+
+
+OpenCV processes the video.
+
+Frames are extracted.
+
+RT-DETR runs on selected frames.
+
+BLIP describes selected frames.
+
+Whisper processes the extracted audio.
+
+Timestamps correspond to the original video.
+Test E — Multimodal Fusion
+Use a case containing image, video and audio evidence.
+Confirm that:
+
+
+All outputs are associated with their original sources.
+
+Timeline events are generated from actual timestamps.
+
+The investigator can navigate to source evidence.
+
+The combined case information can be queried through Groq LLM.
+Test F — Investigator Query Assistant
+Ask questions about the uploaded evidence.
+Confirm that:
+
+
+Answers use actual stored observations and transcripts.
+
+Relevant evidence IDs are referenced.
+
+Unsupported questions receive an honest insufficient-evidence response.
+
+The assistant does not invent findings.
+Test G — Verification
+Verify one observation.
+Reject another with a reason.
+Confirm that original AI outputs and decisions remain in history.
+Test H — Data Persistence
+Create cases, upload evidence and generate observations.
+Refresh the browser and reopen the application.
+Confirm that local data remains available.
+Test I — Reports
+Generate a report from actual case records.
+Export PDF.
+Confirm that evidence references and verified findings are correct.
+Test J — Visual Design
+Test all major screens in Dark Mode and Light Mode.
+Confirm that the exported Stitch design has been preserved.
+Do not mark any test as passed unless it has actually been performed.
+19. DEVELOPMENT AND DELIVERY REQUIREMENTS
+Build the application as one integrated project.
+Do not give me disconnected code snippets or a frontend-only preview.
+Deliver:
+
+
+Complete frontend source code.
+
+Complete Python Flask backend.
+
+OpenCV processing implementation.
+
+PyTorch integration.
+
+Actual RT-DETR implementation.
+
+Actual BLIP integration.
+
+Actual Whisper integration.
+
+Groq LLM investigator assistant.
+
+Three.js visualization.
+
+Local IndexedDB persistence.
+
+Case and evidence workflows.
+
+Timeline and multimodal fusion.
+
+Report generation and PDF export.
+
+User Management.
+
+System Settings.
+
+Audit history.
+
+Backup and restore.
+
+API configuration documentation.
+
+Setup and deployment documentation.
+
+Testing documentation.
+Provide a simple hosted development and deployment workflow.
+Do not require manual installation of development tools on my Windows PC.
+The hosted environment must manage its own dependencies.
+Keep the application usable through a browser.
+20. DEVELOPMENT ORDER
+Implement the complete application in these stages.
+Stage 1 — Stitch UI Integration
+
+
+Inspect the export.
+
+Set up the frontend.
+
+Preserve the existing design.
+
+Connect navigation.
+
+Implement Dark and Light Mode.
+Stage 2 — Flask Backend
+
+
+Create the Python Flask application.
+
+Configure API routes.
+
+Configure secure API secrets.
+
+Establish frontend/backend communication.
+Stage 3 — Mandatory AI Models
+
+
+RT-DETR.
+
+BLIP.
+
+Whisper.
+
+Groq LLM.
+Test each independently.
+Stage 4 — Multimodal Evidence Fusion
+
+
+Evidence upload.
+
+OpenCV processing.
+
+Frame extraction.
+
+Audio extraction.
+
+Timestamp mapping.
+
+Unified observation records.
+
+Timeline integration.
+Stage 5 — Investigator Workflows
+
+
+Cases.
+
+Evidence Library.
+
+Evidence Analysis.
+
+Timeline.
+
+Notes.
+
+Verification and rejection.
+
+Tasks.
+Stage 6 — Reconstruction and Queries
+
+
+Three.js visualizations.
+
+Evidence relationship views.
+
+Groq investigator assistant.
+
+Evidence-grounded answers.
+Stage 7 — Administration and Reports
+
+
+User Management.
+
+Pending Approvals.
+
+System Settings.
+
+Reports.
+
+PDF export.
+
+Audit history.
+Stage 8 — Testing and Finalization
+
+
+End-to-end tests.
+
+API tests.
+
+AI inference tests.
+
+Data persistence tests.
+
+Permission tests.
+
+UI consistency tests.
+
+Documentation.
+Do not stop after building the frontend or after integrating only one AI model.
+Continue until every mandatory problem statement capability has been implemented and tested, or clearly document any genuinely unfinished capability.
+21. FINAL ACCEPTANCE CRITERIA — SMARTBRIDGE ALIGNMENT
+The final CrimeVision application must demonstrably satisfy the following:
+Official problem statement requirementRequired working demonstrationMultimodal forensic analysisProcess actual image, video and audio evidencePython and FlaskFunctional hosted Python backend and Flask APIOpenCVActual video and frame processingPyTorchActual model inference integrationRT-DETRActual object detectionBLIPActual image captioningWhisperActual audio transcriptionGroq LLMActual evidence-grounded investigator queriesThree.jsInteractive incident/evidence visualizationEvidence fusionCombine outputs from different media typesIncident reconstructionSource-linked chronological and relationship-based reconstructionTimeline generationTimeline from actual evidence and timestampsInvestigator supportQuery, inspect, verify and export evidence-based information
+The evaluator should be able to upload previously unseen evidence and see different results based on the actual files.
+The application must not depend on a predefined sample result for every input.
+Sample data may be provided in a clearly labelled demonstration mode, but all core functionality must work with new user uploads.
+FINAL INSTRUCTION
+Build CrimeVision as a genuine implementation of the SmartBridge Problem Statement 5.
+The mandatory technology stack and multimodal forensic capabilities take priority over convenience or superficial UI completion.
+Preserve my existing Google Stitch design.
+Avoid local installation on my PC.
+Use hosted execution and API integrations wherever appropriate.
+Keep persistent case and evidence data in my PC's browser storage, with explicit disclosure that hosted AI processing transmits the required evidence to external inference providers.
+Do not invent AI results, evidence relationships, timestamps, confidence values or successful test outcomes.
+The final result must be a working, demonstrable, multimodal forensic analysis platform — not a static UI prototype. You can hotlink images from the html

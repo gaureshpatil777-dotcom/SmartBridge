@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — Case Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "ai-violet": "#7C3AED",
+            "on-tertiary-fixed-variant": "#5a00c6",
+            "surface-container-high": "#232a3b",
+            "surface-container-lowest": "#070e1e",
+            "on-primary-container": "#eeefff",
+            "on-secondary-container": "#00424e",
+            "on-secondary-fixed": "#001f26",
+            "secondary-fixed-dim": "#4cd7f6",
+            "inverse-surface": "#dce2f9",
+            "tertiary": "#d2bbff",
+            "outline": "#8d90a0",
+            "secondary-container": "#03b5d3",
+            "surface-container": "#191f30",
+            "primary-container": "#2563eb",
+            "on-primary": "#002a78",
+            "on-error-container": "#ffdad6",
+            "status-critical": "#EF4444",
+            "on-background": "#dce2f9",
+            "background": "#0c1323",
+            "on-tertiary": "#3f008e",
+            "on-tertiary-fixed": "#25005a",
+            "surface-tint": "#b4c5ff",
+            "secondary": "#4cd7f6",
+            "tertiary-fixed-dim": "#d2bbff",
+            "tertiary-container": "#8343f4",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-surface": "#dce2f9",
+            "on-secondary": "#003640",
+            "primary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#00174b",
+            "surface-container-highest": "#2e3446",
+            "outline-variant": "#434655",
+            "on-primary-fixed-variant": "#003ea8",
+            "inverse-primary": "#0053db",
+            "surface-variant": "#2e3446",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#004e5c",
+            "electric-blue": "#2563EB",
+            "status-pending": "#F59E0B",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c3c6d7",
+            "surface-container-low": "#141b2c",
+            "inverse-on-surface": "#293041",
+            "primary": "#b4c5ff",
+            "forensic-cyan": "#06B6D4",
+            "tertiary-fixed": "#eaddff",
+            "on-error": "#690005",
+            "status-verified": "#10B981",
+            "surface-dim": "#0c1323",
+            "on-tertiary-container": "#f7edff",
+            "surface-bright": "#32394b",
+            "surface": "#0c1323",
+            "secondary-fixed": "#acedff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "mono-md": ["JetBrains Mono", "monospace"],
+            "label-md": ["Inter", "sans-serif"],
+            "mono-sm": ["JetBrains Mono", "monospace"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sidebar-collapsed {
+      width: 4rem !important;
+    }
+    .sidebar-collapsed .sidebar-text,
+    .sidebar-collapsed .sidebar-subtext {
+      display: none;
+    }
+    .sidebar-collapsed .sidebar-header-wrap {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .sidebar-collapsed .sidebar-nav-item {
+      justify-content: center;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    /* Technical Grid & Radial Depth */
+    .dark .canvas-depth {
+      background-color: #0c1323;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(37, 99, 235, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 5%, rgba(6, 182, 212, 0.09), transparent 55%),
+        linear-gradient(to right, rgba(141, 144, 160, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(141, 144, 160, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .canvas-depth {
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(37, 99, 235, 0.07), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 5%, rgba(6, 182, 212, 0.06), transparent 55%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-surface text-slate-900 dark:text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 border-r border-slate-200 dark:border-outline-variant/60 bg-white dark:bg-surface-container-lowest transition-all duration-200 shrink-0 shadow-sm dark:shadow-none" id="sideNav">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="sidebar-header-wrap flex items-center gap-space-sm px-space-sm py-space-xs">
+<img alt="CrimeVision Emblem" class="w-8 h-8 rounded-lg object-cover border border-slate-200 dark:border-outline-variant shrink-0 shadow-sm" data-alt="A minimalist, authoritative geometric emblem for CrimeVision forensic intelligence platform, featuring an abstract precision lens and shield motif in metallic silver and deep cobalt blue against a dark obsidian background, clinical enterprise software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYeYZShKtsV4eYdg4oPfhTqnTbdev4hO1nJEUm7bNdrrdaoMOGdxHYIxfDl2-9EO5H4o7EXKgnoLeG7ccpkVxKEcukwv1ToDq1T78Sj-LwZ8fmZj5rmCmy41BvAyBgGkuzSSKm5URQzvykf1SekROI8uffY08sil873WGw8h0A7Ez9EheeP4DMaszhBZTLmWvxjtlQiRxbiExoLjSaoT8jhQufP59SOoJx6tfB9js"/>
+<div class="flex flex-col overflow-hidden">
+<span class="sidebar-text font-headline-md text-headline-md text-slate-900 dark:text-on-surface truncate">CrimeVision</span>
+<span class="sidebar-subtext font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant truncate">Forensic Platform</span>
+</div>
+</div>
+<!-- Navigation Tabs (8 items) -->
+<nav aria-label="Sidebar Navigation" class="flex flex-col gap-space-xs">
+<a class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">dashboard</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Dashboard</span>
+</a>
+<a aria-current="page" class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-electric-blue dark:text-primary border-l-2 border-electric-blue dark:border-primary pl-space-sm bg-blue-50/80 dark:bg-surface-container/80 shadow-sm dark:shadow-none transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">folder_managed</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Case Management</span>
+</a>
+<a class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">perm_media</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Evidence Library</span>
+</a>
+<a class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">timeline</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Investigation Timeline</span>
+</a>
+<a class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">assignment</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Tasks &amp; Assignments</span>
+</a>
+<a class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">summarize</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Reports</span>
+</a>
+<a class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">manage_accounts</span>
+<span class="sidebar-text font-label-md text-label-md truncate">User Management</span>
+</a>
+<a class="sidebar-nav-item flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">settings</span>
+<span class="sidebar-text font-label-md text-label-md truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Action -->
+<div class="pt-space-sm border-t border-slate-200 dark:border-outline-variant/60">
+<button class="sidebar-nav-item w-full flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" id="collapseSidebarBtn" type="button">
+<span class="material-symbols-outlined shrink-0">dock_to_left</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex flex-col flex-1 min-w-0 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 border-b border-slate-200 dark:border-outline-variant/60 bg-white/85 dark:bg-surface-container-low/85 backdrop-blur-md shrink-0">
+<!-- Left: Search Bar & Navigation Links -->
+<div class="flex items-center gap-space-lg">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-slate-100/80 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Global search cases, evidence, hashes..." type="text"/>
+</div>
+<nav aria-label="Top Navigation" class="hidden md:flex items-center gap-space-lg">
+<a class="text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Dashboard</a>
+<a class="text-electric-blue dark:text-primary font-label-lg text-label-lg transition-colors duration-150" href="#">Case Management</a>
+<a class="text-slate-600 dark:text-on-surface-variant font-label-md text-label-md hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Evidence Library</a>
+</nav>
+</div>
+<!-- Right: Trailing Icon Actions & Profile -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-forensic-cyan ring-2 ring-white dark:ring-surface-container-low"></span>
+</button>
+<button aria-label="Toggle Dark/Light Mode" class="p-2 rounded-lg text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="themeToggleBtn" type="button">
+<span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+</button>
+<div class="h-5 w-px bg-slate-200 dark:bg-outline-variant/60 mx-space-xs"></div>
+<div class="flex items-center gap-space-sm pl-space-xs">
+<img alt="Forensic Analyst Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-outline-variant ring-2 ring-electric-blue/20 dark:ring-forensic-cyan/20" data-alt="Professional headshot portrait of a senior forensic analyst in a dark charcoal blazer, neutral clinical studio lighting, sharp focus, calm authoritative expression, dark slate background matching an enterprise intelligence interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASctJ4xYGxusHpnu30JkGZa_5pEixrmye9NAJ_uMmKhqcUNoXQaSET7oHAFLHuSVGjiztdR8Ui6hMsjW43c34TSmE3GaSwnMT978EBlgcxb9i2bBY_a5UKjMGAiVLAaHgn42vTzmMEKjZLjhsW7_gyvwy8BcZVQQkxHkATeeq4p2LVhhi2voKvjsA-FzPfTxAI6hrTV2crFPNX70E7oA7g1my0bfNJwjd46SwCI2I"/>
+</div>
+</div>
+</header>
+<!-- Workspace Canvas -->
+<main class="flex-1 overflow-y-auto canvas-depth p-margin">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-md">
+<!-- Page Header & View Switcher -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">Case Management</h1>
+<span class="px-2.5 py-0.5 rounded-lg bg-white/80 dark:bg-surface-container-high/80 border border-slate-200 dark:border-outline-variant/70 font-mono-sm text-mono-sm text-electric-blue dark:text-forensic-cyan tabular-nums shadow-sm dark:shadow-none">48 ACTIVE RECORDS</span>
+</div>
+<p class="font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant">Manage active forensic investigations, assign lead analysts, and initiate new case workflows.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<!-- Interactive View Toggle Tabs -->
+<div class="inline-flex p-0.5 rounded-lg bg-white/80 dark:bg-surface-container-low/90 border border-slate-200 dark:border-outline-variant/70 backdrop-blur-sm shadow-sm dark:shadow-none" role="tablist">
+<button aria-selected="true" class="px-3 py-1.5 rounded-lg font-label-md text-label-md bg-slate-900 text-white dark:bg-surface-container-high dark:text-on-surface shadow-sm transition-colors duration-150" id="tabDirectoryBtn" role="tab" type="button">
+                  Case Directory
+                </button>
+<button aria-selected="false" class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="tabWizardBtn" role="tab" type="button">
+                  Create Case — Multi-Step Wizard
+                </button>
+</div>
+<button class="inline-flex items-center gap-space-xs h-9 px-4 rounded-lg bg-gradient-to-r from-electric-blue to-forensic-cyan hover:from-blue-600 hover:to-cyan-500 text-white font-label-lg text-label-lg shadow-md shadow-electric-blue/25 dark:shadow-forensic-cyan/20 transition-all duration-150" id="primaryCreateCaseBtn" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>Create Case</span>
+</button>
+</div>
+</div>
+<!-- VIEW 1: CASE DIRECTORY -->
+<section class="flex flex-col gap-space-md" id="directoryView">
+<!-- Varied Summary Strip -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Featured Primary Card: Total Cases -->
+<div class="lg:col-span-5 relative overflow-hidden bg-white dark:bg-surface-container/90 backdrop-blur-md border border-slate-200 dark:border-outline-variant/70 rounded-xl p-space-md flex flex-col justify-between shadow-sm dark:shadow-lg dark:shadow-black/20">
+<div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-electric-blue/10 dark:bg-electric-blue/20 blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase tracking-wider">Total Active Docket</span>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-[28px] leading-8 font-semibold text-slate-900 dark:text-on-surface tabular-nums">48</span>
+<span class="inline-flex items-center gap-0.5 font-mono-sm text-mono-sm text-status-verified">+4 this week</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electric-blue/15 to-forensic-cyan/15 border border-electric-blue/25 dark:border-forensic-cyan/30 flex items-center justify-center text-electric-blue dark:text-forensic-cyan">
+<span class="material-symbols-outlined">folder_managed</span>
+</div>
+</div>
+<!-- Mini distribution bar -->
+<div class="mt-3 flex flex-col gap-1.5">
+<div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-electric-blue" style="width: 37.5%" title="Open: 18"></div>
+<div class="h-full bg-forensic-cyan" style="width: 43.75%" title="In Progress: 21"></div>
+<div class="h-full bg-status-pending" style="width: 18.75%" title="Under Review: 9"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">
+<span>37.5% Open</span>
+<span>43.8% Active</span>
+<span>18.7% Review</span>
+</div>
+</div>
+</div>
+<!-- 3 Compact Status Breakdown Cards -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<div class="bg-white/90 dark:bg-surface-container/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 border-l-2 border-l-electric-blue rounded-xl p-space-md flex flex-col justify-between shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Open Cases</span>
+<span class="material-symbols-outlined text-electric-blue dark:text-primary">folder_open</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface tabular-nums">18</span>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant">Unassigned: 3</span>
+</div>
+</div>
+<div class="bg-white/90 dark:bg-surface-container/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 border-l-2 border-l-forensic-cyan rounded-xl p-space-md flex flex-col justify-between shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">In Progress</span>
+<span class="material-symbols-outlined text-forensic-cyan dark:text-secondary">pending_actions</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface tabular-nums">21</span>
+<span class="font-mono-sm text-mono-sm text-status-verified">On Track</span>
+</div>
+</div>
+<div class="bg-white/90 dark:bg-surface-container/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 border-l-2 border-l-status-pending rounded-xl p-space-md flex flex-col justify-between shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Under Review</span>
+<span class="material-symbols-outlined text-status-pending">rate_review</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface tabular-nums">9</span>
+<span class="font-mono-sm text-mono-sm text-status-critical">2 Escalated</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Elevated Glass-like Filter Toolbar -->
+<div class="bg-white/90 dark:bg-surface-container/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/70 rounded-xl p-space-sm flex flex-wrap items-center gap-space-sm shadow-sm dark:shadow-lg dark:shadow-black/15">
+<div class="relative flex-1 min-w-[260px]">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container" id="caseSearchInput" placeholder="Search by Case ID, title, or keywords..." type="text"/>
+</div>
+<select class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="statusFilter">
+<option value="all">Status: All</option>
+<option value="Open">Open</option>
+<option value="In Progress">In Progress</option>
+<option value="Under Review">Under Review</option>
+</select>
+<select class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="priorityFilter">
+<option value="all">Priority: All</option>
+<option value="Critical">Critical</option>
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+</select>
+<select class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="dateFilter">
+<option value="all">Date: Last 30 Days</option>
+<option value="7d">Last 7 Days</option>
+<option value="24h">Last 24 Hours</option>
+</select>
+<select class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="teamFilter">
+<option value="all">Team: All Units</option>
+<option value="Cyber Forensics">Cyber Forensics</option>
+<option value="Homicide">Homicide</option>
+<option value="Financial Fraud">Financial Fraud</option>
+<option value="Narcotics">Narcotics</option>
+</select>
+</div>
+<!-- Elevated Glass-like Sortable Case Table -->
+<div class="bg-white/95 dark:bg-surface-container/85 backdrop-blur-md border border-slate-200 dark:border-outline-variant/70 rounded-xl overflow-hidden shadow-sm dark:shadow-xl dark:shadow-black/25">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-outline-variant/70 bg-slate-50/90 dark:bg-surface-container-low/90">
+<th class="w-10 px-3 py-2.5">
+<input aria-label="Select all cases" class="w-4 h-4 rounded-lg border-slate-300 dark:border-outline bg-white dark:bg-surface text-primary-container focus:ring-primary-container" type="checkbox"/>
+</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase cursor-pointer hover:text-slate-900 dark:hover:text-on-surface">
+<div class="flex items-center gap-1">
+<span>Case ID</span>
+<span class="material-symbols-outlined text-[14px]">unfold_more</span>
+</div>
+</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase cursor-pointer hover:text-slate-900 dark:hover:text-on-surface">
+<div class="flex items-center gap-1">
+<span>Case Name</span>
+<span class="material-symbols-outlined text-[14px]">unfold_more</span>
+</div>
+</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Case Type</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Lead Investigator</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Team</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Status</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Priority</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase cursor-pointer hover:text-slate-900 dark:hover:text-on-surface">
+<div class="flex items-center gap-1">
+<span>Last Updated</span>
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+</div>
+</th>
+<th class="px-3 py-2.5 font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-outline-variant/50" id="caseTableBody">
+<!-- Row 1 -->
+<tr class="case-row hover:bg-slate-50 dark:hover:bg-surface-container-high/70 transition-colors duration-150" data-priority="Critical" data-status="In Progress" data-type="Cyber Forensics">
+<td class="px-3 py-2.5">
+<input aria-label="Select CV-2025-0842" class="w-4 h-4 rounded-lg border-slate-300 dark:border-outline bg-white dark:bg-surface text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 dark:bg-surface-container-highest/80 border border-blue-200 dark:border-outline-variant/60 font-mono-md text-mono-md text-electric-blue dark:text-forensic-cyan tabular-nums">CV-2025-0842</span>
+</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium">Operation Blackout — Grid Intrusion</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Cyber Forensics</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-800 dark:text-on-surface whitespace-nowrap">Det. Elena Vance</td>
+<td class="px-3 py-2.5">
+<div class="flex -space-x-2">
+<img alt="Team Member 1" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a male digital forensics specialist in dark professional attire, clinical studio lighting, neutral slate background, sharp focus, enterprise security aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu2vHE1WDxtVft_Ej5DWxxw3mNFwP2aW0CF6M6qfivXZNtN_I73PoOgjEBn6jcrBsoRkKy4r9HM4T8c5nK7RE3nU81Zof22F1S3u0t9Db_ExxL2L90ALYM7dlVxFSISBAZXBLnDyyhIj3GGXMjMUoU6d1w5_-r5f46AR9Ny9I_8P6Bv8GRHmTIYsUGdwE26q5kEMcmnotXh5iDlKMxtk1Qik_N03A_H0nKY7p_KPs"/>
+<img alt="Team Member 2" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a female cyber intelligence analyst with glasses in a navy blazer, crisp studio lighting, dark neutral background, authoritative expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX5wTli5LTK919e5pe6siGNYOOOQDh-mis_Peg2Okf4tXP2DAH9z5-sLRidtflxMX8LViIM9IEUuUlYaQwF1_gjunci--AxWkLDbDzocPJ0xpjV3E25NDisisn7xuYJpMEX_4wl_x1L_ixd501MoJIJgt2Tgne916_mlWDhJQ6U-LvYv10vXL_SpuiSK1FKc6VaHHdbLCGfoeBQVrNxjS6ybDB5NTcNo7S1CTMYX8"/>
+<span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-surface-container-highest border border-slate-200 dark:border-outline-variant flex items-center justify-center font-mono-sm text-mono-sm text-slate-600 dark:text-on-surface-variant ring-2 ring-white dark:ring-surface-container">+2</span>
+</div>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-status-verified/15 border border-emerald-200 dark:border-status-verified/30 font-label-sm text-label-sm text-emerald-700 dark:text-status-verified">
+<span class="w-1.5 h-1.5 rounded-full bg-status-verified"></span>
+In Progress
+</span>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 dark:bg-status-critical/15 border border-red-200 dark:border-status-critical/30 font-label-sm text-label-sm text-red-700 dark:text-status-critical">
+<span class="w-1.5 h-1.5 rounded-full bg-status-critical animate-pulse"></span>
+Critical
+</span>
+</td>
+<td class="px-3 py-2.5 font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-14 09:42</td>
+<td class="px-3 py-2.5 text-right whitespace-nowrap">
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="Open Case" type="button">
+<span class="material-symbols-outlined">open_in_new</span>
+</button>
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="More Actions" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="case-row hover:bg-slate-50 dark:hover:bg-surface-container-high/70 transition-colors duration-150" data-priority="High" data-status="Open" data-type="Homicide">
+<td class="px-3 py-2.5">
+<input aria-label="Select CV-2025-0839" class="w-4 h-4 rounded-lg border-slate-300 dark:border-outline bg-white dark:bg-surface text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 dark:bg-surface-container-highest/80 border border-blue-200 dark:border-outline-variant/60 font-mono-md text-mono-md text-electric-blue dark:text-forensic-cyan tabular-nums">CV-2025-0839</span>
+</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium">Pier 14 Maritime Incident</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Homicide</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-800 dark:text-on-surface whitespace-nowrap">Lt. Marcus Thorne</td>
+<td class="px-3 py-2.5">
+<div class="flex -space-x-2">
+<img alt="Team Member 3" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a seasoned homicide detective in a dark suit, serious clinical expression, low-key studio lighting, dark slate background, enterprise investigative style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCwBMHNSzIjI7fhR-9MOEa8Q4zokVsQWNfA38Ljvi-VhKxEZ3Bby50CEXaoLR-Vc17J5rr4lR8LiVd6rMvCvxc1Y4uWhk_97WwXZDQ1555GcsbhRAU8Bu6TR0Kl68FMty3qJ0GiE_MKwZv4_xwcawjVaIDYuE0xr8NsS_rYR4N7Lk1qJZeSZM1d0YYRwUL3Gi-bD2nH021UBU80GvTSaTG_cvGLX8CTSgyqV9Icmc"/>
+<img alt="Team Member 4" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a forensic ballistics expert in a dark collared shirt, clean studio lighting, neutral dark background, focused analytical demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8eGnOxoxr1KefzNmh1_ZhSnmFN9IUKrU2oZR9PgnfiBrp_HaNiIhYYqQTpk7zH1BDOT8ozbsVJmZdEuZM9dTvHa06_u8jelkc-X9Rl93tujbyBLWTFfsQZCOy2ZRtthV93RUgSNic3sT5lIFaVAYDyxjiu82X5QiCyQ8nSHTwY-H44IRc9AJBxxzXp1_JXXsvltXdya6byuf7uZMIgn_-Ssi5US2kl5H9trkgJVE"/>
+</div>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-electric-blue/15 border border-blue-200 dark:border-electric-blue/35 font-label-sm text-label-sm text-electric-blue dark:text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-electric-blue dark:bg-primary"></span>
+Open
+</span>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-status-pending/15 border border-amber-200 dark:border-status-pending/30 font-label-sm text-label-sm text-amber-700 dark:text-status-pending">
+<span class="w-1.5 h-1.5 rounded-full bg-status-pending"></span>
+High
+</span>
+</td>
+<td class="px-3 py-2.5 font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-13 18:15</td>
+<td class="px-3 py-2.5 text-right whitespace-nowrap">
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="Open Case" type="button">
+<span class="material-symbols-outlined">open_in_new</span>
+</button>
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="More Actions" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="case-row hover:bg-slate-50 dark:hover:bg-surface-container-high/70 transition-colors duration-150" data-priority="Medium" data-status="Under Review" data-type="Financial Fraud">
+<td class="px-3 py-2.5">
+<input aria-label="Select CV-2025-0835" class="w-4 h-4 rounded-lg border-slate-300 dark:border-outline bg-white dark:bg-surface text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 dark:bg-surface-container-highest/80 border border-blue-200 dark:border-outline-variant/60 font-mono-md text-mono-md text-electric-blue dark:text-forensic-cyan tabular-nums">CV-2025-0835</span>
+</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium">Meridian Clearinghouse Wire Anomaly</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Financial Fraud</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-800 dark:text-on-surface whitespace-nowrap">Ag. Priya Nair</td>
+<td class="px-3 py-2.5">
+<div class="flex -space-x-2">
+<img alt="Team Member 5" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a female financial crimes investigator in a tailored dark jacket, neutral studio lighting, dark background, calm professional expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA74zA9v4X5-mq5DQ8bNf6BAoYz4aVmIiBDD9O0i7JqpaxwS_qNJCaVzpwjn7kj-13c93PzNxUrOs3hlWmu-BiMzzD2FEzepmR_8UuY4jQ8s4Z8mIE0ftIU0Bji2UODrDRASqs4v62z8koTQjIvAajPWtr5V-zwv3URryJiFBqtkTPUI85YE0rQgf1AA4TCpuHgz_KkLvYGclrKu0zRghf4s3VCgUMJPvgJEcq_hHA"/>
+<img alt="Team Member 6" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a male forensic accountant in a charcoal shirt, crisp studio lighting, dark slate background, precise analytical look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ6mbREsRGIyfNXd3uLWvNyvW3An_m5RkfbvDBVSZ1ks4gFHk7LwG-UYj6yuRZ1BIDDkuL7I8AjVPLmNHky-VBMh8P8WALe5CuJnpxSZAuYwNWzu_VFHnS7_E5FKIl60kVWasZ8UnNATmSoM9PjoDqKYicTDlWdcPbcsJcAq2Rm0-oQKtjKA-QfzneXxr-_a9ZHR9_IpI0TaiLW21WcQWYd71eZWQvOjJYpR8JcjE"/>
+<span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-surface-container-highest border border-slate-200 dark:border-outline-variant flex items-center justify-center font-mono-sm text-mono-sm text-slate-600 dark:text-on-surface-variant ring-2 ring-white dark:ring-surface-container">+1</span>
+</div>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-50 dark:bg-ai-violet/15 border border-violet-200 dark:border-ai-violet/35 font-label-sm text-label-sm text-ai-violet dark:text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-ai-violet dark:bg-tertiary"></span>
+Under Review
+</span>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-surface-container-highest border border-slate-200 dark:border-outline-variant font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-outline"></span>
+Medium
+</span>
+</td>
+<td class="px-3 py-2.5 font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-12 14:08</td>
+<td class="px-3 py-2.5 text-right whitespace-nowrap">
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="Open Case" type="button">
+<span class="material-symbols-outlined">open_in_new</span>
+</button>
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="More Actions" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="case-row hover:bg-slate-50 dark:hover:bg-surface-container-high/70 transition-colors duration-150" data-priority="High" data-status="In Progress" data-type="Narcotics">
+<td class="px-3 py-2.5">
+<input aria-label="Select CV-2025-0831" class="w-4 h-4 rounded-lg border-slate-300 dark:border-outline bg-white dark:bg-surface text-primary-container focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 dark:bg-surface-container-highest/80 border border-blue-200 dark:border-outline-variant/60 font-mono-md text-mono-md text-electric-blue dark:text-forensic-cyan tabular-nums">CV-2025-0831</span>
+</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium">I-95 Corridor Freight Interdiction</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Narcotics</td>
+<td class="px-3 py-2.5 font-body-sm text-body-sm text-slate-800 dark:text-on-surface whitespace-nowrap">Sgt. David Morales</td>
+<td class="px-3 py-2.5">
+<div class="flex -space-x-2">
+<img alt="Team Member 7" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a narcotics task force sergeant in dark tactical-formal attire, neutral studio lighting, dark background, resolute expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPYaBBIcmR5KqBBaU7-n-JfOvuv8PvXaTM2BV_TB3FlOlSvkw31HTV0K7IF6J3zFIye1EJe-AWNwB5QFKIstCAS5FjgFnA679behDpDOPqbPBjyELj-CiYX2l_LzaPLfsVjTMIbqphRoOhhWFRCIcy2wT7Dbe-jhiDNirnwGsTp3uJLtRHMmHemqlkheLQOwhvyuot_1p0U8SPie-51NmiyRzzROpJW6xmocT7E8Y"/>
+<img alt="Team Member 8" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-surface-container" data-alt="Portrait of a female intelligence analyst in a dark blazer, crisp studio lighting, dark slate background, focused expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCauF3ujguGj7a-H9RiSdhy9y-OPMZDKMKYlpjFJ7Jqa6VWKVt55Rwd4k61xHW3EzM6TerKhFYSUG2fSmM3qYvINwXL-5IJvxL-xTHaeiDfLYy0FI8WuMfxJrq88B4p2cMioj_hqOQ7mniM4qsCDpkEtGG6dLXDB9EPtUWUsY-e5fm0kH6IxL1lYnqsxWKXyNm0LI7rIOVW1f-CX-mGxqEotGX0micCpGX9zot30TY"/>
+</div>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-status-verified/15 border border-emerald-200 dark:border-status-verified/30 font-label-sm text-label-sm text-emerald-700 dark:text-status-verified">
+<span class="w-1.5 h-1.5 rounded-full bg-status-verified"></span>
+In Progress
+</span>
+</td>
+<td class="px-3 py-2.5 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-status-pending/15 border border-amber-200 dark:border-status-pending/30 font-label-sm text-label-sm text-amber-700 dark:text-status-pending">
+<span class="w-1.5 h-1.5 rounded-full bg-status-pending"></span>
+High
+</span>
+</td>
+<td class="px-3 py-2.5 font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-11 22:30</td>
+<td class="px-3 py-2.5 text-right whitespace-nowrap">
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="Open Case" type="button">
+<span class="material-symbols-outlined">open_in_new</span>
+</button>
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest hover:text-slate-900 dark:hover:text-on-surface transition-colors" title="More Actions" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="px-space-md py-2.5 border-t border-slate-200 dark:border-outline-variant/60 bg-slate-50/90 dark:bg-surface-container-low/90 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant tabular-nums">Showing 1–4 of 48 cases</span>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-500 dark:text-on-surface-variant font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high disabled:opacity-40" disabled="" type="button">Previous</button>
+<button class="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-900 dark:text-on-surface font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container-high" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW 2: CREATE CASE — MULTI-STEP WIZARD -->
+<section class="hidden flex-col gap-space-md" id="wizardView">
+<div class="bg-white/95 dark:bg-surface-container/85 backdrop-blur-md border border-slate-200 dark:border-outline-variant/70 rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm dark:shadow-xl dark:shadow-black/25">
+<!-- Wizard Stepper Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-space-md border-b border-slate-200 dark:border-outline-variant/60">
+<div class="flex items-center gap-space-lg">
+<button class="wizard-step-btn flex items-center gap-space-sm text-electric-blue dark:text-primary font-label-lg text-label-lg" data-step="1" type="button">
+<span class="step-badge w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-sm text-label-sm tabular-nums">1</span>
+<span>Case Information</span>
+</button>
+<span class="material-symbols-outlined text-slate-400 dark:text-outline">chevron_right</span>
+<button class="wizard-step-btn flex items-center gap-space-sm text-slate-500 dark:text-on-surface-variant font-label-md text-label-md" data-step="2" type="button">
+<span class="step-badge w-6 h-6 rounded-full bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant text-slate-500 dark:text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm tabular-nums">2</span>
+<span>Investigation Team</span>
+</button>
+<span class="material-symbols-outlined text-slate-400 dark:text-outline">chevron_right</span>
+<button class="wizard-step-btn flex items-center gap-space-sm text-slate-500 dark:text-on-surface-variant font-label-md text-label-md" data-step="3" type="button">
+<span class="step-badge w-6 h-6 rounded-full bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant text-slate-500 dark:text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm tabular-nums">3</span>
+<span>Review &amp; Create</span>
+</button>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant uppercase">Draft ID: CV-2025-0843</span>
+</div>
+<!-- Step 1: Case Information -->
+<div class="wizard-panel grid grid-cols-1 md:grid-cols-2 gap-space-md" id="wizardStep1">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Case Title</label>
+<input class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Metro Transit SCADA Anomaly"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Case Type</label>
+<select class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="">Cyber Forensics</option>
+<option>Homicide</option>
+<option>Financial Fraud</option>
+<option>Narcotics</option>
+</select>
+</div>
+<div class="md:col-span-2 flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Case Description</label>
+<textarea class="p-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" rows="3">Unauthorized telemetry packets detected on Sector 4 signaling controllers. Preliminary log capture indicates external lateral movement.</textarea>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Incident Location</label>
+<input class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Sector 4 Control Hub, District 9"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Incident Date &amp; Time</label>
+<input class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="datetime-local" value="2025-05-14T08:15"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Priority</label>
+<select class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="">Critical</option>
+<option>High</option>
+<option>Medium</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Step 2: Investigation Team -->
+<div class="wizard-panel hidden flex-col gap-space-md" id="wizardStep2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Primary Lead Investigator</label>
+<select class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option selected="">Det. Elena Vance (Cyber Forensics)</option>
+<option>Lt. Marcus Thorne (Homicide)</option>
+<option>Ag. Priya Nair (Financial Fraud)</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Assigned Unit</label>
+<input class="h-9 px-3 bg-slate-50 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 rounded-lg font-body-sm text-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Critical Infrastructure Cyber Unit"/>
+</div>
+</div>
+<div class="border border-slate-200 dark:border-outline-variant/70 rounded-xl overflow-hidden">
+<div class="px-space-md py-2.5 bg-slate-50 dark:bg-surface-container-low border-b border-slate-200 dark:border-outline-variant/70 flex items-center justify-between">
+<span class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Proposed Team Members &amp; Roles</span>
+<button class="font-label-md text-label-md text-electric-blue dark:text-primary hover:underline" type="button">+ Add Member</button>
+</div>
+<div class="divide-y divide-slate-200 dark:divide-outline-variant/60">
+<div class="px-space-md py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium">Dr. Alan Sterling</span>
+<span class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">— Network Packet Analyst</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant">Evidence Custodian</span>
+</div>
+<div class="px-space-md py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium">Spec. Maya Lin</span>
+<span class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">— Malware Reverse Engineer</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant">Forensic Analyst</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3: Review & Create -->
+<div class="wizard-panel hidden flex-col gap-space-md" id="wizardStep3">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="bg-slate-50 dark:bg-surface-container-low border border-slate-200 dark:border-outline-variant/70 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Case Information</span>
+<button class="goto-step-link font-label-md text-label-md text-electric-blue dark:text-primary hover:underline" data-goto-step="1" type="button">Edit</button>
+</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm">
+<div class="flex justify-between"><span class="text-slate-500 dark:text-on-surface-variant">Title:</span><span class="text-slate-900 dark:text-on-surface">Metro Transit SCADA Anomaly</span></div>
+<div class="flex justify-between"><span class="text-slate-500 dark:text-on-surface-variant">Type:</span><span class="text-slate-900 dark:text-on-surface">Cyber Forensics</span></div>
+<div class="flex justify-between"><span class="text-slate-500 dark:text-on-surface-variant">Location:</span><span class="text-slate-900 dark:text-on-surface">Sector 4 Control Hub, District 9</span></div>
+<div class="flex justify-between"><span class="text-slate-500 dark:text-on-surface-variant">Priority:</span><span class="text-status-critical">Critical</span></div>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-surface-container-low border border-slate-200 dark:border-outline-variant/70 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Investigation Team</span>
+<button class="goto-step-link font-label-md text-label-md text-electric-blue dark:text-primary hover:underline" data-goto-step="2" type="button">Edit</button>
+</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm">
+<div class="flex justify-between"><span class="text-slate-500 dark:text-on-surface-variant">Lead Investigator:</span><span class="text-slate-900 dark:text-on-surface">Det. Elena Vance</span></div>
+<div class="flex justify-between"><span class="text-slate-500 dark:text-on-surface-variant">Unit:</span><span class="text-slate-900 dark:text-on-surface">Critical Infrastructure Cyber Unit</span></div>
+<div class="flex justify-between"><span class="text-slate-500 dark:text-on-surface-variant">Team Size:</span><span class="text-slate-900 dark:text-on-surface tabular-nums">3 Assigned Analysts</span></div>
+</div>
+</div>
+</div>
+<!-- Admin-Approved Workflow Note -->
+<div class="p-space-md rounded-xl bg-blue-50 dark:bg-primary-container/10 border border-blue-200 dark:border-primary-container/30 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-electric-blue dark:text-primary shrink-0">verified_user</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-slate-900 dark:text-on-surface">Admin-Approved Workflow</span>
+<p class="font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant">Upon creation, this case will be routed to the Division Commander for cryptographic chain-of-custody initialization and audit log activation.</p>
+</div>
+</div>
+</div>
+<!-- Wizard Footer Controls -->
+<div class="pt-space-md border-t border-slate-200 dark:border-outline-variant/60 flex items-center justify-between">
+<button class="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md transition-colors disabled:opacity-40" disabled="" id="wizardBackBtn" type="button">
+                  Back
+                </button>
+<div class="flex items-center gap-space-sm">
+<button class="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md transition-colors" id="wizardCancelBtn" type="button">
+                    Cancel
+                  </button>
+<button class="h-9 px-4 rounded-lg bg-gradient-to-r from-electric-blue to-forensic-cyan hover:from-blue-600 hover:to-cyan-500 text-white font-label-lg text-label-lg shadow-md shadow-electric-blue/20 transition-all" id="wizardNextBtn" type="button">
+                    Next Step
+                  </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const sideNav = document.getElementById('sideNav');
+      const collapseBtn = document.getElementById('collapseSidebarBtn');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+
+      // Sidebar collapse
+      collapseBtn.addEventListener('click', () => {
+        sideNav.classList.toggle('sidebar-collapsed');
+      });
+
+      // Dark/Light mode toggle
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+      });
+
+      // View switcher: Directory vs Wizard
+      const tabDirectoryBtn = document.getElementById('tabDirectoryBtn');
+      const tabWizardBtn = document.getElementById('tabWizardBtn');
+      const primaryCreateCaseBtn = document.getElementById('primaryCreateCaseBtn');
+      const directoryView = document.getElementById('directoryView');
+      const wizardView = document.getElementById('wizardView');
+      const wizardCancelBtn = document.getElementById('wizardCancelBtn');
+
+      function showDirectory() {
+        directoryView.classList.remove('hidden');
+        wizardView.classList.add('hidden');
+        wizardView.classList.remove('flex');
+        tabDirectoryBtn.classList.add('bg-slate-900', 'text-white', 'dark:bg-surface-container-high', 'dark:text-on-surface', 'shadow-sm');
+        tabDirectoryBtn.classList.remove('text-slate-600', 'dark:text-on-surface-variant');
+        tabWizardBtn.classList.remove('bg-slate-900', 'text-white', 'dark:bg-surface-container-high', 'dark:text-on-surface', 'shadow-sm');
+        tabWizardBtn.classList.add('text-slate-600', 'dark:text-on-surface-variant');
+      }
+
+      function showWizard() {
+        directoryView.classList.add('hidden');
+        wizardView.classList.remove('hidden');
+        wizardView.classList.add('flex');
+        tabWizardBtn.classList.add('bg-slate-900', 'text-white', 'dark:bg-surface-container-high', 'dark:text-on-surface', 'shadow-sm');
+        tabWizardBtn.classList.remove('text-slate-600', 'dark:text-on-surface-variant');
+        tabDirectoryBtn.classList.remove('bg-slate-900', 'text-white', 'dark:bg-surface-container-high', 'dark:text-on-surface', 'shadow-sm');
+        tabDirectoryBtn.classList.add('text-slate-600', 'dark:text-on-surface-variant');
+      }
+
+      tabDirectoryBtn.addEventListener('click', showDirectory);
+      tabWizardBtn.addEventListener('click', showWizard);
+      primaryCreateCaseBtn.addEventListener('click', () => {
+        showWizard();
+        setWizardStep(1);
+      });
+      wizardCancelBtn.addEventListener('click', showDirectory);
+
+      // Multi-Step Wizard Logic
+      let currentStep = 1;
+      const wizardBackBtn = document.getElementById('wizardBackBtn');
+      const wizardNextBtn = document.getElementById('wizardNextBtn');
+      const stepBtns = document.querySelectorAll('.wizard-step-btn');
+      const panels = [
+        document.getElementById('wizardStep1'),
+        document.getElementById('wizardStep2'),
+        document.getElementById('wizardStep3')
+      ];
+
+      function setWizardStep(step) {
+        currentStep = step;
+        panels.forEach((panel, idx) => {
+          if (idx + 1 === step) {
+            panel.classList.remove('hidden');
+            if (idx > 0) panel.classList.add('flex');
+          } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('flex');
+          }
+        });
+
+        stepBtns.forEach((btn, idx) => {
+          const badge = btn.querySelector('.step-badge');
+          if (idx + 1 === step) {
+            btn.classList.add('text-electric-blue', 'dark:text-primary', 'font-label-lg', 'text-label-lg');
+            btn.classList.remove('text-slate-500', 'dark:text-on-surface-variant', 'font-label-md', 'text-label-md');
+            badge.classList.add('bg-primary-container', 'text-on-primary-container');
+            badge.classList.remove('bg-slate-100', 'dark:bg-surface-container-high', 'border', 'border-slate-200', 'dark:border-outline-variant', 'text-slate-500', 'dark:text-on-surface-variant');
+          } else {
+            btn.classList.remove('text-electric-blue', 'dark:text-primary', 'font-label-lg', 'text-label-lg');
+            btn.classList.add('text-slate-500', 'dark:text-on-surface-variant', 'font-label-md', 'text-label-md');
+            badge.classList.remove('bg-primary-container', 'text-on-primary-container');
+            badge.classList.add('bg-slate-100', 'dark:bg-surface-container-high', 'border', 'border-slate-200', 'dark:border-outline-variant', 'text-slate-500', 'dark:text-on-surface-variant');
+          }
+        });
+
+        wizardBackBtn.disabled = step === 1;
+        wizardNextBtn.textContent = step === 3 ? 'Create Case' : 'Next Step';
+      }
+
+      stepBtns.forEach(btn => {
+        btn.addEventListener('click', () => setWizardStep(Number(btn.dataset.step)));
+      });
+
+      document.querySelectorAll('.goto-step-link').forEach(link => {
+        link.addEventListener('click', () => setWizardStep(Number(link.dataset.gotoStep)));
+      });
+
+      wizardBackBtn.addEventListener('click', () => {
+        if (currentStep > 1) setWizardStep(currentStep - 1);
+      });
+
+      wizardNextBtn.addEventListener('click', () => {
+        if (currentStep < 3) {
+          setWizardStep(currentStep + 1);
+        } else {
+          showDirectory();
+        }
+      });
+
+      // Case Table Filtering
+      const searchInput = document.getElementById('caseSearchInput');
+      const statusFilter = document.getElementById('statusFilter');
+      const priorityFilter = document.getElementById('priorityFilter');
+      const teamFilter = document.getElementById('teamFilter');
+      const rows = document.querySelectorAll('.case-row');
+
+      function filterRows() {
+        const q = searchInput.value.toLowerCase();
+        const st = statusFilter.value;
+        const pr = priorityFilter.value;
+        const tm = teamFilter.value;
+
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          const matchQ = text.includes(q);
+          const matchSt = st === 'all' || row.dataset.status === st;
+          const matchPr = pr === 'all' || row.dataset.priority === pr;
+          const matchTm = tm === 'all' || row.dataset.type === tm;
+          row.style.display = (matchQ && matchSt && matchPr && matchTm) ? '' : 'none';
+        });
+      }
+
+      searchInput.addEventListener('input', filterRows);
+      statusFilter.addEventListener('change', filterRows);
+      priorityFilter.addEventListener('change', filterRows);
+      teamFilter.addEventListener('change', filterRows);
+    })();
+  </script>
+</body></html>

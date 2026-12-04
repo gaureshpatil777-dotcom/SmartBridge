@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — Evidence Details &amp; AI Analysis (EV-9041)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-tint": "#b4c5ff",
+          "tertiary": "#d2bbff",
+          "inverse-on-surface": "#293041",
+          "on-primary-fixed-variant": "#003ea8",
+          "surface-container-low": "#141b2c",
+          "tertiary-fixed-dim": "#d2bbff",
+          "surface-container-highest": "#2e3446",
+          "inverse-primary": "#0053db",
+          "primary-fixed": "#dbe1ff",
+          "on-tertiary-fixed-variant": "#5a00c6",
+          "secondary-fixed": "#acedff",
+          "status-pending": "#F59E0B",
+          "primary-fixed-dim": "#b4c5ff",
+          "on-primary-container": "#eeefff",
+          "on-surface": "#dce2f9",
+          "secondary-fixed-dim": "#4cd7f6",
+          "secondary-container": "#03b5d3",
+          "error": "#ffb4ab",
+          "on-secondary-fixed": "#001f26",
+          "on-background": "#dce2f9",
+          "primary-container": "#2563eb",
+          "inverse-surface": "#dce2f9",
+          "on-error-container": "#ffdad6",
+          "surface-bright": "#32394b",
+          "on-secondary-container": "#00424e",
+          "on-tertiary": "#3f008e",
+          "tertiary-container": "#8343f4",
+          "error-container": "#93000a",
+          "surface-container-high": "#232a3b",
+          "status-verified": "#10B981",
+          "on-primary-fixed": "#00174b",
+          "on-primary": "#002a78",
+          "outline": "#8d90a0",
+          "surface": "#0c1323",
+          "electric-blue": "#2563EB",
+          "on-secondary": "#003640",
+          "surface-dim": "#0c1323",
+          "on-tertiary-container": "#f7edff",
+          "surface-container": "#191f30",
+          "forensic-cyan": "#06B6D4",
+          "ai-violet": "#7C3AED",
+          "on-surface-variant": "#c3c6d7",
+          "status-critical": "#EF4444",
+          "outline-variant": "#434655",
+          "surface-container-lowest": "#070e1e",
+          "background": "#0c1323",
+          "on-tertiary-fixed": "#25005a",
+          "primary": "#b4c5ff",
+          "on-error": "#690005",
+          "surface-variant": "#2e3446",
+          "secondary": "#4cd7f6",
+          "on-secondary-fixed-variant": "#004e5c",
+          "tertiary-fixed": "#eaddff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "1.5rem",
+          "space-md": "1rem",
+          "gutter": "1rem",
+          "space-xl": "2rem"
+        },
+        "fontFamily": {
+          "body-sm": ["Inter"],
+          "headline-md": ["Inter"],
+          "label-md": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-lg": ["Inter"],
+          "headline-lg": ["Inter"],
+          "mono-sm": ["JetBrains Mono"],
+          "body-md": ["Inter"],
+          "mono-md": ["JetBrains Mono"],
+          "label-sm": ["Inter"],
+          "headline-sm": ["Inter"]
+        },
+        "fontSize": {
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+          "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+          "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+          "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+          "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .dark .ambient-workspace {
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(6, 182, 212, 0.08), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(37, 99, 235, 0.09), transparent 45%);
+    }
+    .ambient-workspace {
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(6, 182, 212, 0.04), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(37, 99, 235, 0.04), transparent 45%);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 3px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #2e3446;
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #434655;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-background text-slate-900 dark:text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden transition-colors duration-200">
+<div class="flex h-screen w-screen overflow-hidden">
+<!-- Collapsible Left Sidebar (SideNavBar) -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 border-r border-slate-200 dark:border-outline-variant/60 bg-white dark:bg-surface-container-lowest/95 backdrop-blur-md transition-all duration-200 shrink-0" id="sidebar">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0 shadow-sm shadow-primary-container/30">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">shield_lock</span>
+</div>
+<div class="sidebar-text flex flex-col overflow-hidden">
+<span class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface leading-tight truncate">CrimeVision</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant truncate">Forensic Platform</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">dashboard</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">folder_managed</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Case Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg bg-blue-50 dark:bg-surface-container text-primary-container dark:text-primary border-l-2 border-primary-container dark:border-forensic-cyan pl-space-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;">perm_media</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Evidence Library</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">timeline</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Investigation Timeline</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">assignment</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Tasks &amp; Assignments</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">summarize</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Reports</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">manage_accounts</span>
+<span class="sidebar-text font-label-md text-label-md truncate">User Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">settings</span>
+<span class="sidebar-text font-label-md text-label-md truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Action -->
+<div class="pt-space-sm border-t border-slate-200 dark:border-outline-variant/60">
+<button class="w-full flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" id="collapseSidebarBtn" type="button">
+<span class="material-symbols-outlined text-[20px] shrink-0">dock_to_left</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex flex-col flex-1 min-w-0 h-screen overflow-hidden">
+<!-- Compact Top Bar (TopNavBar) -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 border-b border-slate-200 dark:border-outline-variant/60 bg-white/90 dark:bg-surface-container-low/90 backdrop-blur-md shrink-0">
+<div class="flex items-center gap-space-lg">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-space-sm">
+<a class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Evidence Library</a>
+<span class="material-symbols-outlined text-[16px] text-slate-400 dark:text-outline">chevron_right</span>
+<span class="font-mono-md text-mono-md text-slate-900 dark:text-on-surface tabular-nums">EV-9041</span>
+</div>
+<!-- Search Bar on Left -->
+<div class="relative hidden md:flex items-center">
+<span class="material-symbols-outlined text-[18px] text-slate-400 dark:text-outline absolute left-2.5 pointer-events-none">search</span>
+<input class="h-9 w-64 pl-9 pr-3 rounded-lg bg-slate-100 dark:bg-surface text-slate-900 dark:text-on-surface placeholder-slate-400 dark:placeholder-outline border border-slate-200 dark:border-outline-variant/70 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors duration-150" placeholder="Search evidence, cases, hashes..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions & Profile -->
+<div class="flex items-center gap-space-sm">
+<button class="h-9 w-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150 relative" title="Notifications" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-forensic-cyan"></span>
+</button>
+<button class="h-9 w-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="themeToggleBtn" title="Toggle Dark/Light Mode" type="button">
+<span class="material-symbols-outlined text-[20px]" id="themeToggleIcon">light_mode</span>
+</button>
+<div class="h-5 w-px bg-slate-200 dark:bg-outline-variant/60 mx-1"></div>
+<div class="flex items-center gap-space-sm">
+<img alt="Forensic Analyst Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-300 dark:border-outline-variant" data-alt="A professional studio portrait of a forensic analyst in a dark corporate environment, wearing smart casual attire, illuminated by cool, clinical blue-toned lighting. The aesthetic is authoritative, modern, and trustworthy, matching a dark-mode enterprise security interface with deep navy and slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj5-Mkq5oWKhnZEPMVe_DpC2wHWJyFN6tOOqdbeGfRtPimPFzPScK3VqQWQtey4OPTOBr95x_VqwmMOFzVAIU_GR-vVoBF4pbz7qNbXb4IkoQyTVTC7Vjcq2hjRwONdeI0WxiqCdkP2n2Fz9Dr54oFBEmGHwGX8rZgP2FulzkB4j1NBVsuFo068XrpslFhs3sLdwW9cxTaeY2JNHxxACOStR4CPsrgQSfKYJY9kxw"/>
+<div class="hidden xl:flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 dark:text-on-surface leading-tight">Det. M. Vance</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant leading-tight">Lead Analyst</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Two-Panel Desktop Forensic Workspace -->
+<main class="flex flex-1 min-h-0 overflow-hidden p-space-md gap-gutter bg-slate-100 dark:bg-surface ambient-workspace">
+<!-- LEFT PANEL (55% width): Evidence Viewer + Controls + Metadata Footer -->
+<section class="w-[55%] flex flex-col min-h-0 bg-white/95 dark:bg-surface-container-low/85 backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl overflow-hidden shadow-sm dark:shadow-2xl">
+<!-- Viewer Header Bar -->
+<div class="flex items-center justify-between px-space-md py-2.5 border-b border-slate-200 dark:border-outline-variant/60 bg-slate-50/90 dark:bg-surface-container/90">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary-container dark:text-forensic-cyan">videocam</span>
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Municipal CCTV Cam 04 — North Alleyway</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-cyan-50 dark:bg-forensic-cyan/10 border border-cyan-200 dark:border-forensic-cyan/30 font-label-sm text-label-sm text-cyan-700 dark:text-forensic-cyan">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-500 dark:bg-forensic-cyan animate-pulse"></span>
+                AI Overlay Active
+              </span>
+<button class="h-7 px-2.5 rounded-lg bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 font-label-md text-label-md text-slate-700 dark:text-on-surface hover:bg-slate-100 dark:hover:bg-surface-bright transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">fullscreen</span>
+                Expand
+              </button>
+</div>
+</div>
+<!-- Video / Image Frame with Bounding Box Overlays -->
+<div class="relative flex-1 min-h-0 bg-slate-950 dark:bg-surface-container-lowest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-90" data-alt="A high-contrast, grainy nocturnal urban surveillance CCTV frame of a dimly lit city alleyway. A lone figure in a dark jacket walks near a parked sedan under sodium-vapor streetlights. The scene is rendered in cool, clinical slate and deep navy shadows, matching a forensic digital intelligence interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArJiXCbBldjsRsCKrqRzFAaUq9HN2XbVWIkN1pyPZozqVwW8M25hsyi1NTc5v2MgrFiqVxJh3thjUMYoJuCzOEzHk2vIGQxbDodiOToWgqBZrghHNDzrgU6CZgzR0JShrtgcgRz3nADYvsKCFhVMc65P7-KNvWChgWVuvvgl3tggxb4JsPk6xNepOpwmsFpdKiTSZQo0HlE8lvgNlDdYfn98ALRN97GPbFLQ9xs9k"/>
+<!-- Bounding Box Overlay 1: Person -->
+<div class="absolute top-[28%] left-[34%] w-[16%] h-[42%] border-2 border-status-verified rounded-sm pointer-events-none shadow-[0_0_12px_rgba(16,185,129,0.35)]">
+<div class="absolute -top-6 left-0 bg-status-verified text-white px-1.5 py-0.5 rounded-sm font-mono-sm text-mono-sm whitespace-nowrap tabular-nums shadow-sm">
+                OBJ-01: Person (94.2%)
+              </div>
+</div>
+<!-- Bounding Box Overlay 2: Vehicle -->
+<div class="absolute top-[46%] left-[58%] w-[26%] h-[28%] border-2 border-forensic-cyan rounded-sm pointer-events-none shadow-[0_0_12px_rgba(6,182,212,0.35)]">
+<div class="absolute -top-6 left-0 bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded-sm font-mono-sm text-mono-sm whitespace-nowrap tabular-nums shadow-sm">
+                OBJ-02: Sedan (88.7%)
+              </div>
+</div>
+<!-- Frame Telemetry HUD -->
+<div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/85 backdrop-blur-sm border border-outline-variant/70 font-mono-sm text-mono-sm text-on-surface tabular-nums">
+              CAM-04 • 1920x1080 • 30 FPS
+            </div>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/85 backdrop-blur-sm border border-outline-variant/70 font-mono-sm text-mono-sm text-on-surface tabular-nums">
+              2025-02-14 23:41:09 UTC
+            </div>
+</div>
+<!-- Playback Controls, Audio Waveform Strip & Timeline Scrubber -->
+<div class="px-space-md py-3 border-t border-slate-200 dark:border-outline-variant/60 bg-slate-50/90 dark:bg-surface-container/90 flex flex-col gap-2.5">
+<!-- Audio Waveform Visualization Strip -->
+<div class="flex items-center gap-2 px-2 py-1 rounded-lg bg-slate-100 dark:bg-surface-container-lowest/80 border border-slate-200 dark:border-outline-variant/50">
+<span class="material-symbols-outlined text-[14px] text-slate-500 dark:text-forensic-cyan shrink-0">graphic_eq</span>
+<div aria-label="Audio waveform visualization" class="flex-1 flex items-center justify-between gap-[2px] h-4">
+<span class="w-1 bg-slate-300 dark:bg-forensic-cyan/40 rounded-full h-1.5"></span>
+<span class="w-1 bg-slate-400 dark:bg-forensic-cyan/60 rounded-full h-3"></span>
+<span class="w-1 bg-slate-300 dark:bg-forensic-cyan/40 rounded-full h-2"></span>
+<span class="w-1 bg-primary-container dark:bg-forensic-cyan rounded-full h-4"></span>
+<span class="w-1 bg-primary-container dark:bg-forensic-cyan rounded-full h-3.5"></span>
+<span class="w-1 bg-slate-400 dark:bg-forensic-cyan/60 rounded-full h-2"></span>
+<span class="w-1 bg-slate-300 dark:bg-forensic-cyan/40 rounded-full h-1.5"></span>
+<span class="w-1 bg-slate-400 dark:bg-forensic-cyan/70 rounded-full h-3"></span>
+<span class="w-1 bg-primary-container dark:bg-forensic-cyan rounded-full h-4"></span>
+<span class="w-1 bg-slate-400 dark:bg-forensic-cyan/60 rounded-full h-2.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-forensic-cyan/30 rounded-full h-1"></span>
+<span class="w-1 bg-slate-300 dark:bg-forensic-cyan/40 rounded-full h-2"></span>
+<span class="w-1 bg-slate-400 dark:bg-forensic-cyan/60 rounded-full h-3"></span>
+<span class="w-1 bg-slate-300 dark:bg-forensic-cyan/40 rounded-full h-1.5"></span>
+<span class="w-1 bg-primary-container dark:bg-forensic-cyan rounded-full h-3.5"></span>
+<span class="w-1 bg-slate-400 dark:bg-forensic-cyan/60 rounded-full h-2.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-1.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-2"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-1"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-2.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-1.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-3"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-2"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-1.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-2.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-1"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-2"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-3"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-1.5"></span>
+<span class="w-1 bg-slate-300 dark:bg-outline/40 rounded-full h-2"></span>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant shrink-0">CH1-MONO</span>
+</div>
+<!-- Timeline Scrubber Bar -->
+<div class="flex flex-col gap-1">
+<div class="relative h-2.5 w-full bg-slate-200 dark:bg-surface-container-highest rounded-full cursor-pointer group" id="timelineTrack">
+<!-- Progress Fill -->
+<div class="absolute top-0 left-0 h-full w-[42%] bg-primary-container rounded-full" id="timelineProgress"></div>
+<!-- Event Markers -->
+<div class="absolute top-1/2 -translate-y-1/2 left-[24%] w-2 h-2 rounded-full bg-status-verified border border-white dark:border-surface-container-lowest" title="Verified Finding: 00:02:18"></div>
+<div class="absolute top-1/2 -translate-y-1/2 left-[42%] w-2.5 h-2.5 rounded-full bg-forensic-cyan border-2 border-white dark:border-surface-container-lowest" title="Current Frame: 00:04:18.240"></div>
+<div class="absolute top-1/2 -translate-y-1/2 left-[68%] w-2 h-2 rounded-full bg-status-critical border border-white dark:border-surface-container-lowest" title="AI Anomaly: 00:06:51"></div>
+</div>
+<div class="flex justify-between font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">
+<span>00:00:00.000</span>
+<span class="text-slate-900 dark:text-on-surface font-semibold">00:04:18.240</span>
+<span>00:10:15.000</span>
+</div>
+</div>
+<!-- Controls Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<button class="h-8 w-8 rounded-lg bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 flex items-center justify-center text-slate-700 dark:text-on-surface hover:bg-slate-100 dark:hover:bg-surface-bright transition-colors" title="Step Backward 1 Frame" type="button">
+<span class="material-symbols-outlined text-[18px]">skip_previous</span>
+</button>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container flex items-center gap-1 font-label-md text-label-md hover:bg-secondary-container transition-colors shadow-sm" id="playPauseBtn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="playPauseIcon">play_arrow</span>
+<span id="playPauseLabel">Play</span>
+</button>
+<button class="h-8 w-8 rounded-lg bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 flex items-center justify-center text-slate-700 dark:text-on-surface hover:bg-slate-100 dark:hover:bg-surface-bright transition-colors" title="Step Forward 1 Frame" type="button">
+<span class="material-symbols-outlined text-[18px]">skip_next</span>
+</button>
+</div>
+<!-- Speed Selector -->
+<div class="flex items-center gap-1 bg-slate-100 dark:bg-surface-container-lowest p-0.5 rounded-lg border border-slate-200 dark:border-outline-variant/70">
+<button class="px-2 py-1 rounded-sm font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface" type="button">0.5x</button>
+<button class="px-2 py-1 rounded-sm font-mono-sm text-mono-sm bg-white dark:bg-surface-container-high text-slate-900 dark:text-on-surface shadow-sm" type="button">1.0x</button>
+<button class="px-2 py-1 rounded-sm font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface" type="button">2.0x</button>
+</div>
+</div>
+</div>
+<!-- Compact Evidence Metadata Footer -->
+<div class="px-space-md py-2.5 border-t border-slate-200 dark:border-outline-variant/60 bg-slate-100/80 dark:bg-surface-container-lowest/90 flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Evidence ID:</span>
+<span class="font-mono-sm text-mono-sm text-slate-900 dark:text-on-surface tabular-nums">EV-9041</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Case:</span>
+<span class="font-mono-sm text-mono-sm text-primary-container dark:text-forensic-cyan tabular-nums">CV-2025-0842</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Original Source:</span>
+<span class="font-label-md text-label-md text-slate-900 dark:text-on-surface">Municipal CCTV Cam 04</span>
+</div>
+<div class="flex items-center gap-1 text-emerald-600 dark:text-status-verified" title="SHA-256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-mono-sm text-mono-sm tabular-nums">SHA-256 Hash verified</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 font-label-sm text-label-sm text-slate-600 dark:text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+              Read-Only Original Protected
+            </span>
+</div>
+</section>
+<!-- RIGHT PANEL (45% width): AI Observations List -->
+<section class="w-[45%] flex flex-col min-h-0 bg-white/95 dark:bg-surface-container-low/85 backdrop-blur-md border border-slate-200 dark:border-outline-variant/60 rounded-xl overflow-hidden shadow-sm dark:shadow-2xl">
+<!-- Panel Header & Filter Tabs -->
+<div class="px-space-md pt-space-md pb-space-sm border-b border-slate-200 dark:border-outline-variant/60 bg-slate-50/90 dark:bg-surface-container/90 flex flex-col gap-space-sm shrink-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-ai-violet dark:text-tertiary">psychology</span>
+<h1 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">AI Observations</h1>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">4 Observations</span>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-1.5" id="filterTabs">
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container transition-colors" data-filter="all" type="button">All</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-slate-200/70 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors" data-filter="pending" type="button">Pending Review</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-slate-200/70 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors" data-filter="verified" type="button">Verified Finding</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-on-surface-variant hover:bg-slate-200/70 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors" data-filter="rejected" type="button">Rejected</button>
+</div>
+</div>
+<!-- Observations Scrollable List -->
+<div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-sm" id="observationsList">
+<!-- Observation Card 1: Pending Review -->
+<article class="observation-card bg-slate-50/80 dark:bg-surface-container/90 border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col gap-2.5" data-id="OBS-101" data-status="pending">
+<div class="flex items-center justify-between gap-2">
+<span class="status-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-100 dark:bg-ai-violet/20 border border-violet-300 dark:border-ai-violet/40 font-label-sm text-label-sm text-violet-700 dark:text-tertiary">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                  AI Generated
+                </span>
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-forensic-cyan rounded-full" style="width: 94.2%;"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">Confidence: <strong class="text-slate-900 dark:text-on-surface">94.2%</strong></span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-slate-700 dark:text-on-surface">
+                Unidentified individual wearing a dark hooded jacket approaches parked dark-colored sedan and opens rear passenger door.
+              </p>
+<div class="flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-mono-sm text-mono-sm tabular-nums">
+<span>Source: <strong class="text-slate-900 dark:text-on-surface">EV-9041</strong></span>
+<span>Timestamp: <strong class="text-slate-900 dark:text-on-surface">00:04:12 - 00:04:21</strong></span>
+</div>
+<div class="action-row pt-2 border-t border-slate-200 dark:border-outline-variant/60 flex items-center justify-end gap-space-sm">
+<button class="h-8 px-3 rounded-lg bg-red-50 dark:bg-status-critical/15 border border-red-200 dark:border-status-critical/40 text-red-600 dark:text-status-critical font-label-md text-label-md hover:bg-red-100 dark:hover:bg-status-critical/25 transition-colors flex items-center gap-1" onclick="openRejectModal('OBS-101')" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+                  Reject
+                </button>
+<button class="h-8 px-3 rounded-lg bg-emerald-600 dark:bg-status-verified/20 border border-emerald-600 dark:border-status-verified/40 text-white dark:text-status-verified font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-1" onclick="verifyObservation('OBS-101')" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+                  Verify
+                </button>
+</div>
+</article>
+<!-- Observation Card 2: Verified Finding -->
+<article class="observation-card bg-slate-50/80 dark:bg-surface-container/90 border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col gap-2.5" data-id="OBS-102" data-status="verified">
+<div class="flex items-center justify-between gap-2">
+<span class="status-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-status-verified/15 border border-emerald-300 dark:border-status-verified/40 font-label-sm text-label-sm text-emerald-700 dark:text-status-verified">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                  Verified Finding
+                </span>
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-status-verified rounded-full" style="width: 97.8%;"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">Confidence: <strong class="text-slate-900 dark:text-on-surface">97.8%</strong></span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-slate-700 dark:text-on-surface">
+                Partial license plate characters "7TR-4" detected on rear bumper of departing sedan under streetlight illumination.
+              </p>
+<div class="flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-mono-sm text-mono-sm tabular-nums">
+<span>Source: <strong class="text-slate-900 dark:text-on-surface">EV-9041</strong></span>
+<span>Timestamp: <strong class="text-slate-900 dark:text-on-surface">00:02:15 - 00:02:24</strong></span>
+</div>
+<div class="pt-2 border-t border-slate-200 dark:border-outline-variant/60 flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-emerald-600 dark:text-status-verified">
+<span class="material-symbols-outlined text-[14px]">person_check</span>
+                  Verified by Det. M. Vance
+                </span>
+<span class="tabular-nums font-mono-sm">2025-02-15 09:14 UTC</span>
+</div>
+</article>
+<!-- Observation Card 3: Pending Review -->
+<article class="observation-card bg-slate-50/80 dark:bg-surface-container/90 border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col gap-2.5" data-id="OBS-103" data-status="pending">
+<div class="flex items-center justify-between gap-2">
+<span class="status-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-100 dark:bg-ai-violet/20 border border-violet-300 dark:border-ai-violet/40 font-label-sm text-label-sm text-violet-700 dark:text-tertiary">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                  AI Generated
+                </span>
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-forensic-cyan rounded-full" style="width: 88.7%;"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">Confidence: <strong class="text-slate-900 dark:text-on-surface">88.7%</strong></span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-slate-700 dark:text-on-surface">
+                Vehicle headlights flash twice before accelerating southbound out of camera frame.
+              </p>
+<div class="flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-mono-sm text-mono-sm tabular-nums">
+<span>Source: <strong class="text-slate-900 dark:text-on-surface">EV-9041</strong></span>
+<span>Timestamp: <strong class="text-slate-900 dark:text-on-surface">00:06:48 - 00:06:54</strong></span>
+</div>
+<div class="action-row pt-2 border-t border-slate-200 dark:border-outline-variant/60 flex items-center justify-end gap-space-sm">
+<button class="h-8 px-3 rounded-lg bg-red-50 dark:bg-status-critical/15 border border-red-200 dark:border-status-critical/40 text-red-600 dark:text-status-critical font-label-md text-label-md hover:bg-red-100 dark:hover:bg-status-critical/25 transition-colors flex items-center gap-1" onclick="openRejectModal('OBS-103')" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+                  Reject
+                </button>
+<button class="h-8 px-3 rounded-lg bg-emerald-600 dark:bg-status-verified/20 border border-emerald-600 dark:border-status-verified/40 text-white dark:text-status-verified font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-1" onclick="verifyObservation('OBS-103')" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+                  Verify
+                </button>
+</div>
+</article>
+<!-- Observation Card 4: Rejected Observation -->
+<article class="observation-card bg-slate-50/80 dark:bg-surface-container/90 border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col gap-2.5 opacity-80" data-id="OBS-104" data-status="rejected">
+<div class="flex items-center justify-between gap-2">
+<span class="status-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-red-100 dark:bg-status-critical/15 border border-red-300 dark:border-status-critical/40 font-label-sm text-label-sm text-red-600 dark:text-status-critical">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                  Rejected Observation
+                </span>
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-status-critical rounded-full" style="width: 71.4%;"></div>
+</div>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">Confidence: <strong class="text-slate-900 dark:text-on-surface">71.4%</strong></span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant line-through">
+                Possible metallic object detected in subject's left hand near alleyway dumpster.
+              </p>
+<div class="flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-mono-sm text-mono-sm tabular-nums">
+<span>Source: <strong class="text-slate-900 dark:text-on-surface">EV-9041</strong></span>
+<span>Timestamp: <strong class="text-slate-900 dark:text-on-surface">00:01:04 - 00:01:09</strong></span>
+</div>
+<div class="pt-2 border-t border-slate-200 dark:border-outline-variant/60 flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-red-600 dark:text-status-critical">Reason: Lens flare / shadow artifact</span>
+<span class="tabular-nums">Audit Preserved</span>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Interactive Rejection Reason Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 dark:bg-surface-container-lowest/80 backdrop-blur-sm" id="rejectModal">
+<div class="w-full max-w-md bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-2xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-red-600 dark:text-status-critical">report</span>
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Reject AI Observation</h2>
+</div>
+<button class="text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface" onclick="closeRejectModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant">
+        Provide a forensic justification for rejecting this observation. The original AI observation will be preserved in the immutable audit history.
+      </p>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface" for="rejectReasonSelect">Primary Reason</label>
+<select class="h-9 px-3 rounded-lg bg-slate-50 dark:bg-surface text-slate-900 dark:text-on-surface border border-slate-200 dark:border-outline-variant font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container" id="rejectReasonSelect">
+<option value="False Positive — Shadow / Lighting Artifact">False Positive — Shadow / Lighting Artifact</option>
+<option value="Incorrect Object Classification">Incorrect Object Classification</option>
+<option value="Insufficient Resolution / Motion Blur">Insufficient Resolution / Motion Blur</option>
+<option value="Duplicate Observation">Duplicate Observation</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-slate-900 dark:text-on-surface" for="rejectNotes">Analyst Notes (Optional)</label>
+<textarea class="p-2.5 rounded-lg bg-slate-50 dark:bg-surface text-slate-900 dark:text-on-surface placeholder-slate-400 dark:placeholder-outline border border-slate-200 dark:border-outline-variant font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container" id="rejectNotes" placeholder="Add context for chain-of-custody audit log..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-2 border-t border-slate-200 dark:border-outline-variant">
+<button class="h-9 px-4 rounded-lg bg-slate-100 dark:bg-surface-container border border-slate-200 dark:border-outline-variant font-label-md text-label-md text-slate-700 dark:text-on-surface hover:bg-slate-200 dark:hover:bg-surface-bright transition-colors" onclick="closeRejectModal()" type="button">
+          Cancel
+        </button>
+<button class="h-9 px-4 rounded-lg bg-red-600 dark:bg-status-critical text-white font-label-md text-label-md hover:opacity-90 transition-opacity" onclick="confirmReject()" type="button">
+          Confirm Rejection
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Dark / Light Mode Toggle
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeToggleIcon = document.getElementById('themeToggleIcon');
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+
+    // Sidebar Collapse Toggle
+    const sidebar = document.getElementById('sidebar');
+    const collapseBtn = document.getElementById('collapseSidebarBtn');
+    const sidebarTexts = document.querySelectorAll('.sidebar-text');
+    let isCollapsed = false;
+
+    collapseBtn.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      if (isCollapsed) {
+        sidebar.classList.remove('w-64');
+        sidebar.classList.add('w-16');
+        sidebarTexts.forEach(el => el.classList.add('hidden'));
+      } else {
+        sidebar.classList.remove('w-16');
+        sidebar.classList.add('w-64');
+        sidebarTexts.forEach(el => el.classList.remove('hidden'));
+      }
+    });
+
+    // Play/Pause Toggle
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+    const playPauseLabel = document.getElementById('playPauseLabel');
+    let isPlaying = false;
+
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playPauseIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+      playPauseLabel.textContent = isPlaying ? 'Pause' : 'Play';
+    });
+
+    // Filter Tabs Logic
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const observationCards = document.querySelectorAll('.observation-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-primary-container', 'text-on-primary-container');
+          t.classList.add('text-slate-600', 'dark:text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary-container', 'text-on-primary-container');
+        tab.classList.remove('text-slate-600', 'dark:text-on-surface-variant');
+
+        const filter = tab.getAttribute('data-filter');
+        observationCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-status') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Verify Observation
+    function verifyObservation(obsId) {
+      const card = document.querySelector(`[data-id="${obsId}"]`);
+      if (!card) return;
+      card.setAttribute('data-status', 'verified');
+      const badge = card.querySelector('.status-badge');
+      badge.className = 'status-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-status-verified/15 border border-emerald-300 dark:border-status-verified/40 font-label-sm text-label-sm text-emerald-700 dark:text-status-verified';
+      badge.innerHTML = '<span class="material-symbols-outlined text-[14px]">verified</span> Verified Finding';
+
+      const actionRow = card.querySelector('.action-row');
+      if (actionRow) {
+        actionRow.className = 'pt-2 border-t border-slate-200 dark:border-outline-variant/60 flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-label-sm text-label-sm';
+        actionRow.innerHTML = '<span class="flex items-center gap-1 text-emerald-600 dark:text-status-verified"><span class="material-symbols-outlined text-[14px]">person_check</span> Verified by Det. M. Vance</span><span class="tabular-nums font-mono-sm">Just now</span>';
+      }
+    }
+
+    // Rejection Modal Logic
+    let activeRejectId = null;
+    const rejectModal = document.getElementById('rejectModal');
+
+    function openRejectModal(obsId) {
+      activeRejectId = obsId;
+      rejectModal.classList.remove('hidden');
+      rejectModal.classList.add('flex');
+    }
+
+    function closeRejectModal() {
+      activeRejectId = null;
+      rejectModal.classList.add('hidden');
+      rejectModal.classList.remove('flex');
+      document.getElementById('rejectNotes').value = '';
+    }
+
+    function confirmReject() {
+      if (!activeRejectId) return;
+      const reason = document.getElementById('rejectReasonSelect').value;
+      const card = document.querySelector(`[data-id="${activeRejectId}"]`);
+      if (card) {
+        card.setAttribute('data-status', 'rejected');
+        card.classList.add('opacity-80');
+        const badge = card.querySelector('.status-badge');
+        badge.className = 'status-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-red-100 dark:bg-status-critical/15 border border-red-300 dark:border-status-critical/40 font-label-sm text-label-sm text-red-600 dark:text-status-critical';
+        badge.innerHTML = '<span class="material-symbols-outlined text-[14px]">cancel</span> Rejected Observation';
+
+        const desc = card.querySelector('p');
+        if (desc) desc.classList.add('text-slate-500', 'dark:text-on-surface-variant', 'line-through');
+
+        const actionRow = card.querySelector('.action-row');
+        if (actionRow) {
+          actionRow.className = 'pt-2 border-t border-slate-200 dark:border-outline-variant/60 flex items-center justify-between text-slate-500 dark:text-on-surface-variant font-label-sm text-label-sm';
+          actionRow.innerHTML = `<span class="text-red-600 dark:text-status-critical">Reason: ${reason}</span><span class="tabular-nums">Audit Preserved</span>`;
+        }
+      }
+      closeRejectModal();
+    }
+  </script>
+</body></html>

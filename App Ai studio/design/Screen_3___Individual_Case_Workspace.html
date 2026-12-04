@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — Case CV-2025-0842</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "ai-violet": "#7C3AED",
+            "on-tertiary-fixed-variant": "#5a00c6",
+            "surface-container-high": "#232a3b",
+            "surface-container-lowest": "#070e1e",
+            "on-primary-container": "#eeefff",
+            "on-secondary-container": "#00424e",
+            "on-secondary-fixed": "#001f26",
+            "secondary-fixed-dim": "#4cd7f6",
+            "inverse-surface": "#dce2f9",
+            "tertiary": "#d2bbff",
+            "outline": "#8d90a0",
+            "secondary-container": "#03b5d3",
+            "surface-container": "#191f30",
+            "primary-container": "#2563eb",
+            "on-primary": "#002a78",
+            "on-error-container": "#ffdad6",
+            "status-critical": "#EF4444",
+            "on-background": "#dce2f9",
+            "background": "#0c1323",
+            "on-tertiary": "#3f008e",
+            "on-tertiary-fixed": "#25005a",
+            "surface-tint": "#b4c5ff",
+            "secondary": "#4cd7f6",
+            "tertiary-fixed-dim": "#d2bbff",
+            "tertiary-container": "#8343f4",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-surface": "#dce2f9",
+            "on-secondary": "#003640",
+            "primary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#00174b",
+            "surface-container-highest": "#2e3446",
+            "outline-variant": "#434655",
+            "on-primary-fixed-variant": "#003ea8",
+            "inverse-primary": "#0053db",
+            "surface-variant": "#2e3446",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#004e5c",
+            "electric-blue": "#2563EB",
+            "status-pending": "#F59E0B",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c3c6d7",
+            "surface-container-low": "#141b2c",
+            "inverse-on-surface": "#293041",
+            "primary": "#b4c5ff",
+            "forensic-cyan": "#06B6D4",
+            "tertiary-fixed": "#eaddff",
+            "on-error": "#690005",
+            "status-verified": "#10B981",
+            "surface-dim": "#0c1323",
+            "on-tertiary-container": "#f7edff",
+            "surface-bright": "#32394b",
+            "surface": "#0c1323",
+            "secondary-fixed": "#acedff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "mono-md": ["JetBrains Mono", "monospace"],
+            "label-md": ["Inter", "sans-serif"],
+            "mono-sm": ["JetBrains Mono", "monospace"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .dark .midnight-canvas {
+      background-color: #0c1323;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% 0%, rgba(37, 99, 235, 0.14), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(6, 182, 212, 0.09), transparent 65%);
+    }
+    .midnight-canvas {
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% 0%, rgba(37, 99, 235, 0.05), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(6, 182, 212, 0.04), transparent 65%);
+    }
+    .dark .glass-panel {
+      background: linear-gradient(180deg, rgba(35, 42, 59, 0.65) 0%, rgba(25, 31, 48, 0.78) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px -8px rgba(4, 9, 20, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+    }
+    .dark .atmospheric-header {
+      background: linear-gradient(135deg, rgba(20, 27, 44, 0.92) 0%, rgba(12, 19, 35, 0.96) 55%, rgba(18, 30, 52, 0.9) 100%);
+      box-shadow: inset 0 -1px 0 0 rgba(6, 182, 212, 0.14);
+    }
+    .atmospheric-header {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #eff6ff 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-background text-slate-900 dark:text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container transition-colors duration-200">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Collapsible Left SideNavBar -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 border-r border-slate-200 dark:border-outline-variant/60 bg-white dark:bg-surface-container-lowest transition-all duration-200 shrink-0" id="sidebar">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-electric-blue to-forensic-cyan flex items-center justify-center shrink-0 shadow-sm shadow-electric-blue/30">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">shield_lock</span>
+</div>
+<div class="sidebar-text flex flex-col overflow-hidden">
+<span class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface leading-tight truncate">CrimeVision</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant truncate">Forensic Platform</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">dashboard</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-electric-blue dark:text-primary border-l-2 border-electric-blue dark:border-forensic-cyan pl-space-sm bg-blue-50/80 dark:bg-surface-container-low hover:bg-blue-100/70 dark:hover:bg-surface-container hover:text-electric-blue dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;">folder_managed</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Case Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">perm_media</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Evidence Library</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">timeline</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Investigation Timeline</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">assignment</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Tasks &amp; Assignments</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">summarize</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Reports</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">manage_accounts</span>
+<span class="sidebar-text font-label-md text-label-md truncate">User Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] shrink-0">settings</span>
+<span class="sidebar-text font-label-md text-label-md truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Action -->
+<div class="pt-space-sm border-t border-slate-200 dark:border-outline-variant/60">
+<button class="w-full flex items-center gap-space-sm py-space-sm pr-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" id="collapse-sidebar-btn" type="button">
+<span class="material-symbols-outlined text-[20px] shrink-0">dock_to_left</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden midnight-canvas">
+<!-- Compact TopNavBar with Breadcrumb -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 border-b border-slate-200 dark:border-outline-variant/60 bg-white/85 dark:bg-surface-container-low/85 backdrop-blur-md shrink-0">
+<div class="flex items-center gap-space-md min-w-0">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-label-md text-label-md">
+<a class="text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Case Management</a>
+<span class="text-slate-400 dark:text-outline">&gt;</span>
+<span class="text-slate-900 dark:text-on-surface font-mono-md text-mono-md tabular-nums">CV-2025-0842</span>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm">
+<!-- Global Search -->
+<div class="hidden md:flex items-center relative w-64">
+<span class="material-symbols-outlined text-slate-400 dark:text-on-surface-variant text-[18px] absolute left-2.5 pointer-events-none">search</span>
+<input class="w-full h-8 pl-8 pr-3 rounded-lg bg-slate-100 dark:bg-surface-container-lowest/90 border border-slate-200 dark:border-outline-variant/70 text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Search case evidence, IDs..." type="text"/>
+</div>
+<!-- Trailing Icon Actions -->
+<button aria-label="Notifications" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-1.5 h-1.5 rounded-full bg-forensic-cyan absolute top-1.5 right-1.5"></span>
+</button>
+<button aria-label="Toggle theme" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="theme-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="theme-toggle-icon">dark_mode</span>
+</button>
+<!-- Analyst Avatar -->
+<div class="pl-space-xs border-l border-slate-200 dark:border-outline-variant/60 flex items-center gap-space-sm">
+<img alt="Forensic Analyst Avatar" class="w-7 h-7 rounded-full object-cover border border-slate-300 dark:border-outline-variant" data-alt="Professional headshot portrait of a female forensic analyst in dark charcoal corporate attire, neutral expression, cool studio lighting against a deep slate-blue background, clinical and authoritative enterprise software aesthetic, crisp focus, high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY90kBVrDVOwnFjsUP9KXVpMQd70nAmhQHE93Cr5eZXMPgZUCM9ICRcDEPnotRFEc3gAOuERAERGEIjGrzx-cWrue8-jFiJ7abFNZ00nUbSpkbIn1s0oOyqjglpSYOtFCttECngEOBCkYFxSDkr1NzNVk0IooXTenUq138CFA-3Zon-uzIhhUmmtk1h7PgggAfer2G5z2JCc-CrmRiHyDhD5nzC8D0t0ynZRhzYKA"/>
+</div>
+</div>
+</header>
+<!-- Persistent Atmospheric Case Header -->
+<section class="atmospheric-header border-b border-slate-200 dark:border-outline-variant/60 px-margin py-space-md shrink-0 relative overflow-hidden">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md relative z-10">
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-2.5 py-0.5 rounded-lg bg-blue-50 dark:bg-surface-container-high/90 border border-blue-200 dark:border-forensic-cyan/40 text-electric-blue dark:text-forensic-cyan font-mono-sm text-mono-sm tracking-wider tabular-nums shadow-sm">CV-2025-0842</span>
+<span class="px-2 py-0.5 rounded-lg bg-cyan-50 dark:bg-secondary-container/20 border border-cyan-200 dark:border-secondary/35 text-cyan-700 dark:text-secondary font-label-sm text-label-sm">In Progress</span>
+<span class="px-2 py-0.5 rounded-lg bg-red-50 dark:bg-status-critical/15 border border-red-200 dark:border-status-critical/35 text-red-700 dark:text-error font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+                Priority: High
+              </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface truncate">Downtown ATM Skimming &amp; Surveillance Ring</h1>
+<div class="flex items-center gap-space-sm text-slate-600 dark:text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-electric-blue dark:text-forensic-cyan">badge</span>
+                Lead Investigator: <strong class="text-slate-900 dark:text-on-surface font-medium">Det. Elena Vance</strong>
+</span>
+</div>
+</div>
+<!-- Context-Sensitive Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="h-9 px-3 rounded-lg bg-electric-blue hover:bg-blue-700 dark:bg-primary-container dark:hover:bg-blue-500 text-on-primary-container font-label-md text-label-md flex items-center gap-1.5 transition-all duration-150 shadow-sm shadow-electric-blue/25" type="button">
+<span class="material-symbols-outlined text-[18px]">add_photo_alternate</span>
+              Add Evidence
+            </button>
+<button class="h-9 px-3 rounded-lg bg-white dark:bg-surface-container-high/80 hover:bg-slate-50 dark:hover:bg-surface-container-highest border border-slate-200 dark:border-outline-variant/70 text-slate-800 dark:text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px] text-electric-blue dark:text-forensic-cyan">biotech</span>
+              Run Analysis
+            </button>
+<button class="h-9 px-3 rounded-lg bg-white dark:bg-surface-container-high/80 hover:bg-slate-50 dark:hover:bg-surface-container-highest border border-slate-200 dark:border-outline-variant/70 text-slate-800 dark:text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px] text-electric-blue dark:text-primary">description</span>
+              Generate Report
+            </button>
+<button class="h-9 px-2.5 rounded-lg bg-slate-100 dark:bg-surface-container/80 hover:bg-slate-200 dark:hover:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 text-slate-600 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+              More Actions
+            </button>
+</div>
+</div>
+<!-- Horizontal Case Tabs -->
+<nav aria-label="Case Sections" class="flex items-center gap-space-lg mt-space-md -mb-space-md overflow-x-auto relative z-10">
+<button class="case-tab pb-3 border-b-2 border-electric-blue dark:border-forensic-cyan text-electric-blue dark:text-forensic-cyan font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" data-tab="overview" type="button">Overview</button>
+<button class="case-tab pb-3 border-b-2 border-transparent text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors duration-150" data-tab="evidence" type="button">Evidence</button>
+<button class="case-tab pb-3 border-b-2 border-transparent text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors duration-150" data-tab="timeline" type="button">Timeline</button>
+<button class="case-tab pb-3 border-b-2 border-transparent text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors duration-150" data-tab="analysis" type="button">Analysis</button>
+<button class="case-tab pb-3 border-b-2 border-transparent text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors duration-150" data-tab="tasks" type="button">Tasks</button>
+<button class="case-tab pb-3 border-b-2 border-transparent text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors duration-150" data-tab="reports" type="button">Reports</button>
+</nav>
+</section>
+<!-- Main Scrollable Overview Canvas -->
+<main class="flex-1 overflow-y-auto p-margin">
+<div class="grid grid-cols-12 gap-gutter max-w-[1600px] mx-auto">
+<!-- Left Column (8 cols) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-gutter">
+<!-- Case Description -->
+<section class="glass-panel border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Case Description</h2>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Last updated 14 mins ago</span>
+</div>
+<p class="font-body-md text-body-md text-slate-600 dark:text-on-surface-variant leading-relaxed">
+                Coordinated financial fraud operation targeting four commercial bank ATM vestibules across the Downtown Financial District. Suspects deployed custom 3D-printed card-skimming bezels paired with micro-pinhole cameras disguised inside overhead LED light strips. Preliminary CCTV correlation indicates a recurring three-person crew operating between 01:30 and 03:45 local time using a dark-colored sedan with obscured plates.
+              </p>
+</section>
+<!-- Case Information Grid -->
+<section class="glass-panel border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface mb-space-md">Case Information</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg p-space-sm">
+<span class="block font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant mb-1">Incident Location</span>
+<span class="block font-body-md text-body-md text-slate-900 dark:text-on-surface font-medium">420 Market St, Financial District</span>
+</div>
+<div class="bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg p-space-sm">
+<span class="block font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant mb-1">Incident Date</span>
+<span class="block font-mono-md text-mono-md text-slate-900 dark:text-on-surface font-medium tabular-nums">2025-02-14 02:18 UTC</span>
+</div>
+<div class="bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg p-space-sm">
+<span class="block font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant mb-1">Case Type</span>
+<span class="block font-body-md text-body-md text-slate-900 dark:text-on-surface font-medium">Financial Cyber-Physical Fraud</span>
+</div>
+<div class="bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 rounded-lg p-space-sm">
+<span class="block font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant mb-1">Created Date</span>
+<span class="block font-mono-md text-mono-md text-slate-900 dark:text-on-surface font-medium tabular-nums">2025-02-14 06:45 UTC</span>
+</div>
+</div>
+</section>
+<!-- Recent Evidence List -->
+<section class="glass-panel border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Recent Evidence</h2>
+<a class="font-label-md text-label-md text-electric-blue dark:text-forensic-cyan hover:underline" href="#">View All Evidence</a>
+</div>
+<div class="divide-y divide-slate-200 dark:divide-outline-variant/60">
+<!-- Evidence Item 1 -->
+<div class="py-space-sm flex items-center justify-between gap-space-md hover:bg-slate-50 dark:hover:bg-surface-container-high/50 px-space-sm -mx-space-sm rounded-lg transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<img alt="ATM Vestibule CCTV Frame" class="w-16 h-11 rounded-lg object-cover border border-slate-200 dark:border-outline-variant shrink-0" data-alt="Nighttime urban CCTV surveillance still showing a commercial bank ATM vestibule entrance in deep navy and slate-blue low-light tones, clinical forensic evidence aesthetic, high contrast, subtle timestamp overlay feel, sharp architectural lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjc0PBNaUdWIhzxUjWZK6nDyRBViqv7Tv67eFowaI1xyZgR3_p_xg29ncXUYHaDMm7tG-csVKmPdFxW_eUWstbjtw1IGhWXe2Bsy4nhzeg0wGc2USy25nAlOsWSuzfM1zWoM5aAFosrOdSPtuuPl0QdUqZD7_LIDlmOPKgJ-bkgz06VyfoWVw8glfmL3J2qyRUm28gypyTjkT6-UvTExGZnrg0Th1ES6_tqtExpt0"/>
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-sm text-mono-sm text-electric-blue dark:text-forensic-cyan tabular-nums">EV-0842-01</span>
+<span class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-status-verified/15 border border-emerald-200 dark:border-status-verified/35 text-emerald-700 dark:text-status-verified font-label-sm text-label-sm">Verified</span>
+</div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface truncate">Vestibule_Cam04_0218UTC.mp4</p>
+<span class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Video • 1.42 GB • Uploaded by Det. Elena Vance</span>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-lg bg-slate-100 dark:bg-surface-container-low hover:bg-slate-200 dark:hover:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 text-slate-700 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md shrink-0 transition-colors duration-150" type="button">Inspect</button>
+</div>
+<!-- Evidence Item 2 -->
+<div class="py-space-sm flex items-center justify-between gap-space-md hover:bg-slate-50 dark:hover:bg-surface-container-high/50 px-space-sm -mx-space-sm rounded-lg transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<img alt="Skimming Bezel Hardware" class="w-16 h-11 rounded-lg object-cover border border-slate-200 dark:border-outline-variant shrink-0" data-alt="Macro forensic photograph of a disassembled black plastic ATM card-skimming bezel and micro-circuitry resting on a dark slate evidence mat under cool clinical laboratory lighting, sharp focus, enterprise forensic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApWksB5uvp6BHYQoemg2yJsrsTZO4qvPbVpCgm6TJ08ok21nOuTbh6-Y2Olqvlw09gTfXewYAZSEfcjqF1bp9n4yjA1hOmxGyN18m4gmSQ4NQYXmXfmqdx4A1VZuP4V5fTHpyd6J_Jb2FVkjPLNg59qF4iMaUCRS58u98Ad2p4OCTE4UdNu2IUXlDephG64Y6nJZD-Lamw37ja_p-ESg6ZVsXKifAXO9RU9VQMHJw"/>
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-sm text-mono-sm text-electric-blue dark:text-forensic-cyan tabular-nums">EV-0842-02</span>
+<span class="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-status-pending/15 border border-amber-200 dark:border-status-pending/35 text-amber-700 dark:text-status-pending font-label-sm text-label-sm">Pending Lab</span>
+</div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface truncate">Skimmer_Bezel_Macro_02.raw</p>
+<span class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Image • 48.6 MB • Uploaded by M. Chen</span>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-lg bg-slate-100 dark:bg-surface-container-low hover:bg-slate-200 dark:hover:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 text-slate-700 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md shrink-0 transition-colors duration-150" type="button">Inspect</button>
+</div>
+<!-- Evidence Item 3 -->
+<div class="py-space-sm flex items-center justify-between gap-space-md hover:bg-slate-50 dark:hover:bg-surface-container-high/50 px-space-sm -mx-space-sm rounded-lg transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<img alt="ATM Firmware Log" class="w-16 h-11 rounded-lg object-cover border border-slate-200 dark:border-outline-variant shrink-0" data-alt="Dark-mode digital forensic hex dump and transaction log visualization on a deep navy interface, crisp monospace data columns in muted blue and slate-gray, clinical cybersecurity aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0-I96YUcMoN0b7W8kSwK5FTX0Gd-aK_WYgynTHfi8X2nupaVoXuBFFi-jA1_6Nu_pUjtmb-2AJUw93fg4_ZWl_3xLjTjARBeDuF6GU4j42o84V7cd2xuuO1Rjdz463PPlfxbt2F9D_h0ezGon-0y3szbwptTMMdNpIBTTbJS1sQDkx26Tu5aNOfe1a-JBy9q4K4pXsxfPM-OJi8cdG1zZMF4dn26G9XpQQZdqMjc"/>
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-sm text-mono-sm text-electric-blue dark:text-forensic-cyan tabular-nums">EV-0842-03</span>
+<span class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-status-verified/15 border border-emerald-200 dark:border-status-verified/35 text-emerald-700 dark:text-status-verified font-label-sm text-label-sm">Verified</span>
+</div>
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface truncate">ATM_Terminal_SysLog_Feb14.json</p>
+<span class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant">Log • 12.8 MB • Uploaded by M. Chen</span>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-lg bg-slate-100 dark:bg-surface-container-low hover:bg-slate-200 dark:hover:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 text-slate-700 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md shrink-0 transition-colors duration-150" type="button">Inspect</button>
+</div>
+</div>
+</section>
+<!-- Recent Activity Feed -->
+<section class="glass-panel border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface mb-space-md">Recent Activity</h2>
+<div class="space-y-space-md">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-emerald-600 dark:text-status-verified mt-0.5">verified</span>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-slate-800 dark:text-on-surface">
+<strong class="font-medium">Marcus Chen</strong> verified SHA-256 hash integrity for <span class="font-mono-sm text-electric-blue dark:text-forensic-cyan tabular-nums">EV-0842-01</span>.
+                    </p>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">2025-02-15 09:42 UTC</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-electric-blue dark:text-forensic-cyan mt-0.5">biotech</span>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-slate-800 dark:text-on-surface">
+<strong class="font-medium">Det. Elena Vance</strong> initiated automated license plate enhancement on <span class="font-mono-sm text-electric-blue dark:text-forensic-cyan tabular-nums">EV-0842-01</span>.
+                    </p>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">2025-02-15 08:15 UTC</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-slate-400 dark:text-on-surface-variant mt-0.5">person_add</span>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-slate-800 dark:text-on-surface">
+<strong class="font-medium">Det. Elena Vance</strong> assigned <strong class="font-medium">Sgt. David Ross</strong> as Field Investigator.
+                    </p>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums">2025-02-14 17:30 UTC</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (4 cols): Investigation Team Panel -->
+<aside class="col-span-12 xl:col-span-4 flex flex-col gap-gutter">
+<section class="glass-panel border border-slate-200 dark:border-outline-variant/60 rounded-xl p-space-md">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Investigation Team</h2>
+<button class="h-7 px-2.5 rounded-lg bg-slate-100 dark:bg-surface-container-low hover:bg-slate-200 dark:hover:bg-surface-container-high border border-slate-200 dark:border-outline-variant/70 text-slate-700 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+                  Assign
+                </button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Member 1 -->
+<div class="p-space-sm rounded-lg bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Det. Elena Vance" class="w-10 h-10 rounded-full object-cover border border-slate-300 dark:border-outline-variant shrink-0" data-alt="Professional portrait of Detective Elena Vance, a poised female lead investigator in dark navy blazer, cool studio lighting, deep slate background, clinical corporate forensic aesthetic, crisp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZYWODQhjY1saGmXJKf51L53EV_q2sAZz1AvtVk0mszunSnpfJjDMf8yYSFv07ydriaexj796WE2RR9VJqfcB9dMTyl-7fTbzyTwF1TdLeg0Iwxu6RVxlnSRMEgtVr1wAerMgiHs3Y9cXxwOicyr83cYCdj3_p05aVDTR00l2RpO87cekzCH-1fKCXZQRr3sTrzWa7do3JBQVkqLDARAkkbWeBvhAruPBhos3znhU"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface font-medium truncate">Det. Elena Vance</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant truncate">Primary Lead Investigator</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-status-verified/15 border border-emerald-200 dark:border-status-verified/35 text-emerald-700 dark:text-status-verified font-label-sm text-label-sm shrink-0">Active</span>
+</div>
+<!-- Member 2 -->
+<div class="p-space-sm rounded-lg bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover border border-slate-300 dark:border-outline-variant shrink-0" data-alt="Professional portrait of Marcus Chen, a focused male digital forensic analyst wearing glasses and dark charcoal shirt, cool studio lighting against a deep slate-blue background, clinical enterprise software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWPAz4uk14MKzPIOlerjwQsKs5u4ZwcZ9r1ouNw4Baxch6mNzYRndNBUn7OK9oHsgtQ2lI2Rr-D-lvQAk4uCvTeta94ORaz5AxkrY6HvVQPyaydNqox7ZF1n8eNXMIkeDJRDQMRy2PdNXC9pfqzjGWSzEM9unFmnS_il-VqsBU3NhDjcuyfdzWiXepo7T5m6ejcpCISDkbeXdiJYRNtTbAzo4XsKYeLhcs1MpkYXQ"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface font-medium truncate">Marcus Chen</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant truncate">Digital Forensic Analyst</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-status-verified/15 border border-emerald-200 dark:border-status-verified/35 text-emerald-700 dark:text-status-verified font-label-sm text-label-sm shrink-0">Active</span>
+</div>
+<!-- Member 3 -->
+<div class="p-space-sm rounded-lg bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Sgt. David Ross" class="w-10 h-10 rounded-full object-cover border border-slate-300 dark:border-outline-variant shrink-0" data-alt="Professional portrait of Sergeant David Ross, an experienced male law enforcement investigator in dark suit, neutral expression, cool studio lighting against a deep navy-slate background, authoritative corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCUHY-9r5StKJGY5A2g7wd21GfnEP7_qFpk4W7kY39V1PZn2SkVyXxCoxS8OVsWN8Q_J49cMExekBBBOnsafPNmdpDOs2fLVZjP9TH-SuuSUg71UmpcjEvh1T3eZSttMgtAoQhzVNeFcJMvB9MsvHrCDeHSDZs8dUc_bCnx5_Bw_d33OsEqqu1rDfG9BimO7Orhy0yvLi3HO_0Yak55CNRODSgM0AWVReJ4Ia6DFI"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface font-medium truncate">Sgt. David Ross</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant truncate">Investigator</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-cyan-50 dark:bg-secondary-container/20 border border-cyan-200 dark:border-secondary/35 text-cyan-700 dark:text-secondary font-label-sm text-label-sm shrink-0">On-Site</span>
+</div>
+<!-- Member 4 -->
+<div class="p-space-sm rounded-lg bg-slate-50 dark:bg-surface-container-low/80 border border-slate-200 dark:border-outline-variant/60 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Sarah Jenkins" class="w-10 h-10 rounded-full object-cover border border-slate-300 dark:border-outline-variant shrink-0" data-alt="Professional portrait of Sarah Jenkins, a female forensic specialist in dark slate attire, calm analytical expression, cool studio lighting against a deep navy background, crisp enterprise portrait aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXnXz8bQMPGVRQmli9SdcfO8txnMYl1WoO0YXaAVpd_wK4IYgYPQ9_ZArIZuQcPkbwGiwMtWCzYFPGqSKZMl6OeqUK_5YitV2Www-Pdn4oHmDt5Ep7tZbIzt3rbu78LkL0XiFaX_5aDncEhYZXFDC7viRSvkGK7fnGYMleUBmhlURVu3yp3ZIyhx592NPSweixHKoAa-KXXx9daq79kSnvlkp11BbXom9ifhzNSKg"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-slate-900 dark:text-on-surface font-medium truncate">Sarah Jenkins</p>
+<p class="font-body-sm text-body-sm text-slate-500 dark:text-on-surface-variant truncate">Digital Forensic Analyst</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant text-slate-600 dark:text-on-surface-variant font-label-sm text-label-sm shrink-0">Assigned</span>
+</div>
+</div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const collapseBtn = document.getElementById('collapse-sidebar-btn');
+    const sidebarTexts = document.querySelectorAll('.sidebar-text');
+
+    collapseBtn.addEventListener('click', () => {
+      const isCollapsed = sidebar.classList.contains('w-16');
+      if (isCollapsed) {
+        sidebar.classList.remove('w-16');
+        sidebar.classList.add('w-64');
+        sidebarTexts.forEach(el => el.classList.remove('hidden'));
+      } else {
+        sidebar.classList.remove('w-64');
+        sidebar.classList.add('w-16');
+        sidebarTexts.forEach(el => el.classList.add('hidden'));
+      }
+    });
+
+    const caseTabs = document.querySelectorAll('.case-tab');
+    caseTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        caseTabs.forEach(t => {
+          t.classList.remove('border-electric-blue', 'dark:border-forensic-cyan', 'text-electric-blue', 'dark:text-forensic-cyan', 'font-label-lg', 'text-label-lg');
+          t.classList.add('border-transparent', 'text-slate-500', 'dark:text-on-surface-variant', 'font-label-md', 'text-label-md');
+        });
+        tab.classList.remove('border-transparent', 'text-slate-500', 'dark:text-on-surface-variant', 'font-label-md', 'text-label-md');
+        tab.classList.add('border-electric-blue', 'dark:border-forensic-cyan', 'text-electric-blue', 'dark:text-forensic-cyan', 'font-label-lg', 'text-label-lg');
+      });
+    });
+
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeToggleIcon = document.getElementById('theme-toggle-icon');
+    themeToggleBtn.addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        themeToggleIcon.textContent = 'light_mode';
+      } else {
+        htmlEl.classList.add('dark');
+        themeToggleIcon.textContent = 'dark_mode';
+      }
+    });
+  </script>
+</body></html>

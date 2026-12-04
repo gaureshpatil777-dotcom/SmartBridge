@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — Main Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "ai-violet": "#7C3AED",
+          "on-tertiary-fixed-variant": "#5a00c6",
+          "surface-container-high": "#232a3b",
+          "surface-container-lowest": "#070e1e",
+          "on-primary-container": "#eeefff",
+          "on-secondary-container": "#00424e",
+          "on-secondary-fixed": "#001f26",
+          "secondary-fixed-dim": "#4cd7f6",
+          "inverse-surface": "#dce2f9",
+          "tertiary": "#d2bbff",
+          "outline": "#8d90a0",
+          "secondary-container": "#03b5d3",
+          "surface-container": "#191f30",
+          "primary-container": "#2563eb",
+          "on-primary": "#002a78",
+          "on-error-container": "#ffdad6",
+          "status-critical": "#EF4444",
+          "on-background": "#dce2f9",
+          "background": "#0c1323",
+          "on-tertiary": "#3f008e",
+          "on-tertiary-fixed": "#25005a",
+          "surface-tint": "#b4c5ff",
+          "secondary": "#4cd7f6",
+          "tertiary-fixed-dim": "#d2bbff",
+          "tertiary-container": "#8343f4",
+          "primary-fixed-dim": "#b4c5ff",
+          "on-surface": "#dce2f9",
+          "on-secondary": "#003640",
+          "primary-fixed": "#dbe1ff",
+          "on-primary-fixed": "#00174b",
+          "surface-container-highest": "#2e3446",
+          "outline-variant": "#434655",
+          "on-primary-fixed-variant": "#003ea8",
+          "inverse-primary": "#0053db",
+          "surface-variant": "#2e3446",
+          "error": "#ffb4ab",
+          "on-secondary-fixed-variant": "#004e5c",
+          "electric-blue": "#2563EB",
+          "status-pending": "#F59E0B",
+          "error-container": "#93000a",
+          "on-surface-variant": "#c3c6d7",
+          "surface-container-low": "#141b2c",
+          "inverse-on-surface": "#293041",
+          "primary": "#b4c5ff",
+          "forensic-cyan": "#06B6D4",
+          "tertiary-fixed": "#eaddff",
+          "on-error": "#690005",
+          "status-verified": "#10B981",
+          "surface-dim": "#0c1323",
+          "on-tertiary-container": "#f7edff",
+          "surface-bright": "#32394b",
+          "surface": "#0c1323",
+          "secondary-fixed": "#acedff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1rem",
+          "space-xl": "2rem",
+          "margin": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem"
+        },
+        "fontFamily": {
+          "body-sm": ["Inter"],
+          "headline-md": ["Inter"],
+          "headline-sm": ["Inter"],
+          "mono-md": ["JetBrains Mono"],
+          "label-md": ["Inter"],
+          "mono-sm": ["JetBrains Mono"],
+          "headline-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "body-lg": ["Inter"]
+        },
+        "fontSize": {
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+          "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+          "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+          "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+          "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+          "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Midnight Cinematic Canvas + Technical Grid Texture */
+    html.dark .forensic-canvas {
+      background-color: #070e1e;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(37, 99, 235, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 12%, rgba(6, 182, 212, 0.11) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 100%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+        linear-gradient(to right, rgba(180, 197, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(180, 197, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Light Mode Depth Canvas + Subtle Technical Grid */
+    html.light .forensic-canvas {
+      background-color: #eef2f7;
+      background-image:
+        radial-gradient(ellipse 75% 50% at 15% 0%, rgba(37, 99, 235, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 12%, rgba(6, 182, 212, 0.06) 0%, transparent 55%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Glass-like elevated panels */
+    html.dark .glass-panel {
+      background: linear-gradient(165deg, rgba(35, 42, 59, 0.78) 0%, rgba(20, 27, 44, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    html.light .glass-panel {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-900 dark:text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- SideNavBar (Collapsible) -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 bg-white/95 dark:bg-surface-container-lowest/95 backdrop-blur-md border-r border-slate-200/90 dark:border-outline-variant/60 shadow-sm dark:shadow-none transition-all duration-200 shrink-0" id="sidebar">
+<div class="flex flex-col gap-space-md">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm py-space-xs">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-electric-blue to-forensic-cyan flex items-center justify-center shrink-0 shadow-md shadow-electric-blue/25">
+<span aria-label="CrimeVision Emblem" class="material-symbols-outlined text-white">shield_lock</span>
+</div>
+<div class="sidebar-text flex flex-col min-w-0">
+<span class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface truncate">CrimeVision</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant truncate">Forensic Platform</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Sidebar Navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-electric-blue dark:text-primary border-l-2 border-electric-blue dark:border-forensic-cyan pl-space-sm bg-blue-50/90 dark:bg-surface-container/90 shadow-sm dark:shadow-none transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">dashboard</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">folder_managed</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Case Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">perm_media</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Evidence Library</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">timeline</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Investigation Timeline</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">assignment</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Tasks &amp; Assignments</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined shrink-0">summarize</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Reports</span>
+</a>
+<!-- Admin-only items -->
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" data-admin-item="true" href="#">
+<span class="material-symbols-outlined shrink-0">manage_accounts</span>
+<span class="sidebar-text font-label-md text-label-md truncate">User Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" data-admin-item="true" href="#">
+<span class="material-symbols-outlined shrink-0">settings</span>
+<span class="sidebar-text font-label-md text-label-md truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Control -->
+<div class="pt-space-sm border-t border-slate-200 dark:border-outline-variant/40">
+<button class="w-full flex items-center gap-space-sm py-space-sm rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" id="collapseSidebarBtn" type="button">
+<span class="material-symbols-outlined shrink-0" id="collapseIcon">dock_to_left</span>
+<span class="sidebar-text font-label-md text-label-md truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex flex-col flex-1 min-w-0 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 bg-white/85 dark:bg-surface-container-low/85 backdrop-blur-md border-b border-slate-200/90 dark:border-outline-variant/60 shrink-0">
+<!-- Left: Breadcrumbs + Global Search -->
+<div class="flex items-center gap-space-lg min-w-0">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-md text-label-md text-slate-500 dark:text-on-surface-variant">CrimeVision</span>
+<span class="material-symbols-outlined text-slate-400 dark:text-outline text-[14px]">chevron_right</span>
+<span class="font-label-lg text-label-lg text-slate-900 dark:text-on-surface">Dashboard</span>
+</nav>
+<div class="relative hidden md:flex items-center w-72">
+<span class="material-symbols-outlined absolute left-2.5 text-slate-400 dark:text-outline pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-slate-100/80 dark:bg-surface/80 border border-slate-200 dark:border-outline-variant/70 text-body-sm font-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-colors duration-150" placeholder="Search cases, evidence IDs, hashes..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions, Theme Toggle, Profile & Role Switcher -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="Notifications" class="relative w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-forensic-cyan"></span>
+</button>
+<button aria-label="Toggle Dark/Light Mode" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="themeToggleBtn" type="button">
+<span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+</button>
+<!-- User Profile & Role Switcher -->
+<div class="relative">
+<button class="flex items-center gap-space-sm pl-space-sm pr-space-xs py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-container-high transition-colors duration-150" id="profileMenuBtn" type="button">
+<img alt="Forensic Analyst Avatar" class="w-7 h-7 rounded-full object-cover border border-slate-300 dark:border-outline-variant" data-alt="Clinical studio portrait of a forensic analyst in dark navy professional attire against a neutral slate background, cool analytical lighting, crisp corporate SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl66WZZANpfSUo6rpehstAKVNwLHDUTucFHZCzDr5JoR92fduP0SdpyHh0-0nrL2GSF89vkt33sDaE0WszQ1YyGjZe-fj06pX0XvGu3pz567i3rWXzqjgi1pjlqLZbFHrUJajraDaTl8I2LCTSy914DPesApPVSPoRMWqusqBfaGJSSv0wnbYfBCjQ2rckoGcm_z-ywi01aj0m59gSA05W6nN7K53YWEnDfC7t7bM"/>
+<div class="hidden sm:flex flex-col items-start text-left">
+<span class="font-label-md text-label-md text-slate-900 dark:text-on-surface leading-tight">Dr. E. Vance</span>
+<span class="font-label-sm text-label-sm text-electric-blue dark:text-secondary leading-tight" id="activeRoleLabel">Administrator</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 dark:text-on-surface-variant">expand_more</span>
+</button>
+<!-- Role Switcher Dropdown -->
+<div class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant shadow-xl py-space-sm z-50" id="profileDropdown">
+<div class="px-space-md py-space-xs border-b border-slate-200 dark:border-outline-variant/50">
+<p class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Active Role Context</p>
+</div>
+<div class="p-space-xs flex flex-col gap-0.5" role="menu">
+<button class="role-option w-full flex items-center justify-between px-space-sm py-space-xs rounded-lg text-left font-body-sm text-body-sm text-slate-900 dark:text-on-surface hover:bg-slate-100 dark:hover:bg-surface-container-highest transition-colors" data-role="Administrator" type="button">
+<span>Administrator</span>
+<span class="material-symbols-outlined text-electric-blue dark:text-primary text-[16px]">check</span>
+</button>
+<button class="role-option w-full flex items-center justify-between px-space-sm py-space-xs rounded-lg text-left font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest transition-colors" data-role="Primary Lead Investigator" type="button">
+<span>Primary Lead Investigator</span>
+<span class="material-symbols-outlined text-electric-blue dark:text-primary text-[16px] hidden">check</span>
+</button>
+<button class="role-option w-full flex items-center justify-between px-space-sm py-space-xs rounded-lg text-left font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest transition-colors" data-role="Investigator" type="button">
+<span>Investigator</span>
+<span class="material-symbols-outlined text-electric-blue dark:text-primary text-[16px] hidden">check</span>
+</button>
+<button class="role-option w-full flex items-center justify-between px-space-sm py-space-xs rounded-lg text-left font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-highest transition-colors" data-role="Forensic Analyst" type="button">
+<span>Forensic Analyst</span>
+<span class="material-symbols-outlined text-electric-blue dark:text-primary text-[16px] hidden">check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin forensic-canvas">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-lg">
+<!-- Asymmetric Command Overview: Featured Investigation Spotlight + Varied Metric Panels -->
+<section aria-label="Key Operational Metrics" class="grid grid-cols-12 gap-gutter">
+<!-- Featured Active Investigation Spotlight (5 cols on xl) -->
+<div class="col-span-12 xl:col-span-5 glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-electric-blue/10 dark:bg-forensic-cyan/10 blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between gap-space-sm relative z-10">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-emerald-500/15 text-emerald-700 dark:text-status-verified border border-emerald-500/30 whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+Active Spotlight
+</span>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant tabular-nums whitespace-nowrap">CV-2025-0842</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface mt-1">Northbound Freight Corridor</h1>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-red-500/15 text-red-700 dark:text-error border border-red-500/30 shrink-0 whitespace-nowrap">High Priority</span>
+</div>
+<div class="mt-space-md grid grid-cols-3 gap-space-xs p-space-sm rounded-lg bg-slate-100/80 dark:bg-surface-container-lowest/70 border border-slate-200/80 dark:border-outline-variant/40 relative z-10">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Lead</span>
+<span class="font-label-md text-label-md text-slate-900 dark:text-on-surface truncate">Det. M. Thorne</span>
+</div>
+<div class="flex flex-col border-l border-slate-200 dark:border-outline-variant/40 pl-space-sm">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Evidence</span>
+<span class="font-mono-md text-mono-md text-electric-blue dark:text-secondary tabular-nums whitespace-nowrap">48 items</span>
+</div>
+<div class="flex flex-col border-l border-slate-200 dark:border-outline-variant/40 pl-space-sm">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Last Sync</span>
+<span class="font-mono-md text-mono-md text-slate-700 dark:text-on-surface tabular-nums whitespace-nowrap">12m ago</span>
+</div>
+</div>
+</div>
+<!-- Varied Metric Panels (7 cols on xl) -->
+<div class="col-span-12 xl:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-gutter">
+<!-- Assigned Cases (Prominent 6 cols) -->
+<div class="sm:col-span-6 glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-slate-600 dark:text-on-surface-variant">Assigned Cases</span>
+<div class="w-9 h-9 rounded-lg bg-blue-500/10 dark:bg-primary-container/20 border border-blue-500/20 dark:border-primary/25 flex items-center justify-center text-electric-blue dark:text-primary">
+<span class="material-symbols-outlined">folder_managed</span>
+</div>
+</div>
+<div class="flex items-end justify-between mt-space-sm">
+<span class="font-headline-lg text-[28px] leading-8 font-semibold text-slate-900 dark:text-on-surface tabular-nums">14</span>
+<span class="font-mono-sm text-mono-sm text-emerald-700 dark:text-status-verified bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/20 whitespace-nowrap">+2 this week</span>
+</div>
+</div>
+<!-- Evidence Items (6 cols) -->
+<div class="sm:col-span-6 glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-slate-600 dark:text-on-surface-variant">Evidence Items</span>
+<div class="w-9 h-9 rounded-lg bg-cyan-500/10 dark:bg-forensic-cyan/15 border border-cyan-500/20 dark:border-forensic-cyan/25 flex items-center justify-center text-cyan-700 dark:text-secondary">
+<span class="material-symbols-outlined">perm_media</span>
+</div>
+</div>
+<div class="flex items-end justify-between mt-space-sm">
+<span class="font-headline-lg text-[28px] leading-8 font-semibold text-slate-900 dark:text-on-surface tabular-nums">312</span>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant whitespace-nowrap">SHA-256 Verified</span>
+</div>
+</div>
+<!-- Analysis Queue (6 cols) -->
+<div class="sm:col-span-6 glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-violet-500/10 dark:bg-ai-violet/20 border border-violet-500/20 dark:border-ai-violet/30 flex items-center justify-center text-violet-700 dark:text-tertiary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-slate-600 dark:text-on-surface-variant">Analysis Queue</span>
+<span class="font-mono-sm text-mono-sm text-violet-700 dark:text-tertiary">AI Pipeline Active</span>
+</div>
+</div>
+<span class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface tabular-nums">7</span>
+</div>
+<!-- Pending Tasks (6 cols) -->
+<div class="sm:col-span-6 glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-amber-500/10 dark:bg-status-pending/15 border border-amber-500/20 dark:border-status-pending/25 flex items-center justify-center text-amber-700 dark:text-status-pending">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-slate-600 dark:text-on-surface-variant">Pending Tasks</span>
+<span class="font-mono-sm text-mono-sm text-slate-500 dark:text-on-surface-variant">3 due today</span>
+</div>
+</div>
+<span class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface tabular-nums">9</span>
+</div>
+</div>
+</section>
+<!-- Two-Column Desktop Layout -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left / Main Column (8 cols) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Recent / Active Cases Table -->
+<section class="glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-space-sm border-b border-slate-200/80 dark:border-outline-variant/60">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Recent / Active Cases</h2>
+<a class="font-label-md text-label-md text-electric-blue dark:text-secondary hover:underline whitespace-nowrap" href="#">View All Cases</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200/80 dark:border-outline-variant/60 bg-slate-100/70 dark:bg-surface-container-lowest/60">
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase whitespace-nowrap">Case ID</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Case Name</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Lead Investigator</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Status</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Priority</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase text-right whitespace-nowrap">Last Updated</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200/70 dark:divide-outline-variant/40 font-body-sm text-body-sm">
+<tr class="h-10 hover:bg-slate-50/90 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-mono-md text-mono-md text-electric-blue dark:text-primary tabular-nums whitespace-nowrap">CV-2025-0842</td>
+<td class="px-space-md py-space-sm text-slate-900 dark:text-on-surface font-medium">Northbound Freight Corridor</td>
+<td class="px-space-md py-space-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Det. M. Thorne</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-emerald-500/15 text-emerald-700 dark:text-status-verified border border-emerald-500/30 whitespace-nowrap">Active</span>
+</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-red-500/15 text-red-700 dark:text-error border border-red-500/30 whitespace-nowrap">High</span>
+</td>
+<td class="px-space-md py-space-sm text-slate-500 dark:text-on-surface-variant text-right tabular-nums whitespace-nowrap">12m ago</td>
+</tr>
+<tr class="h-10 hover:bg-slate-50/90 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-mono-md text-mono-md text-electric-blue dark:text-primary tabular-nums whitespace-nowrap">CV-2025-0839</td>
+<td class="px-space-md py-space-sm text-slate-900 dark:text-on-surface font-medium">Harbor Terminal CCTV Audit</td>
+<td class="px-space-md py-space-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Insp. S. Chen</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-blue-500/15 text-blue-700 dark:text-primary border border-blue-500/30 whitespace-nowrap">In Review</span>
+</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-slate-200/80 dark:bg-surface-container-highest text-slate-700 dark:text-on-surface-variant border border-slate-300 dark:border-outline-variant whitespace-nowrap">Medium</span>
+</td>
+<td class="px-space-md py-space-sm text-slate-500 dark:text-on-surface-variant text-right tabular-nums whitespace-nowrap">1h ago</td>
+</tr>
+<tr class="h-10 hover:bg-slate-50/90 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-mono-md text-mono-md text-electric-blue dark:text-primary tabular-nums whitespace-nowrap">CV-2025-0831</td>
+<td class="px-space-md py-space-sm text-slate-900 dark:text-on-surface font-medium">Financial District Wiretap</td>
+<td class="px-space-md py-space-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Det. K. Mercer</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-emerald-500/15 text-emerald-700 dark:text-status-verified border border-emerald-500/30 whitespace-nowrap">Active</span>
+</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-red-500/15 text-red-700 dark:text-error border border-red-500/30 whitespace-nowrap">High</span>
+</td>
+<td class="px-space-md py-space-sm text-slate-500 dark:text-on-surface-variant text-right tabular-nums whitespace-nowrap">3h ago</td>
+</tr>
+<tr class="h-10 hover:bg-slate-50/90 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-mono-md text-mono-md text-electric-blue dark:text-primary tabular-nums whitespace-nowrap">CV-2025-0814</td>
+<td class="px-space-md py-space-sm text-slate-900 dark:text-on-surface font-medium">Metro Station Biometric Match</td>
+<td class="px-space-md py-space-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Dr. E. Vance</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-slate-200/80 dark:bg-surface-container-highest text-slate-700 dark:text-on-surface-variant border border-slate-300 dark:border-outline-variant whitespace-nowrap">Archived</span>
+</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-slate-200/80 dark:bg-surface-container-highest text-slate-700 dark:text-on-surface-variant border border-slate-300 dark:border-outline-variant whitespace-nowrap">Low</span>
+</td>
+<td class="px-space-md py-space-sm text-slate-500 dark:text-on-surface-variant text-right tabular-nums whitespace-nowrap">Yesterday</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Recent AI Analysis Activity -->
+<section class="glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-space-sm border-b border-slate-200/80 dark:border-outline-variant/60">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Recent AI Analysis Activity</h2>
+<span class="w-2 h-2 rounded-full bg-ai-violet dark:bg-tertiary"></span>
+</div>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Automated Forensic Pipeline</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200/80 dark:border-outline-variant/60 bg-slate-100/70 dark:bg-surface-container-lowest/60">
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase whitespace-nowrap">Evidence ID</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Analysis Type</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Status</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Timestamp</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Provenance</th>
+<th class="px-space-md py-space-sm font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200/70 dark:divide-outline-variant/40 font-body-sm text-body-sm">
+<tr class="h-10 hover:bg-slate-50/90 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-mono-md text-mono-md text-slate-900 dark:text-on-surface tabular-nums whitespace-nowrap">EV-9041-VID</td>
+<td class="px-space-md py-space-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Object Detection</td>
+<td class="px-space-md py-space-sm text-emerald-700 dark:text-status-verified font-label-md whitespace-nowrap">Completed</td>
+<td class="px-space-md py-space-sm text-slate-500 dark:text-on-surface-variant font-mono-sm tabular-nums whitespace-nowrap">14:22:08 UTC</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-violet-500/15 text-violet-700 dark:text-tertiary border border-violet-500/30 whitespace-nowrap">AI Generated</span>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<a class="font-label-md text-label-md text-electric-blue dark:text-secondary hover:underline" href="#">View Results</a>
+</td>
+</tr>
+<tr class="h-10 hover:bg-slate-50/90 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-mono-md text-mono-md text-slate-900 dark:text-on-surface tabular-nums whitespace-nowrap">EV-9038-AUD</td>
+<td class="px-space-md py-space-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">Speech Transcription</td>
+<td class="px-space-md py-space-sm text-emerald-700 dark:text-status-verified font-label-md whitespace-nowrap">Completed</td>
+<td class="px-space-md py-space-sm text-slate-500 dark:text-on-surface-variant font-mono-sm tabular-nums whitespace-nowrap">13:50:41 UTC</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-violet-500/15 text-violet-700 dark:text-tertiary border border-violet-500/30 whitespace-nowrap">AI Generated</span>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<a class="font-label-md text-label-md text-electric-blue dark:text-secondary hover:underline" href="#">View Results</a>
+</td>
+</tr>
+<tr class="h-10 hover:bg-slate-50/90 dark:hover:bg-surface-container-high/50 transition-colors">
+<td class="px-space-md py-space-sm font-mono-md text-mono-md text-slate-900 dark:text-on-surface tabular-nums whitespace-nowrap">EV-9035-VID</td>
+<td class="px-space-md py-space-sm text-slate-600 dark:text-on-surface-variant whitespace-nowrap">License Plate OCR</td>
+<td class="px-space-md py-space-sm text-cyan-700 dark:text-secondary font-label-md whitespace-nowrap">Processing (74%)</td>
+<td class="px-space-md py-space-sm text-slate-500 dark:text-on-surface-variant font-mono-sm tabular-nums whitespace-nowrap">13:18:12 UTC</td>
+<td class="px-space-md py-space-sm">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg font-label-sm text-label-sm bg-cyan-500/15 text-cyan-700 dark:text-secondary border border-cyan-500/30 whitespace-nowrap">AI Generated</span>
+</td>
+<td class="px-space-md py-space-sm text-right whitespace-nowrap">
+<a class="font-label-md text-label-md text-electric-blue dark:text-secondary hover:underline" href="#">View Results</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column (4 cols) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-space-lg">
+<!-- Quick Actions -->
+<section class="glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Quick Actions</h2>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant" id="quickActionsRoleHint">All Permissions</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="h-9 px-space-sm rounded-lg bg-gradient-to-r from-electric-blue to-forensic-cyan text-white font-label-md text-label-md flex items-center justify-center gap-space-xs shadow-md shadow-electric-blue/20 hover:opacity-95 transition-opacity" data-action="create-case" type="button">
+<span class="material-symbols-outlined text-[16px]">create_new_folder</span>
+<span>Create Case</span>
+</button>
+<button class="h-9 px-space-sm rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant text-slate-800 dark:text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-slate-200/70 dark:hover:bg-surface-container-highest transition-colors" data-action="upload-evidence" type="button">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Upload Evidence</span>
+</button>
+<button class="h-9 px-space-sm rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant text-slate-800 dark:text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-slate-200/70 dark:hover:bg-surface-container-highest transition-colors" data-action="run-analysis" type="button">
+<span class="material-symbols-outlined text-[16px]">model_training</span>
+<span>Run Analysis</span>
+</button>
+<button class="h-9 px-space-sm rounded-lg bg-slate-100 dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant text-slate-800 dark:text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-slate-200/70 dark:hover:bg-surface-container-highest transition-colors" data-action="generate-report" type="button">
+<span class="material-symbols-outlined text-[16px]">summarize</span>
+<span>Generate Report</span>
+</button>
+</div>
+</section>
+<!-- Recent Activity Chronological Feed -->
+<section class="glass-panel border border-slate-200/80 dark:border-outline-variant/60 rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Recent Activity</h2>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant">Live Audit</span>
+</div>
+<ol class="flex flex-col gap-space-md relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-outline-variant/50">
+<li class="flex items-start gap-space-sm relative pl-1">
+<span class="w-5 h-5 rounded-full bg-white dark:bg-surface-container-high border border-slate-300 dark:border-outline-variant flex items-center justify-center shrink-0 z-10 text-electric-blue dark:text-primary">
+<span class="material-symbols-outlined text-[12px]">upload_file</span>
+</span>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-slate-800 dark:text-on-surface">Evidence uploaded <span class="text-electric-blue dark:text-secondary font-mono-sm tabular-nums whitespace-nowrap">EV-9041-VID</span></p>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant tabular-nums">12m ago · Dr. E. Vance</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm relative pl-1">
+<span class="w-5 h-5 rounded-full bg-white dark:bg-surface-container-high border border-slate-300 dark:border-outline-variant flex items-center justify-center shrink-0 z-10 text-emerald-600 dark:text-status-verified">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+</span>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-slate-800 dark:text-on-surface">Analysis completed for <span class="text-electric-blue dark:text-secondary font-mono-sm tabular-nums whitespace-nowrap">EV-9038-AUD</span></p>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant tabular-nums">44m ago · AI Pipeline</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm relative pl-1">
+<span class="w-5 h-5 rounded-full bg-white dark:bg-surface-container-high border border-slate-300 dark:border-outline-variant flex items-center justify-center shrink-0 z-10 text-cyan-600 dark:text-secondary">
+<span class="material-symbols-outlined text-[12px]">person_add</span>
+</span>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-slate-800 dark:text-on-surface">Team member assigned to <span class="text-electric-blue dark:text-secondary font-mono-sm tabular-nums whitespace-nowrap">CV-2025-0842</span></p>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant tabular-nums">1h ago · Det. M. Thorne</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm relative pl-1">
+<span class="w-5 h-5 rounded-full bg-white dark:bg-surface-container-high border border-slate-300 dark:border-outline-variant flex items-center justify-center shrink-0 z-10 text-electric-blue dark:text-primary">
+<span class="material-symbols-outlined text-[12px]">create_new_folder</span>
+</span>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-slate-800 dark:text-on-surface">Case created <span class="text-electric-blue dark:text-secondary font-mono-sm tabular-nums whitespace-nowrap">CV-2025-0842</span></p>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant tabular-nums">2h ago · Insp. S. Chen</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm relative pl-1">
+<span class="w-5 h-5 rounded-full bg-white dark:bg-surface-container-high border border-slate-300 dark:border-outline-variant flex items-center justify-center shrink-0 z-10 text-slate-500 dark:text-on-surface-variant">
+<span class="material-symbols-outlined text-[12px]">description</span>
+</span>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-slate-800 dark:text-on-surface">Report updated for <span class="text-electric-blue dark:text-secondary font-mono-sm tabular-nums whitespace-nowrap">CV-2025-0831</span></p>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant tabular-nums">4h ago · Det. K. Mercer</span>
+</div>
+</li>
+</ol>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    // Dark / Light Mode Toggle
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.contains('dark');
+      if (isDark) {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        themeIcon.textContent = 'light_mode';
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+        themeIcon.textContent = 'dark_mode';
+      }
+    });
+
+    // Collapsible Sidebar
+    const sidebar = document.getElementById('sidebar');
+    const collapseSidebarBtn = document.getElementById('collapseSidebarBtn');
+    const collapseIcon = document.getElementById('collapseIcon');
+    const sidebarTexts = document.querySelectorAll('.sidebar-text');
+
+    collapseSidebarBtn.addEventListener('click', () => {
+      const isCollapsed = sidebar.classList.contains('w-16');
+      if (isCollapsed) {
+        sidebar.classList.remove('w-16');
+        sidebar.classList.add('w-64');
+        sidebarTexts.forEach(el => el.classList.remove('hidden'));
+        collapseIcon.textContent = 'dock_to_left';
+      } else {
+        sidebar.classList.remove('w-64');
+        sidebar.classList.add('w-16');
+        sidebarTexts.forEach(el => el.classList.add('hidden'));
+        collapseIcon.textContent = 'dock_to_right';
+      }
+    });
+
+    // Profile Menu & Role Switcher
+    const profileMenuBtn = document.getElementById('profileMenuBtn');
+    const profileDropdown = document.getElementById('profileDropdown');
+    const activeRoleLabel = document.getElementById('activeRoleLabel');
+    const quickActionsRoleHint = document.getElementById('quickActionsRoleHint');
+    const roleOptions = document.querySelectorAll('.role-option');
+    const adminItems = document.querySelectorAll('[data-admin-item="true"]');
+    const actionButtons = document.querySelectorAll('[data-action]');
+
+    const rolePermissions = {
+      'Administrator': {
+        showAdmin: true,
+        actions: ['create-case', 'upload-evidence', 'run-analysis', 'generate-report'],
+        hint: 'All Permissions'
+      },
+      'Primary Lead Investigator': {
+        showAdmin: false,
+        actions: ['create-case', 'upload-evidence', 'run-analysis', 'generate-report'],
+        hint: 'Lead Access'
+      },
+      'Investigator': {
+        showAdmin: false,
+        actions: ['upload-evidence', 'generate-report'],
+        hint: 'Field Access'
+      },
+      'Forensic Analyst': {
+        showAdmin: false,
+        actions: ['upload-evidence', 'run-analysis'],
+        hint: 'Lab Access'
+      }
+    };
+
+    profileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      profileDropdown.classList.add('hidden');
+    });
+
+    roleOptions.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedRole = btn.getAttribute('data-role');
+        activeRoleLabel.textContent = selectedRole;
+        const config = rolePermissions[selectedRole];
+        quickActionsRoleHint.textContent = config.hint;
+
+        // Update checkmarks
+        roleOptions.forEach(opt => {
+          const check = opt.querySelector('.material-symbols-outlined');
+          if (opt === btn) {
+            check.classList.remove('hidden');
+            opt.classList.add('text-slate-900', 'dark:text-on-surface');
+            opt.classList.remove('text-slate-600', 'dark:text-on-surface-variant');
+          } else {
+            check.classList.add('hidden');
+            opt.classList.remove('text-slate-900', 'dark:text-on-surface');
+            opt.classList.add('text-slate-600', 'dark:text-on-surface-variant');
+          }
+        });
+
+        // Toggle Admin Sidebar Items
+        adminItems.forEach(item => {
+          item.classList.toggle('hidden', !config.showAdmin);
+        });
+
+        // Toggle Quick Actions
+        actionButtons.forEach(actionBtn => {
+          const actionKey = actionBtn.getAttribute('data-action');
+          actionBtn.classList.toggle('hidden', !config.actions.includes(actionKey));
+        });
+
+        profileDropdown.classList.add('hidden');
+      });
+    });
+  </script>
+</body></html>

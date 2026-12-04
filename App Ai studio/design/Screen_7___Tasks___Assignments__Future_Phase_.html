@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CrimeVision — Tasks &amp; Assignments (Future-Phase Module)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "ai-violet": "#7C3AED",
+            "on-tertiary-fixed-variant": "#5a00c6",
+            "surface-container-high": "#232a3b",
+            "surface-container-lowest": "#070e1e",
+            "on-primary-container": "#eeefff",
+            "on-secondary-container": "#00424e",
+            "on-secondary-fixed": "#001f26",
+            "secondary-fixed-dim": "#4cd7f6",
+            "inverse-surface": "#dce2f9",
+            "tertiary": "#d2bbff",
+            "outline": "#8d90a0",
+            "secondary-container": "#03b5d3",
+            "surface-container": "#191f30",
+            "primary-container": "#2563eb",
+            "on-primary": "#002a78",
+            "on-error-container": "#ffdad6",
+            "status-critical": "#EF4444",
+            "on-background": "#dce2f9",
+            "background": "#0c1323",
+            "on-tertiary": "#3f008e",
+            "on-tertiary-fixed": "#25005a",
+            "surface-tint": "#b4c5ff",
+            "secondary": "#4cd7f6",
+            "tertiary-fixed-dim": "#d2bbff",
+            "tertiary-container": "#8343f4",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-surface": "#dce2f9",
+            "on-secondary": "#003640",
+            "primary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#00174b",
+            "surface-container-highest": "#2e3446",
+            "outline-variant": "#434655",
+            "on-primary-fixed-variant": "#003ea8",
+            "inverse-primary": "#0053db",
+            "surface-variant": "#2e3446",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#004e5c",
+            "electric-blue": "#2563EB",
+            "status-pending": "#F59E0B",
+            "error-container": "#93000a",
+            "on-surface-variant": "#c3c6d7",
+            "surface-container-low": "#141b2c",
+            "inverse-on-surface": "#293041",
+            "primary": "#b4c5ff",
+            "forensic-cyan": "#06B6D4",
+            "tertiary-fixed": "#eaddff",
+            "on-error": "#690005",
+            "status-verified": "#10B981",
+            "surface-dim": "#0c1323",
+            "on-tertiary-container": "#f7edff",
+            "surface-bright": "#32394b",
+            "surface": "#0c1323",
+            "secondary-fixed": "#acedff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "mono-md": ["JetBrains Mono"],
+            "label-md": ["Inter"],
+            "mono-sm": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .midnight-ambient {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 84% 8%, rgba(6, 182, 212, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(37, 99, 235, 0.06) 0%, transparent 45%);
+    }
+    html:not(.dark) .midnight-ambient {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 84% 8%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    html.dark ::-webkit-scrollbar-track { background: #0c1323; }
+    html.dark ::-webkit-scrollbar-thumb { background: #2e3446; border-radius: 3px; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #434655; }
+    html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-background text-slate-900 dark:text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden transition-colors duration-200">
+<div class="flex h-screen w-screen overflow-hidden midnight-ambient">
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col justify-between h-screen w-64 px-space-sm py-space-md z-50 bg-white/90 dark:bg-surface-container-lowest/95 backdrop-blur-md border-r border-slate-200 dark:border-outline-variant/70 shadow-sm dark:shadow-none transition-all duration-200 shrink-0" id="sidebar">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container/15 dark:bg-primary-container/20 border border-primary-container/30 dark:border-primary/30 flex items-center justify-center shrink-0 shadow-sm">
+<img alt="CrimeVision Emblem" class="w-5 h-5 object-contain rounded" data-alt="A clinical, minimalist forensic emblem featuring a geometric iris and digital crosshair in deep cobalt blue and luminous ice blue against a dark obsidian background, designed for a high-stakes enterprise intelligence platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrG07uR1MemPxVRd4VgfBe-pmeWTINhn_woEqhzk6hhxiUvb4gAYUDYwBMv9Y8OpzD8YlT9d-qdt0-GxlYJmR9TUZIc0vidphRQ6HLdRLirIovGqWWWTvC21VhH6UHQUcScDpEVUSqTBWT7WDwEYajkhkLC2_vVUA1b6tFXwlPsFy7-PKm6O9v84J9zIQCVq3ejt9u34AKVgrkaVW_MHvm38QyOhQyed-XSiIM0nU"/>
+</div>
+<div class="sidebar-text flex flex-col overflow-hidden">
+<span class="font-headline-md text-headline-md text-slate-900 dark:text-on-surface tracking-tight leading-none">CrimeVision</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant mt-0.5">Forensic Platform</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="dashboard">dashboard</span>
+<span class="sidebar-text truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="folder_managed">folder_managed</span>
+<span class="sidebar-text truncate">Case Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="perm_media">perm_media</span>
+<span class="sidebar-text truncate">Evidence Library</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="timeline">timeline</span>
+<span class="sidebar-text truncate">Investigation Timeline</span>
+</a>
+<!-- Active Tab: Tasks & Assignments -->
+<a class="flex items-center justify-between gap-space-xs py-2 pr-space-sm rounded-r-lg bg-blue-50/90 dark:bg-surface-container/75 text-primary-container dark:text-primary border-l-2 border-primary-container dark:border-secondary pl-space-sm font-label-md text-label-md transition-all duration-200" href="#">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="assignment">assignment</span>
+<span class="sidebar-text truncate">Tasks &amp; Assignments</span>
+</div>
+<span class="sidebar-text shrink-0 px-1.5 py-0.5 rounded bg-white dark:bg-surface-container-highest border border-blue-200 dark:border-outline-variant text-blue-700 dark:text-secondary font-label-sm text-[10px]">Future Phase</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="summarize">summarize</span>
+<span class="sidebar-text truncate">Reports</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="manage_accounts">manage_accounts</span>
+<span class="sidebar-text truncate">User Management</span>
+</a>
+<a class="flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="settings">settings</span>
+<span class="sidebar-text truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Collapse Action -->
+<div class="pt-space-sm border-t border-slate-200 dark:border-outline-variant/50">
+<button class="w-full flex items-center gap-space-sm py-2 rounded-lg text-slate-600 dark:text-on-surface-variant pl-space-sm font-label-md text-label-md hover:bg-slate-100 dark:hover:bg-surface-container hover:text-slate-900 dark:hover:text-on-surface transition-all duration-200" id="collapse-sidebar-btn" type="button">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="dock_to_left">dock_to_left</span>
+<span class="sidebar-text truncate">Collapse Sidebar</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex flex-col flex-1 min-w-0 h-screen overflow-hidden">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center w-full px-margin h-14 z-40 bg-white/85 dark:bg-surface-container-low/85 backdrop-blur-md border-b border-slate-200 dark:border-outline-variant/70 shrink-0">
+<!-- Left: Search Bar & Quick Nav Links -->
+<div class="flex items-center gap-space-lg">
+<div class="relative w-72">
+<span class="material-symbols-outlined text-[18px] text-slate-400 dark:text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-slate-50 dark:bg-surface/90 border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors duration-150" id="global-search" placeholder="Search tasks, case IDs, or assignees..." type="text"/>
+</div>
+<nav class="hidden lg:flex items-center gap-space-md">
+<a class="text-slate-600 dark:text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Case Management</a>
+<a class="text-slate-600 dark:text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" href="#">Evidence Library</a>
+</nav>
+</div>
+<!-- Right: Trailing Actions & Analyst Profile -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button aria-label="Toggle Dark/Light Mode" class="p-2 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors duration-150" id="theme-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="dark_mode" id="theme-toggle-icon">light_mode</span>
+</button>
+<div class="h-5 w-px bg-slate-200 dark:bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-2 pl-1">
+<img alt="Forensic Analyst Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-outline-variant" data-alt="A professional studio portrait of a senior forensic analyst in dark tactical corporate attire, lit with cool slate and subtle blue rim lighting against a deep charcoal background, conveying calm authority and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9GlP904ZVQh1mf7NCnB5gKQRItZE4llJhKCbHQtV6MvpiG68TygO5X2TGoxs_fCNwLU9xjKZk_Pa9-GceCXqUJJ6lgZmAv45p6Cx0uhvNlLccitPMakNs5ytIgSQ_a46cN8hqYiEw5qg0XIOA0ZtR8Bkjdkwk2AKe9BLF_uuLzf_9g_kqZ6Eq01qLeeh7XgqIAm5Hf_oyR863vQIAc7h_IlTqCYe9oZqqTF8xNYI"/>
+<div class="hidden xl:flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 dark:text-on-surface leading-tight">Det. M. Vance</span>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant leading-tight">Lead Investigator</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Workspace Body: Main Canvas + Right Task Details Drawer -->
+<div class="flex flex-1 min-h-0 overflow-hidden relative">
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto p-margin gap-space-md">
+<!-- Page Header -->
+<div class="flex flex-wrap items-start justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-slate-900 dark:text-on-surface">Tasks &amp; Assignments</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-primary-container/20 border border-blue-200 dark:border-secondary/40 text-blue-700 dark:text-secondary font-label-sm text-label-sm shadow-sm dark:shadow-[0_0_14px_rgba(76,215,246,0.14)]">
+<span class="material-symbols-outlined text-[14px]" data-icon="science">science</span>
+                  Future-Phase Module (Preview)
+                </span>
+</div>
+<p class="font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-slate-400 dark:text-outline" data-icon="info">info</span>
+                Managed by Primary Lead Investigator; unfinished tasks of removed members return to Lead Investigator.
+              </p>
+</div>
+<!-- Header Actions: View Toggle + Create Task -->
+<div class="flex items-center gap-space-sm">
+<!-- View Toggle -->
+<div aria-label="View Toggle" class="inline-flex items-center p-0.5 rounded-lg bg-white/90 dark:bg-surface-container-low/90 backdrop-blur-sm border border-slate-200 dark:border-outline-variant shadow-sm dark:shadow-none" role="group">
+<button class="inline-flex items-center gap-1.5 px-3 h-8 rounded bg-slate-100 dark:bg-surface-container-high text-slate-900 dark:text-on-surface font-label-md text-label-md transition-colors duration-150" id="btn-table-view" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="table_rows">table_rows</span>
+                  Table View
+                </button>
+<button class="inline-flex items-center gap-1.5 px-3 h-8 rounded text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface font-label-md text-label-md transition-colors duration-150" id="btn-kanban-view" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="view_kanban">view_kanban</span>
+                  Kanban View
+                </button>
+</div>
+<!-- + Create Task Button -->
+<button class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-lg bg-primary-container hover:bg-blue-700 dark:hover:bg-secondary-container text-on-primary-container font-label-lg text-label-lg shadow-sm dark:shadow-[0_0_16px_rgba(37,99,235,0.28)] transition-all duration-150" id="btn-create-task" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                Create Task
+              </button>
+</div>
+</div>
+<!-- Filter Toolbar -->
+<section class="flex flex-wrap items-center gap-space-sm p-space-sm rounded-xl bg-white/90 dark:bg-surface-container-low/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/80 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-1.5 px-2 text-slate-500 dark:text-on-surface-variant font-label-sm text-label-sm uppercase">
+<span class="material-symbols-outlined text-[16px]" data-icon="filter_list">filter_list</span>
+              Filters
+            </div>
+<select class="h-8 px-2.5 bg-slate-50 dark:bg-surface/90 border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-status">
+<option value="all">Status: All</option>
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+<select class="h-8 px-2.5 bg-slate-50 dark:bg-surface/90 border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-priority">
+<option value="all">Priority: All</option>
+<option value="Critical">Critical</option>
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+<option value="Low">Low</option>
+</select>
+<select class="h-8 px-2.5 bg-slate-50 dark:bg-surface/90 border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-assignee">
+<option value="all">Assignee: All</option>
+<option value="Dr. E. Rostova">Dr. E. Rostova</option>
+<option value="A. Mercer">A. Mercer</option>
+<option value="K. Takahashi">K. Takahashi</option>
+<option value="Det. M. Vance">Det. M. Vance</option>
+</select>
+<select class="h-8 px-2.5 bg-slate-50 dark:bg-surface/90 border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-case">
+<option value="all">Case: All</option>
+<option value="CV-2025-0418">CV-2025-0418</option>
+<option value="CV-2025-0392">CV-2025-0392</option>
+<option value="CV-2025-0405">CV-2025-0405</option>
+</select>
+<select class="h-8 px-2.5 bg-slate-50 dark:bg-surface/90 border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-deadline">
+<option value="all">Deadline: Any</option>
+<option value="overdue">Overdue</option>
+<option value="week">Due This Week</option>
+<option value="upcoming">Upcoming</option>
+</select>
+<button class="ml-auto px-2.5 h-8 rounded-lg text-slate-500 dark:text-on-surface-variant hover:text-slate-900 dark:hover:text-on-surface hover:bg-slate-100 dark:hover:bg-surface-container-high font-label-md text-label-md transition-colors duration-150" id="btn-reset-filters" type="button">
+              Reset
+            </button>
+</section>
+<!-- Table View Container -->
+<section class="rounded-xl bg-white/95 dark:bg-surface-container/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/80 shadow-sm dark:shadow-[0_8px_32px_rgba(7,14,30,0.45)] overflow-hidden flex-1 flex flex-col min-h-0" id="table-view">
+<div class="overflow-x-auto overflow-y-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-slate-50/95 dark:bg-surface-container-low/95 backdrop-blur-sm border-b border-slate-200 dark:border-outline-variant z-10">
+<tr>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Task Title</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Associated Case</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Assignee</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Priority</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Status</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Deadline</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase text-right">Last Updated</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-outline-variant/60" id="task-table-body">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</section>
+<!-- Kanban View Container (Hidden by default) -->
+<section class="hidden grid-cols-1 md:grid-cols-3 gap-gutter flex-1 min-h-0 overflow-y-auto" id="kanban-view">
+<!-- Pending Column -->
+<div class="flex flex-col rounded-xl bg-white/80 dark:bg-surface-container-low/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/80 p-space-sm gap-space-sm shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-1 py-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-400 dark:bg-outline"></span>
+<span class="font-label-lg text-label-lg text-slate-900 dark:text-on-surface">Pending</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-surface-container-high text-slate-600 dark:text-on-surface-variant font-mono-sm text-mono-sm tabular-nums" id="kanban-count-pending">0</span>
+</div>
+<div class="flex flex-col gap-space-sm overflow-y-auto" id="kanban-col-pending"></div>
+</div>
+<!-- In Progress Column -->
+<div class="flex flex-col rounded-xl bg-white/80 dark:bg-surface-container-low/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/80 p-space-sm gap-space-sm shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-1 py-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container dark:bg-primary"></span>
+<span class="font-label-lg text-label-lg text-slate-900 dark:text-on-surface">In Progress</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-surface-container-high text-slate-600 dark:text-on-surface-variant font-mono-sm text-mono-sm tabular-nums" id="kanban-count-progress">0</span>
+</div>
+<div class="flex flex-col gap-space-sm overflow-y-auto" id="kanban-col-progress"></div>
+</div>
+<!-- Completed Column -->
+<div class="flex flex-col rounded-xl bg-white/80 dark:bg-surface-container-low/80 backdrop-blur-md border border-slate-200 dark:border-outline-variant/80 p-space-sm gap-space-sm shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-1 py-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-verified"></span>
+<span class="font-label-lg text-label-lg text-slate-900 dark:text-on-surface">Completed</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-surface-container-high text-slate-600 dark:text-on-surface-variant font-mono-sm text-mono-sm tabular-nums" id="kanban-count-completed">0</span>
+</div>
+<div class="flex flex-col gap-space-sm overflow-y-auto" id="kanban-col-completed"></div>
+</div>
+</section>
+</main>
+<!-- Right-Side Task Details Drawer -->
+<aside class="hidden w-96 bg-white/95 dark:bg-surface-container-low/90 backdrop-blur-md border-l border-slate-200 dark:border-outline-variant flex-col h-full shrink-0 overflow-hidden shadow-lg dark:shadow-none" id="task-details-drawer">
+<div class="flex items-center justify-between px-space-md py-space-sm border-b border-slate-200 dark:border-outline-variant">
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Task Details</span>
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-100 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface transition-colors" id="close-drawer-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-md" id="drawer-content">
+<!-- Populated by JS -->
+</div>
+</aside>
+</div>
+</div>
+</div>
+<!-- Create Task Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 dark:bg-surface-container-lowest/80 backdrop-blur-sm p-space-md" id="create-task-modal">
+<div class="w-full max-w-lg rounded-xl bg-white dark:bg-surface-container-high border border-slate-200 dark:border-outline-variant shadow-2xl overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-space-sm border-b border-slate-200 dark:border-outline-variant bg-slate-50 dark:bg-surface-container">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface">Create New Task</h2>
+<button class="p-1 rounded-lg text-slate-500 dark:text-on-surface-variant hover:bg-slate-200 dark:hover:bg-surface-container-high hover:text-slate-900 dark:hover:text-on-surface" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<form class="p-space-md flex flex-col gap-space-md" id="create-task-form">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-slate-700 dark:text-on-surface-variant" for="new-task-title">Task Title</label>
+<input class="h-9 px-3 bg-slate-50 dark:bg-surface border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container" id="new-task-title" placeholder="e.g., Verify frame-by-frame hash on CCTV-04" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-slate-700 dark:text-on-surface-variant" for="new-task-desc">Description</label>
+<textarea class="p-3 bg-slate-50 dark:bg-surface border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface placeholder:text-slate-400 dark:placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container" id="new-task-desc" placeholder="Provide forensic instructions and scope..." rows="3"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-slate-700 dark:text-on-surface-variant" for="new-task-case">Associated Case</label>
+<select class="h-9 px-2.5 bg-slate-50 dark:bg-surface border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="new-task-case">
+<option value="CV-2025-0418">CV-2025-0418</option>
+<option value="CV-2025-0392">CV-2025-0392</option>
+<option value="CV-2025-0405">CV-2025-0405</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-slate-700 dark:text-on-surface-variant" for="new-task-assignee">Assignee</label>
+<select class="h-9 px-2.5 bg-slate-50 dark:bg-surface border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="new-task-assignee">
+<option value="Dr. E. Rostova">Dr. E. Rostova</option>
+<option value="A. Mercer">A. Mercer</option>
+<option value="K. Takahashi">K. Takahashi</option>
+<option value="Det. M. Vance">Det. M. Vance</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-slate-700 dark:text-on-surface-variant" for="new-task-priority">Priority</label>
+<select class="h-9 px-2.5 bg-slate-50 dark:bg-surface border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="new-task-priority">
+<option value="Critical">Critical</option>
+<option value="High">High</option>
+<option selected="" value="Medium">Medium</option>
+<option value="Low">Low</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-slate-700 dark:text-on-surface-variant" for="new-task-deadline">Deadline</label>
+<input class="h-9 px-2.5 bg-slate-50 dark:bg-surface border border-slate-200 dark:border-outline-variant rounded-lg text-body-sm font-body-sm text-slate-900 dark:text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="new-task-deadline" required="" type="date" value="2025-05-18"/>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm border-t border-slate-200 dark:border-outline-variant">
+<button class="px-3.5 h-9 rounded-lg bg-slate-100 dark:bg-surface-container border border-slate-200 dark:border-outline-variant text-slate-700 dark:text-on-surface hover:bg-slate-200 dark:hover:bg-surface-container-highest font-label-md text-label-md" id="cancel-modal-btn" type="button">Cancel</button>
+<button class="px-4 h-9 rounded-lg bg-primary-container hover:bg-blue-700 dark:hover:bg-secondary-container text-on-primary-container font-label-lg text-label-lg" type="submit">Create Task</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const tasksData = [
+      {
+        id: "TSK-1042",
+        title: "Verify metadata integrity on Dockside CCTV-04",
+        description: "Cross-check SHA-256 hash of raw MP4 stream against ingestion log and flag any frame drops between 02:14 and 02:29 UTC.",
+        caseId: "CV-2025-0418",
+        assignee: "Dr. E. Rostova",
+        priority: "Critical",
+        status: "In Progress",
+        deadline: "2025-05-14",
+        lastUpdated: "12m ago",
+        evidence: ["EV-418-09 (CCTV-04_Raw.mp4)", "EV-418-12 (Ingestion_Log.json)"],
+        history: [
+          { time: "Today, 09:42", actor: "Dr. E. Rostova", action: "Status changed from Pending to In Progress" },
+          { time: "Yesterday, 17:15", actor: "Det. M. Vance", action: "Assigned task to Dr. E. Rostova" },
+          { time: "Yesterday, 17:10", actor: "Det. M. Vance", action: "Created task under Case CV-2025-0418" }
+        ]
+      },
+      {
+        id: "TSK-1041",
+        title: "Extract voiceprint spectrogram from 911 dispatch audio",
+        description: "Isolate background ambient frequencies and generate speaker diarization markers for secondary caller.",
+        caseId: "CV-2025-0392",
+        assignee: "A. Mercer",
+        priority: "High",
+        status: "Pending",
+        deadline: "2025-05-15",
+        lastUpdated: "1h ago",
+        evidence: ["EV-392-03 (Dispatch_0411.wav)"],
+        history: [
+          { time: "Today, 08:30", actor: "Det. M. Vance", action: "Assigned task to A. Mercer" }
+        ]
+      },
+      {
+        id: "TSK-1039",
+        title: "Correlate license plate OCR hits with tollway logs",
+        description: "Run batch comparison of 14 partial plate detections against regional tollway transponder database.",
+        caseId: "CV-2025-0418",
+        assignee: "K. Takahashi",
+        priority: "Medium",
+        status: "Completed",
+        deadline: "2025-05-12",
+        lastUpdated: "3h ago",
+        evidence: ["EV-418-02 (Tollway_CSV.csv)", "EV-418-07 (ALPR_Batch_09.zip)"],
+        history: [
+          { time: "Today, 06:50", actor: "K. Takahashi", action: "Marked task as Completed" },
+          { time: "2 days ago", actor: "Det. M. Vance", action: "Assigned task to K. Takahashi" }
+        ]
+      },
+      {
+        id: "TSK-1037",
+        title: "Audit chain-of-custody signatures for seized mobile device",
+        description: "Confirm physical seal numbers match digital intake receipt for Suspect Device #2 (iPhone 15 Pro).",
+        caseId: "CV-2025-0405",
+        assignee: "Det. M. Vance",
+        priority: "High",
+        status: "In Progress",
+        deadline: "2025-05-16",
+        lastUpdated: "5h ago",
+        evidence: ["EV-405-01 (Intake_Receipt_882.pdf)"],
+        history: [
+          { time: "Yesterday, 19:20", actor: "Det. M. Vance", action: "Status changed to In Progress" }
+        ]
+      },
+      {
+        id: "TSK-1035",
+        title: "Redact witness PII from preliminary disclosure packet",
+        description: "Apply automated and manual redaction masks to pages 14–28 before prosecutor handoff.",
+        caseId: "CV-2025-0392",
+        assignee: "A. Mercer",
+        priority: "Low",
+        status: "Pending",
+        deadline: "2025-05-20",
+        lastUpdated: "1d ago",
+        evidence: ["EV-392-11 (Witness_Statement_02.pdf)"],
+        history: [
+          { time: "2 days ago", actor: "Det. M. Vance", action: "Created task and assigned to A. Mercer" }
+        ]
+      }
+    ];
+
+    let currentView = "table";
+    let selectedTaskId = null;
+
+    function getPriorityBadge(priority) {
+      const map = {
+        "Critical": "bg-red-50 text-red-700 border-red-200 dark:bg-error-container/30 dark:text-error dark:border-error/30",
+        "High": "bg-blue-50 text-blue-700 border-blue-200 dark:bg-primary-container/20 dark:text-primary dark:border-primary/30",
+        "Medium": "bg-slate-100 text-slate-700 border-slate-200 dark:bg-surface-container-high dark:text-on-surface-variant dark:border-outline-variant",
+        "Low": "bg-slate-50 text-slate-500 border-slate-200 dark:bg-surface-container-low dark:text-outline dark:border-outline-variant"
+      };
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded border font-label-sm text-label-sm ${map[priority] || map.Medium}">${priority}</span>`;
+    }
+
+    function getStatusBadge(status) {
+      const map = {
+        "Pending": "bg-slate-100 text-slate-700 border-slate-200 dark:bg-surface-container-high dark:text-on-surface-variant dark:border-outline-variant",
+        "In Progress": "bg-blue-50 text-blue-700 border-blue-200 dark:bg-primary-container/20 dark:text-primary dark:border-primary/30",
+        "Completed": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-status-verified/15 dark:text-status-verified dark:border-status-verified/30"
+      };
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded border font-label-sm text-label-sm ${map[status] || map.Pending}">${status}</span>`;
+    }
+
+    function getFilteredTasks() {
+      const status = document.getElementById("filter-status").value;
+      const priority = document.getElementById("filter-priority").value;
+      const assignee = document.getElementById("filter-assignee").value;
+      const caseId = document.getElementById("filter-case").value;
+      const search = document.getElementById("global-search").value.toLowerCase();
+
+      return tasksData.filter(t => {
+        if (status !== "all" && t.status !== status) return false;
+        if (priority !== "all" && t.priority !== priority) return false;
+        if (assignee !== "all" && t.assignee !== assignee) return false;
+        if (caseId !== "all" && t.caseId !== caseId) return false;
+        if (search && !t.title.toLowerCase().includes(search) && !t.caseId.toLowerCase().includes(search) && !t.assignee.toLowerCase().includes(search)) return false;
+        return true;
+      });
+    }
+
+    function renderTasks() {
+      const filtered = getFilteredTasks();
+      const tbody = document.getElementById("task-table-body");
+      tbody.innerHTML = filtered.map(t => `
+        <tr data-id="${t.id}" class="task-row cursor-pointer h-10 hover:bg-slate-50 dark:hover:bg-surface-container-high/80 transition-colors duration-150 ${selectedTaskId === t.id ? 'bg-blue-50/70 dark:bg-surface-container-high' : ''}">
+          <td class="py-2 px-space-md font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium">${t.title}</td>
+          <td class="py-2 px-space-md font-mono-md text-mono-md text-primary-container dark:text-primary tabular-nums">${t.caseId}</td>
+          <td class="py-2 px-space-md font-body-sm text-body-sm text-slate-600 dark:text-on-surface-variant">${t.assignee}</td>
+          <td class="py-2 px-space-md">${getPriorityBadge(t.priority)}</td>
+          <td class="py-2 px-space-md">${getStatusBadge(t.status)}</td>
+          <td class="py-2 px-space-md font-mono-sm text-mono-sm text-slate-600 dark:text-on-surface-variant tabular-nums">${t.deadline}</td>
+          <td class="py-2 px-space-md font-mono-sm text-mono-sm text-slate-400 dark:text-outline text-right tabular-nums">${t.lastUpdated}</td>
+        </tr>
+      `).join("");
+
+      // Kanban columns
+      const pendingCol = document.getElementById("kanban-col-pending");
+      const progressCol = document.getElementById("kanban-col-progress");
+      const completedCol = document.getElementById("kanban-col-completed");
+
+      const pending = filtered.filter(t => t.status === "Pending");
+      const progress = filtered.filter(t => t.status === "In Progress");
+      const completed = filtered.filter(t => t.status === "Completed");
+
+      document.getElementById("kanban-count-pending").textContent = pending.length;
+      document.getElementById("kanban-count-progress").textContent = progress.length;
+      document.getElementById("kanban-count-completed").textContent = completed.length;
+
+      const cardHtml = (t) => `
+        <div data-id="${t.id}" class="task-row cursor-pointer p-space-sm rounded-lg bg-white dark:bg-surface-container border border-slate-200 dark:border-outline-variant hover:border-primary-container dark:hover:border-primary/50 shadow-sm dark:shadow-none transition-colors duration-150 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono-sm text-mono-sm text-primary-container dark:text-primary tabular-nums">${t.caseId}</span>
+            ${getPriorityBadge(t.priority)}
+          </div>
+          <p class="font-body-sm text-body-sm text-slate-900 dark:text-on-surface font-medium leading-snug">${t.title}</p>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-outline-variant/50 text-slate-500 dark:text-on-surface-variant font-label-sm text-label-sm">
+            <span>${t.assignee}</span>
+            <span class="font-mono-sm text-mono-sm tabular-nums">${t.deadline}</span>
+          </div>
+        </div>
+      `;
+
+      pendingCol.innerHTML = pending.map(cardHtml).join("");
+      progressCol.innerHTML = progress.map(cardHtml).join("");
+      completedCol.innerHTML = completed.map(cardHtml).join("");
+
+      document.querySelectorAll(".task-row").forEach(el => {
+        el.addEventListener("click", () => openDrawer(el.dataset.id));
+      });
+    }
+
+    function openDrawer(taskId) {
+      selectedTaskId = taskId;
+      const task = tasksData.find(t => t.id === taskId);
+      if (!task) return;
+
+      const drawer = document.getElementById("task-details-drawer");
+      const content = document.getElementById("drawer-content");
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+
+      content.innerHTML = `
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-sm text-mono-sm text-primary-container dark:text-primary tabular-nums">${task.id} • ${task.caseId}</span>
+            ${getStatusBadge(task.status)}
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-on-surface mt-1">${task.title}</h3>
+        </div>
+
+        <div class="p-space-sm rounded-lg bg-slate-50 dark:bg-surface-container border border-slate-200 dark:border-outline-variant">
+          <span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase block mb-1">Description</span>
+          <p class="font-body-sm text-body-sm text-slate-800 dark:text-on-surface">${task.description}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-space-sm p-space-sm rounded-lg bg-slate-50 dark:bg-surface-container border border-slate-200 dark:border-outline-variant">
+          <div>
+            <span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase block">Assignee</span>
+            <span class="font-body-sm text-body-sm text-slate-900 dark:text-on-surface">${task.assignee}</span>
+          </div>
+          <div>
+            <span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase block">Priority</span>
+            <div class="mt-0.5">${getPriorityBadge(task.priority)}</div>
+          </div>
+          <div>
+            <span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase block">Deadline</span>
+            <span class="font-mono-sm text-mono-sm text-slate-900 dark:text-on-surface tabular-nums">${task.deadline}</span>
+          </div>
+          <div>
+            <span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase block">Last Updated</span>
+            <span class="font-mono-sm text-mono-sm text-slate-900 dark:text-on-surface tabular-nums">${task.lastUpdated}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Supporting Evidence</span>
+          ${task.evidence.map(ev => `
+            <div class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-surface-container border border-slate-200 dark:border-outline-variant font-mono-sm text-mono-sm text-primary-container dark:text-primary">
+              <span class="material-symbols-outlined text-[16px]" data-icon="description">description</span>
+              <span class="truncate">${ev}</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label-sm text-label-sm text-slate-500 dark:text-on-surface-variant uppercase">Activity History</span>
+          <div class="flex flex-col gap-2.5 border-l border-slate-200 dark:border-outline-variant pl-3 ml-1.5">
+            ${task.history.map(h => `
+              <div class="flex flex-col">
+                <span class="font-body-sm text-body-sm text-slate-900 dark:text-on-surface">${h.action}</span>
+                <span class="font-mono-sm text-mono-sm text-slate-400 dark:text-outline tabular-nums">${h.actor} • ${h.time}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      renderTasks();
+    }
+
+    document.getElementById("close-drawer-btn").addEventListener("click", () => {
+      selectedTaskId = null;
+      const drawer = document.getElementById("task-details-drawer");
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+      renderTasks();
+    });
+
+    // View Toggle
+    const btnTable = document.getElementById("btn-table-view");
+    const btnKanban = document.getElementById("btn-kanban-view");
+    const tableView = document.getElementById("table-view");
+    const kanbanView = document.getElementById("kanban-view");
+
+    btnTable.addEventListener("click", () => {
+      currentView = "table";
+      tableView.classList.remove("hidden");
+      tableView.classList.add("flex");
+      kanbanView.classList.add("hidden");
+      kanbanView.classList.remove("grid");
+      btnTable.classList.add("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      btnTable.classList.remove("text-slate-500", "dark:text-on-surface-variant");
+      btnKanban.classList.remove("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      btnKanban.classList.add("text-slate-500", "dark:text-on-surface-variant");
+    });
+
+    btnKanban.addEventListener("click", () => {
+      currentView = "kanban";
+      kanbanView.classList.remove("hidden");
+      kanbanView.classList.add("grid");
+      tableView.classList.add("hidden");
+      tableView.classList.remove("flex");
+      btnKanban.classList.add("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      btnKanban.classList.remove("text-slate-500", "dark:text-on-surface-variant");
+      btnTable.classList.remove("bg-slate-100", "dark:bg-surface-container-high", "text-slate-900", "dark:text-on-surface");
+      btnTable.classList.add("text-slate-500", "dark:text-on-surface-variant");
+    });
+
+    // Dark/Light Mode Toggle
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-toggle-icon");
+      html.classList.toggle("dark");
+      icon.textContent = html.classList.contains("dark") ? "light_mode" : "dark_mode";
+    });
+
+    // Sidebar Collapse
+    document.getElementById("collapse-sidebar-btn").addEventListener("click", () => {
+      const sidebar = document.getElementById("sidebar");
+      const texts = document.querySelectorAll(".sidebar-text");
+      if (sidebar.classList.contains("w-64")) {
+        sidebar.classList.remove("w-64");
+        sidebar.classList.add("w-16");
+        texts.forEach(t => t.classList.add("hidden"));
+      } else {
+        sidebar.classList.remove("w-16");
+        sidebar.classList.add("w-64");
+        texts.forEach(t => t.classList.remove("hidden"));
+      }
+    });
+
+    // Create Task Modal
+    const modal = document.getElementById("create-task-modal");
+    document.getElementById("btn-create-task").addEventListener("click", () => modal.classList.remove("hidden"));
+    document.getElementById("close-modal-btn").addEventListener("click", () => modal.classList.add("hidden"));
+    document.getElementById("cancel-modal-btn").addEventListener("click", () => modal.classList.add("hidden"));
+
+    document.getElementById("create-task-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newTask = {
+        id: "TSK-" + (1043 + tasksData.length),
+        title: document.getElementById("new-task-title").value,
+        description: document.getElementById("new-task-desc").value || "No additional description provided.",
+        caseId: document.getElementById("new-task-case").value,
+        assignee: document.getElementById("new-task-assignee").value,
+        priority: document.getElementById("new-task-priority").value,
+        status: "Pending",
+        deadline: document.getElementById("new-task-deadline").value,
+        lastUpdated: "Just now",
+        evidence: ["Pending evidence attachment"],
+        history: [{ time: "Just now", actor: "Det. M. Vance", action: "Created task" }]
+      };
+      tasksData.unshift(newTask);
+      modal.classList.add("hidden");
+      e.target.reset();
+      renderTasks();
+    });
+
+    // Filters
+    ["filter-status", "filter-priority", "filter-assignee", "filter-case", "filter-deadline"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderTasks);
+    });
+    document.getElementById("global-search").addEventListener("input", renderTasks);
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      ["filter-status", "filter-priority", "filter-assignee", "filter-case", "filter-deadline"].forEach(id => {
+        document.getElementById(id).value = "all";
+      });
+      document.getElementById("global-search").value = "";
+      renderTasks();
+    });
+
+    renderTasks();
+  </script>
+</body></html>
