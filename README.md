@@ -1,5 +1,7 @@
 # SmartBridge
-CrimeVision Demo Link : https://crimevision-mqux.onrender.com/
+## 🌐 Live Demo
+
+[CrimeVision AI – Live Prototype](https://crimevision-mqux.onrender.com)
 
 # CrimeVision AI 🔍
 ### AI-Powered Criminal Investigation & Digital Forensics Platform
@@ -31,40 +33,6 @@ CrimeVision AI is an AI-assisted investigation platform designed to help law enf
 | Storage | IndexedDB |
 | Deployment | Docker, Render |
 
-## ⚙️ Getting Started
-
-```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-
-# Navigate to project
-cd YOUR_REPOSITORY
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-
-Open `http://localhost:5173` in your browser.
-
-*Note: AI services may require additional configuration.*
-
-## 🌐 Live Demo
-
-[CrimeVision AI – Live Prototype](https://crimevision-mqux.onrender.com)
-
 ## 🎯 Vision
 
 To make digital investigations more organized, efficient, and accountable by bringing multimodal AI analysis and evidence management into a unified platform.
-
-## ⚠️ Disclaimer
-
-CrimeVision AI is an experimental AI-assisted investigation platform. AI-generated findings require independent human verification and are not a substitute for professional forensic analysis.
-
----
-
-**Status:** Active Development
-
-*Built at the intersection of Artificial Intelligence and Digital Forensics.*
